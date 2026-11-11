@@ -1,0 +1,57 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+.chart-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem 1.25rem 1.25rem;
+}
+
+.chart-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.chart-title {
+  margin: 0;
+  color: var(--color-text);
+  @include type.text(md);
+  @include type.weight(semibold);
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-secondary);
+  @include type.text(xs);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+  }
+}
+
+.legend-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 999px;
+}
+
+.chart-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}

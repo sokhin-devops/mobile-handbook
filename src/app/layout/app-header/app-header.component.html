@@ -1,0 +1,187 @@
+<header class="app-header">
+  <div class="header-start">
+    @if (showMenuButton()) {
+      <button
+        type="button"
+        class="header-action is-icon"
+        [attr.aria-label]="menuButtonLabel() | transloco"
+        [attr.aria-expanded]="menuButtonExpanded()"
+        [attr.aria-controls]="layout.isDesktop() ? 'app-sidebar' : null"
+        [pTooltip]="menuButtonLabel() | transloco"
+        tooltipPosition="bottom"
+        (click)="onMenuButton()"
+      >
+        <i class="pi pi-bars" aria-hidden="true"></i>
+      </button>
+    }
+    <div class="header-logo">
+      <ng-content select="[logo]" />
+    </div>
+  </div>
+
+  @if (showMenuInHeader()) {
+    <nav class="header-nav" [attr.aria-label]="'header.mainNav' | transloco">
+      <app-menu [items]="items()" orientation="horizontal" [showIcons]="false" />
+    </nav>
+  }
+
+  <div class="header-actions">
+    <ng-content select="[headerActions]" />
+
+    <!-- Organisation switcher -->
+    <button
+      type="button"
+      class="header-action header-org"
+      aria-haspopup="menu"
+      [class.is-open]="orgMenuOpen()"
+      [attr.aria-expanded]="orgMenuOpen()"
+      [attr.aria-label]="('header.organization' | transloco) + ': ' + (organization()?.name ?? '')"
+      (click)="orgMenu.toggle($event)"
+    >
+      <span class="org-avatar" aria-hidden="true">{{ organizationInitial() }}</span>
+      <span class="org-name">{{ organization()?.name }}</span>
+      <i class="pi pi-angle-down header-chevron" aria-hidden="true"></i>
+    </button>
+    <p-menu
+      #orgMenu
+      [model]="organizationItems()"
+      [popup]="true"
+      appendTo="body"
+      styleClass="app-header-menu"
+      [dt]="menuTokens"
+      (onShow)="orgMenuOpen.set(true)"
+      (onHide)="orgMenuOpen.set(false)"
+    />
+
+    <span class="header-divider" aria-hidden="true"></span>
+
+    <!-- Notifications -->
+    <button
+      type="button"
+      class="header-action is-icon"
+      aria-haspopup="dialog"
+      [class.is-open]="notificationsOpen()"
+      [attr.aria-expanded]="notificationsOpen()"
+      [attr.aria-label]="
+        notifications().length > 0
+          ? ('header.notificationsCount' | transloco: { count: notifications().length })
+          : ('header.notifications' | transloco)
+      "
+      [pTooltip]="'header.notifications' | transloco"
+      tooltipPosition="bottom"
+      (click)="notificationPopover.toggle($event)"
+    >
+      <i class="pi pi-bell" aria-hidden="true"></i>
+      @if (notifications().length > 0) {
+        <span class="header-badge" aria-hidden="true">{{ notifications().length }}</span>
+      }
+    </button>
+    <p-popover
+      #notificationPopover
+      [style]="popoverStyle()"
+      (onShow)="notificationsOpen.set(true)"
+      (onHide)="notificationsOpen.set(false)"
+    >
+      <div class="flex flex-col gap-2">
+        <div class="flex items-center justify-between">
+          <h2 class="m-0 text-base font-semibold">{{ 'header.notifications' | transloco }}</h2>
+          @if (notifications().length > 0) {
+            <p-button
+              [label]="'notifications.markAllRead' | transloco"
+              [text]="true"
+              size="small"
+              (onClick)="markAllRead()"
+            />
+          }
+        </div>
+        @for (notification of notifications(); track notification.id) {
+          <div class="notification">
+            <span class="notification-dot" aria-hidden="true"></span>
+            <div>
+              <p class="m-0 font-medium">{{ notification.title | transloco }}</p>
+              <p class="m-0 text-xs text-app-muted">{{ notification.time | transloco }}</p>
+            </div>
+          </div>
+        } @empty {
+          <app-empty-state
+            icon="pi pi-bell"
+            [compact]="true"
+            [title]="'notifications.emptyTitle' | transloco"
+            [description]="'notifications.emptyDescription' | transloco"
+          />
+        }
+      </div>
+    </p-popover>
+
+    <!-- Language -->
+    <button
+      type="button"
+      class="header-action"
+      aria-haspopup="menu"
+      [class.is-open]="languageMenuOpen()"
+      [attr.aria-expanded]="languageMenuOpen()"
+      [attr.aria-label]="('header.language' | transloco) + ': ' + language.currentOption().name"
+      (click)="languageMenu.toggle($event)"
+    >
+      <i class="pi pi-globe" aria-hidden="true"></i>
+      <span class="header-lang-code">{{ language.currentOption().short }}</span>
+    </button>
+    <p-menu
+      #languageMenu
+      [model]="languageItems()"
+      [popup]="true"
+      appendTo="body"
+      styleClass="app-header-menu"
+      [dt]="menuTokens"
+      (onShow)="languageMenuOpen.set(true)"
+      (onHide)="languageMenuOpen.set(false)"
+    />
+
+    <!-- Theme customizer -->
+    <button
+      type="button"
+      class="header-action is-icon"
+      aria-haspopup="dialog"
+      [class.is-open]="themeOpen()"
+      [attr.aria-expanded]="themeOpen()"
+      [attr.aria-label]="'header.theme' | transloco"
+      [pTooltip]="'header.theme' | transloco"
+      tooltipPosition="bottom"
+      (click)="themePopover.toggle($event)"
+    >
+      <i class="pi pi-palette" aria-hidden="true"></i>
+    </button>
+    <p-popover
+      #themePopover
+      [style]="popoverStyle()"
+      [ariaLabel]="'header.theme' | transloco"
+      (onShow)="themeOpen.set(true)"
+      (onHide)="themeOpen.set(false)"
+    >
+      <!-- Lazy chunk: the colour picker is only needed once the popover opens. -->
+      @defer {
+        <app-theme-customizer />
+      } @loading {
+        <div class="grid h-24 place-items-center text-app-muted">
+          <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+        </div>
+      }
+    </p-popover>
+
+    <!-- Settings: always the last item -->
+    @if (canOpenSettings()) {
+      <button
+        type="button"
+        class="header-action is-icon"
+        [class.is-active]="settingsActive()"
+        [attr.aria-current]="settingsActive() ? 'page' : null"
+        [attr.aria-label]="'header.settings' | transloco"
+        [pTooltip]="'header.settings' | transloco"
+        tooltipPosition="bottom"
+        (click)="openSettings()"
+      >
+        <i class="pi pi-cog" aria-hidden="true"></i>
+      </button>
+    }
+  </div>
+</header>

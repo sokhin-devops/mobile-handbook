@@ -1,0 +1,33 @@
+:host {
+  display: block;
+}
+
+.table-card {
+  overflow: hidden;
+}
+
+// Fill mode: the card and the p-table stretch to the remaining height;
+// PrimeNG's flex scroll mode then scrolls only the rows.
+:host(.is-fill) {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+
+  .table-card {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .table-card > p-table {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+}
+
+.empty-cell {
+  padding: 0;
+  border-bottom: 0;
+}

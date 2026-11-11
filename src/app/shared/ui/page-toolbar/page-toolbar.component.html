@@ -1,0 +1,39 @@
+<div class="app-card toolbar">
+  <div class="toolbar-group">
+    @if (showPeriod()) {
+      <app-period-selector [(value)]="period" [years]="years()" />
+    }
+    @if (showFilter()) {
+      <p-select
+        class="w-full sm:w-44"
+        [options]="filterOptions()"
+        optionLabel="label"
+        optionValue="value"
+        [showClear]="true"
+        [placeholder]="filterPlaceholder() | transloco"
+        [ariaLabel]="filterPlaceholder() | transloco"
+        [ngModel]="filter()"
+        (ngModelChange)="filter.set($event)"
+      >
+        <ng-template #selectedItem let-option>{{ option.label | transloco }}</ng-template>
+        <ng-template #item let-option>{{ option.label | transloco }}</ng-template>
+      </p-select>
+    }
+    @if (showRefresh()) {
+      <p-button
+        icon="pi pi-refresh"
+        [outlined]="true"
+        severity="secondary"
+        [loading]="refreshing()"
+        [ariaLabel]="'toolbar.refresh' | transloco"
+        [pTooltip]="'toolbar.refresh' | transloco"
+        tooltipPosition="bottom"
+        (onClick)="refresh.emit()"
+      />
+    }
+    <ng-content select="[left]" />
+  </div>
+  <div class="toolbar-group toolbar-actions">
+    <ng-content select="[actions]" />
+  </div>
+</div>

@@ -1,0 +1,25 @@
+<div class="flex items-center gap-1" role="group" [attr.aria-label]="'toolbar.period' | transloco">
+  <p-button
+    icon="pi pi-angle-left"
+    [text]="true"
+    severity="secondary"
+    [ariaLabel]="'toolbar.previousPeriod' | transloco"
+    [disabled]="index() <= 0"
+    (onClick)="step(-1)"
+  />
+  <p-select
+    class="w-28"
+    [options]="years()"
+    [ngModel]="value()"
+    (ngModelChange)="value.set($event)"
+    [ariaLabel]="'toolbar.year' | transloco"
+  />
+  <p-button
+    icon="pi pi-angle-right"
+    [text]="true"
+    severity="secondary"
+    [ariaLabel]="'toolbar.nextPeriod' | transloco"
+    [disabled]="index() < 0 || index() >= years().length - 1"
+    (onClick)="step(1)"
+  />
+</div>

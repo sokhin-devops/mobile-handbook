@@ -2,10 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Layout</title>
+    <title>App Name</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Reusable, config-driven application layout." />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <script>
+      // Paint the saved theme before Angular starts, to avoid a colour flash.
+      // ThemeService writes these values (see core/services/theme.service.ts).
+      (function () {
+        try {
+          var theme = JSON.parse(localStorage.getItem('app.theme') || 'null');
+          var lang = JSON.parse(localStorage.getItem('app.language') || 'null');
+          var root = document.documentElement;
+          if (lang && typeof lang.code === 'string') root.lang = lang.code;
+          if (!theme) return;
+          if (theme.dark) root.classList.add('app-dark');
+          var vars = theme.vars || {};
+          for (var name in vars) {
+            if (/^--color-[a-z0-9-]+$/.test(name)) root.style.setProperty(name, String(vars[name]));
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <app-root></app-root>

@@ -1,0 +1,118 @@
+@if (showDetail()) {
+  <app-detail-panel [(open)]="detailOpen">
+    <div start class="flex items-start gap-4">
+      <p-avatar label="ON" size="xlarge" shape="circle" />
+      <div class="min-w-0">
+        <p class="m-0 text-md font-semibold">{{ 'detail.title' | transloco }}</p>
+        <p class="m-0 text-app-muted">{{ 'detail.subtitle' | transloco }}</p>
+        <ul class="contact-list">
+          <li><i class="pi pi-envelope" aria-hidden="true"></i>contact&#64;example.com</li>
+          <li><i class="pi pi-phone" aria-hidden="true"></i>+000 000 000</li>
+          <li>
+            <i class="pi pi-map-marker" aria-hidden="true"></i>{{ 'detail.address' | transloco }}
+          </li>
+        </ul>
+      </div>
+    </div>
+    <dl end class="detail-fields">
+      @for (field of detailFields; track field.label) {
+        <div>
+          <dt>{{ field.label | transloco }}</dt>
+          <dd>{{ field.value }}</dd>
+        </div>
+      }
+    </dl>
+  </app-detail-panel>
+}
+
+<app-page-toolbar
+  [(period)]="period"
+  [years]="years"
+  [(filter)]="status"
+  [filterOptions]="statusOptions"
+  filterPlaceholder="list.status"
+  [refreshing]="loading()"
+  (refresh)="refresh()"
+>
+  <ng-container ngProjectAs="[actions]">
+    <p-splitbutton
+      [label]="'list.download' | transloco"
+      icon="pi pi-download"
+      [model]="downloadItems()"
+      [outlined]="true"
+      severity="secondary"
+      appendTo="body"
+      [expandAriaLabel]="'list.downloadOptions' | transloco"
+      (onClick)="download('csv')"
+    />
+    <p-button [label]="'common.addNew' | transloco" icon="pi pi-plus" (onClick)="addNew()" />
+    <p-button
+      [label]="'common.delete' | transloco"
+      icon="pi pi-trash"
+      severity="danger"
+      [outlined]="true"
+      [disabled]="selection().length === 0"
+      (onClick)="deleteSelected()"
+    />
+  </ng-container>
+</app-page-toolbar>
+
+<app-data-table
+  [fill]="true"
+  [columns]="columns"
+  [rows]="rows()"
+  [selectable]="true"
+  [loading]="loading()"
+  [(selection)]="selection"
+  [label]="page.meta().title ?? 'app.name' | transloco"
+>
+  <ng-template #cell let-column="column" let-value="value">
+    @switch (column.field) {
+      @case ('name') {
+        <span class="font-medium">{{ value }}</span>
+      }
+      @case ('status') {
+        <p-tag [value]="'status.' + value | transloco" [severity]="statusSeverity(value)" />
+      }
+      @case ('date') {
+        {{ value | date: 'mediumDate' }}
+      }
+      @case ('amount') {
+        {{ value | number: '1.2-2' }}
+      }
+      @default {
+        {{ value }}
+      }
+    }
+  </ng-template>
+
+  <ng-template #rowActions let-row>
+    <p-button
+      icon="pi pi-pencil"
+      [text]="true"
+      [rounded]="true"
+      size="small"
+      severity="secondary"
+      [ariaLabel]="('common.edit' | transloco) + ' ' + row.name"
+      (onClick)="edit(row)"
+    />
+    <p-button
+      icon="pi pi-trash"
+      [text]="true"
+      [rounded]="true"
+      size="small"
+      severity="danger"
+      [ariaLabel]="('common.delete' | transloco) + ' ' + row.name"
+      (onClick)="deleteOne(row)"
+    />
+  </ng-template>
+
+  <app-empty-state
+    empty
+    icon="pi pi-folder-open"
+    [title]="'list.emptyTitle' | transloco"
+    [description]="'list.emptyDescription' | transloco"
+  >
+    <p-button action [label]="'common.addNew' | transloco" icon="pi pi-plus" (onClick)="addNew()" />
+  </app-empty-state>
+</app-data-table>

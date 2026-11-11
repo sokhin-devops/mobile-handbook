@@ -1,0 +1,32 @@
+@use 'typography' as type;
+
+// Logo slot content. Swap this markup for your own logo.
+.app-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  // No padding: the logo mark starts exactly on the shell gutter.
+  border-radius: 4px;
+  color: var(--color-header-text);
+  text-decoration: none;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: 4px;
+  }
+}
+
+.app-logo-mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--color-header-text) 18%, transparent);
+  font-size: 0.875rem;
+}
+
+.app-logo-text {
+  @include type.heading(md);
+  white-space: nowrap;
+}

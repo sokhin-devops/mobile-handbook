@@ -1,0 +1,20 @@
+<div class="kiosk">
+  <header class="kiosk-bar">
+    <span class="font-semibold">{{ 'page.a' | transloco }}</span>
+    <a routerLink="/menu-d/item-1" class="kiosk-exit">
+      <i class="pi pi-times" aria-hidden="true"></i>
+      {{ 'kiosk.exit' | transloco }}
+    </a>
+  </header>
+  <div class="kiosk-body">
+    <h2 class="kiosk-title">{{ 'kiosk.welcome' | transloco }}</h2>
+    <div class="kiosk-grid">
+      @for (tile of tiles; track tile.label) {
+        <button type="button" class="kiosk-tile">
+          <i [class]="tile.icon" aria-hidden="true"></i>
+          <span>{{ tile.label | transloco }}</span>
+        </button>
+      }
+    </div>
+  </div>
+</div>

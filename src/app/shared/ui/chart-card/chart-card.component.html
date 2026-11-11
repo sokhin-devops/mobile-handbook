@@ -1,0 +1,18 @@
+<section class="app-card chart-card">
+  <header class="chart-header">
+    <h2 class="chart-title">{{ title() }}</h2>
+    @if (legend().length > 0) {
+      <ul class="chart-legend">
+        @for (item of legend(); track item.label) {
+          <li>
+            <span class="legend-dot" [style.background]="item.color" aria-hidden="true"></span>
+            {{ item.label }}
+          </li>
+        }
+      </ul>
+    }
+  </header>
+  <div class="chart-body">
+    <ng-content />
+  </div>
+</section>

@@ -57,6 +57,7 @@
             ],
             "styles": [
               "src/styles/tailwind.css",
+              "src/styles/fonts.css",
               "node_modules/primeicons/primeicons.css",
               "src/styles/styles.scss"
             ],

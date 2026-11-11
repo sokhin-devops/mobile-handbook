@@ -1,0 +1,184 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+  flex: none;
+  position: relative;
+  // Above the content so menu dropdowns overlap it.
+  z-index: 40;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  height: var(--header-height);
+  padding-inline: var(--shell-gutter);
+  background: var(--color-header-bg);
+  color: var(--color-header-text);
+  box-shadow: 0 1px 3px rgb(16 24 40 / 0.12);
+
+  @media (max-width: 639.98px) {
+    gap: 0.75rem;
+  }
+}
+
+.header-start {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.header-nav {
+  align-self: stretch;
+  min-width: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: auto;
+}
+
+// ---- One style for every header control --------------------------------
+// Same height, radius, icon size, text style and hover/open/active bands as
+// the menu bar, so the whole header reads as one system.
+.header-action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: var(--header-control-size);
+  min-width: var(--header-control-size);
+  padding: 0 0.625rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-header-text);
+  font: inherit;
+  @include type.text(base);
+  @include type.weight(medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+
+  > .pi {
+    font-size: 1rem;
+  }
+
+  > .header-chevron {
+    font-size: 0.75rem;
+  }
+
+  &:hover {
+    background: var(--color-header-hover);
+  }
+
+  &.is-open,
+  &.is-active {
+    background: var(--color-header-active);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-header-text);
+    outline-offset: -2px;
+  }
+
+  &.is-icon {
+    width: var(--header-control-size);
+    padding: 0;
+  }
+}
+
+// Organisation switcher: initial badge in the same style as the logo mark.
+.header-org {
+  padding-inline: 0.375rem 0.625rem;
+
+  @media (max-width: 639.98px) {
+    display: none;
+  }
+}
+
+.org-avatar {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--color-header-text) 18%, transparent);
+  @include type.text(xs);
+  @include type.weight(semibold);
+}
+
+.org-name {
+  max-width: 10rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// Small screens: the language button shows the globe only.
+.header-lang-code {
+  @media (max-width: 639.98px) {
+    display: none;
+  }
+}
+
+.header-divider {
+  width: 1px;
+  height: 1.25rem;
+  margin-inline: 0.375rem;
+  background: color-mix(in srgb, var(--color-header-text) 28%, transparent);
+
+  @media (max-width: 639.98px) {
+    display: none;
+  }
+}
+
+// Count badge kept inside the button, ringed with the header colour.
+.header-badge {
+  position: absolute;
+  top: 3px;
+  right: 2px;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 0.25rem;
+  border-radius: 999px;
+  background: var(--p-red-600);
+  color: #ffffff;
+  box-shadow: 0 0 0 2px var(--color-header-bg);
+  font-size: var(--font-size-2xs);
+  line-height: 1rem;
+  @include type.weight(semibold);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+// ---- Notifications popover content -------------------------------------
+.notification {
+  display: flex;
+  gap: 0.625rem;
+  padding: 0.5rem;
+  border-radius: var(--radius-control);
+
+  &:hover {
+    background: var(--color-bg);
+  }
+}
+
+.notification-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-top: 0.375rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--color-primary);
+}

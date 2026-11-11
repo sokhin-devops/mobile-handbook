@@ -1,0 +1,100 @@
+<div class="app-card table-card">
+  <p-table
+    [value]="rows()"
+    [dataKey]="dataKey()"
+    [loading]="loading()"
+    [scrollable]="true"
+    [scrollHeight]="fillHeight() ? 'flex' : undefined"
+    [paginator]="rows().length > 0"
+    [rows]="pageSize()"
+    [rowsPerPageOptions]="pageSizeOptions()"
+    [showCurrentPageReport]="true"
+    [currentPageReportTemplate]="'table.pageReport' | transloco"
+    paginatorDropdownAppendTo="body"
+    [selection]="selection()"
+    (selectionChange)="onSelectionChange($event)"
+    [tableStyle]="{ 'min-width': '48rem' }"
+    [attr.aria-label]="label()"
+  >
+    <ng-template #header>
+      <tr>
+        @if (selectable()) {
+          <th class="w-12">
+            <!-- A real <label> names the checkbox (PrimeNG's ariaLabel is only applied after the data changes). -->
+            <p-tableheadercheckbox [inputId]="uid + '-select-all'" />
+            <label class="sr-only" [for]="uid + '-select-all'">{{
+              'table.selectAll' | transloco
+            }}</label>
+          </th>
+        }
+        @for (column of columns(); track column.field) {
+          @if (column.sortable) {
+            <th
+              [pSortableColumn]="column.field"
+              [style.width]="column.width"
+              [class.text-right]="column.align === 'end'"
+            >
+              <span class="p-datatable-column-title">{{ column.header | transloco }}</span>
+              <p-sorticon [field]="column.field" />
+            </th>
+          } @else {
+            <th [style.width]="column.width" [class.text-right]="column.align === 'end'">
+              <span class="p-datatable-column-title">{{ column.header | transloco }}</span>
+            </th>
+          }
+        }
+        @if (rowActionsTemplate()) {
+          <th class="w-28 text-right">
+            <span class="p-datatable-column-title">{{ 'table.actions' | transloco }}</span>
+          </th>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-row>
+      <tr>
+        @if (selectable()) {
+          <td>
+            <p-tablecheckbox [value]="row" [ariaLabel]="'table.selectRow' | transloco" />
+          </td>
+        }
+        @for (column of columns(); track column.field) {
+          <td [class.text-right]="column.align === 'end'">
+            @if (cellTemplate(); as template) {
+              <ng-container
+                [ngTemplateOutlet]="template"
+                [ngTemplateOutletContext]="cellContext(row, column)"
+              />
+            } @else {
+              {{ row[column.field] }}
+            }
+          </td>
+        }
+        @if (rowActionsTemplate(); as template) {
+          <td class="text-right whitespace-nowrap">
+            <ng-container
+              [ngTemplateOutlet]="template"
+              [ngTemplateOutletContext]="{ $implicit: row }"
+            />
+          </td>
+        }
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td class="empty-cell" [attr.colspan]="colspan()">
+          @if (!loading()) {
+            <ng-content select="[empty]">
+              <app-empty-state
+                icon="pi pi-inbox"
+                [title]="'table.emptyTitle' | transloco"
+                [description]="'table.emptyDescription' | transloco"
+              />
+            </ng-content>
+          }
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>

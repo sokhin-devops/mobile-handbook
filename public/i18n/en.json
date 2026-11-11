@@ -1,0 +1,206 @@
+{
+  "app": {
+    "name": "App Name"
+  },
+  "menu": {
+    "a": "MenuA",
+    "b": "MenuB",
+    "b1": "MenuB1",
+    "b2": "MenuB2",
+    "c": "MenuC",
+    "d": "MenuD",
+    "d1": "MenuD1",
+    "groupMore": "More"
+  },
+  "page": {
+    "a": "Page A"
+  },
+  "common": {
+    "addNew": "Add New",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "search": "Search",
+    "noResults": "No results",
+    "noResultsFor": "Nothing matches “{{ query }}”. Try another search."
+  },
+  "header": {
+    "mainNav": "Main navigation",
+    "quickNav": "Quick navigation",
+    "toggleMenu": "Toggle menu",
+    "organization": "Organisation",
+    "notifications": "Notifications",
+    "notificationsCount": "Notifications, {{ count }} unread",
+    "language": "Language",
+    "theme": "Theme",
+    "settings": "Settings",
+    "more": "More"
+  },
+  "sidebar": {
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar"
+  },
+  "layout": {
+    "skipToContent": "Skip to content",
+    "breadcrumb": "Breadcrumb",
+    "home": "Home",
+    "detail": "Detail",
+    "subNav": "Section navigation"
+  },
+  "notifications": {
+    "sample1": "A new record was added",
+    "sample2": "Your export is ready",
+    "sample3": "Org Name settings were updated",
+    "time1": "5 minutes ago",
+    "time2": "1 hour ago",
+    "time3": "Yesterday",
+    "markAllRead": "Mark all as read",
+    "emptyTitle": "You're all caught up",
+    "emptyDescription": "New notifications will appear here."
+  },
+  "theme": {
+    "primaryColor": "Primary colour",
+    "customColor": "Custom colour",
+    "hexLabel": "Hex colour",
+    "hexInvalid": "Enter a colour as #RGB or #RRGGBB.",
+    "darkMode": "Dark mode",
+    "layout": "Layout",
+    "layoutTop": "Top",
+    "layoutSide": "Side",
+    "reset": "Reset to default",
+    "colors": {
+      "green": "Green",
+      "blue": "Blue",
+      "indigo": "Indigo",
+      "purple": "Purple",
+      "pink": "Pink",
+      "red": "Red",
+      "orange": "Orange",
+      "teal": "Teal"
+    }
+  },
+  "toolbar": {
+    "period": "Period",
+    "year": "Year",
+    "previousPeriod": "Previous year",
+    "nextPeriod": "Next year",
+    "filter": "Filter",
+    "refresh": "Refresh"
+  },
+  "table": {
+    "actions": "Actions",
+    "selectAll": "Select all rows",
+    "selectRow": "Select row",
+    "emptyTitle": "No data yet",
+    "emptyDescription": "Records you add will show up here.",
+    "pageReport": "{first}–{last} of {totalRecords}"
+  },
+  "confirm": {
+    "deleteHeader": "Delete",
+    "deleteMessage": "Are you sure you want to delete this item?",
+    "deleteCount": "Delete {{ count }} selected item(s)? This cannot be undone."
+  },
+  "status": {
+    "active": "Active",
+    "pending": "Pending",
+    "inactive": "Inactive"
+  },
+  "role": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "member": "Member"
+  },
+  "detail": {
+    "title": "Org Name",
+    "subtitle": "Main branch",
+    "address": "Street 1, City",
+    "plan": "Plan",
+    "members": "Members",
+    "created": "Created",
+    "region": "Region"
+  },
+  "list": {
+    "code": "Code",
+    "name": "Name",
+    "contact": "Contact",
+    "status": "Status",
+    "date": "Date",
+    "amount": "Amount",
+    "download": "Download",
+    "downloadOptions": "More download formats",
+    "exportCsv": "CSV",
+    "exportXlsx": "Excel",
+    "exportPdf": "PDF",
+    "downloadStarted": "Preparing the {{ format }} file…",
+    "added": "{{ name }} was added.",
+    "deleted": "{{ count }} item(s) deleted.",
+    "emptyTitle": "No records found",
+    "emptyDescription": "There is nothing for this period yet. Add the first record to get started."
+  },
+  "dashboard": {
+    "gettingStarted": "Getting Started",
+    "stepsDone": "{{ done }} of {{ total }} steps done",
+    "done": "done",
+    "step1Title": "Set up your organisation",
+    "step1Text": "Add the basic details and members.",
+    "step1Action": "Open settings",
+    "step2Title": "Add your first record",
+    "step2Text": "Create a record from the MenuB1 list.",
+    "step2Action": "Go to MenuB1",
+    "step3Title": "Pick your colours",
+    "step3Text": "Choose a primary colour and layout.",
+    "step3Action": "Customise",
+    "statA": "Stat A",
+    "statB": "Stat B",
+    "statC": "Stat C",
+    "statD": "Stat D",
+    "statE": "Stat E",
+    "statF": "Stat F",
+    "chartWide": "Monthly overview",
+    "chartNarrow": "By category",
+    "seriesA": "Series A",
+    "seriesB": "Series B",
+    "categoryA": "Category A",
+    "categoryB": "Category B",
+    "categoryC": "Category C",
+    "categoryD": "Category D"
+  },
+  "setting": {
+    "title": "Setting",
+    "menuLabel": "Settings menu",
+    "a": "SettingA",
+    "aText": "Manage the people in this organisation.",
+    "b": "SettingB",
+    "bText": "Pending invitations.",
+    "c": "SettingC",
+    "cText": "Appearance and layout preferences.",
+    "role": "Role",
+    "invite": "Invite",
+    "inviteSent": "Invitation sent.",
+    "emptyTitle": "No one here yet",
+    "emptyDescription": "Invite people to see them in this list.",
+    "appearance": "Appearance",
+    "general": "General",
+    "leave": "Leave Organisation",
+    "leaveHeader": "Leave organisation?",
+    "leaveMessage": "You will lose access to {{ name }}.",
+    "leaveDone": "You left {{ name }} (demo only)."
+  },
+  "kiosk": {
+    "launcherTitle": "Page A runs without the shell",
+    "launcherText": "Routes with fullscreen: true hide the header, breadcrumb and menus, for screens such as a POS or a kiosk.",
+    "open": "Open Page A",
+    "exit": "Exit",
+    "welcome": "Welcome! Choose an option",
+    "tileA": "Option A",
+    "tileB": "Option B",
+    "tileC": "Option C",
+    "tileD": "Help"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The page you are looking for does not exist or has moved.",
+    "home": "Back to home"
+  }
+}
