@@ -37,7 +37,6 @@ import { DemoMember, RecordStatus, statusSeverity } from '../../demo-data';
 export class SettingsListComponent {
   /** Translation keys. */
   readonly title = input.required<string>();
-  readonly description = input<string>();
   readonly rows = input.required<DemoMember[]>();
 
   private readonly messages = inject(MessageService);

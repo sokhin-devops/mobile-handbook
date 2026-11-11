@@ -1,7 +1,6 @@
 <div class="settings">
   <aside class="settings-aside">
     <nav class="settings-nav" [attr.aria-label]="'setting.menuLabel' | transloco">
-      <p class="settings-heading">{{ 'setting.title' | transloco }}</p>
       <ul>
         @for (item of items(); track item.id) {
           <li>
