@@ -35,3 +35,24 @@ app-data-table {
     font-variant-numeric: tabular-nums;
   }
 }
+
+// Dialogs (p-dialog, p-confirmdialog), styled like the localize app: a 50px
+// header band in a light grey, separated from the content by a border.
+// Padding and type come from the preset (dialog tokens).
+.p-dialog {
+  overflow: hidden;
+
+  .p-dialog-header {
+    min-height: 3.125rem;
+    background: color-mix(in srgb, var(--color-bg) 50%, var(--color-surface));
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .p-dialog-title {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--color-text-secondary);
+  }
+}

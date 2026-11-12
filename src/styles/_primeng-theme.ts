@@ -62,6 +62,11 @@ export function createAppPreset(primaryHex: string) {
         // Same as --color-muted: 4.5:1 on the grey page background.
         mutedColor: 'light-dark(#646c79, {surface.400})',
       },
+      // A light backdrop like the localize app: the page stays visible behind
+      // dialogs and drawers.
+      mask: {
+        background: 'light-dark(rgba(0,0,0,0.12), rgba(0,0,0,0.5))',
+      },
       highlight: {
         color: 'light-dark(var(--color-primary-strong), rgba(255,255,255,.87))',
       },
@@ -120,8 +125,17 @@ export function createAppPreset(primaryHex: string) {
         summary: { fontWeight: 'var(--font-weight-semibold)' },
         detail: { fontSize: 'var(--font-size-sm)', fontWeight: 'var(--font-weight-regular)' },
       },
+      // Same layout as the localize app: a 50px light-grey header band with a
+      // bottom border (_overrides.scss), then the content and the footer buttons.
       dialog: {
-        title: { fontSize: 'var(--font-size-lg)', fontWeight: 'var(--font-weight-semibold)' },
+        header: { padding: '0 0.75rem 0 1.25rem' },
+        title: { fontSize: 'var(--font-size-md)', fontWeight: 'var(--font-weight-semibold)' },
+        content: { padding: '1.25rem' },
+        footer: { padding: '0 1.25rem 1.25rem', gap: '0.5rem' },
+      },
+      confirmdialog: {
+        icon: { size: '1.25rem', color: 'var(--color-danger)' },
+        content: { gap: '0.75rem' },
       },
       drawer: {
         title: { fontSize: 'var(--font-size-md)', fontWeight: 'var(--font-weight-semibold)' },
