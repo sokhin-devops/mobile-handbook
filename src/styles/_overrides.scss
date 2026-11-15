@@ -34,6 +34,21 @@ app-data-table {
   .p-datatable-tbody > tr > td.text-right {
     font-variant-numeric: tabular-nums;
   }
+
+  // Loading: a light veil over the rows (not the dark dialog mask) with the
+  // app loader (#loadingicon template) in the middle.
+  .p-datatable-mask.p-overlay-mask {
+    background: color-mix(in srgb, var(--color-surface) 65%, transparent);
+  }
+
+  .p-datatable-loading-icon {
+    display: contents;
+  }
+
+  // While the first page loads there are no rows yet: keep room for the loader.
+  .p-datatable-loading .p-datatable-table-container {
+    min-height: 12rem;
+  }
 }
 
 // Dialogs (p-dialog, p-confirmdialog), styled like the localize app: a 50px

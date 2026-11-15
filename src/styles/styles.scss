@@ -113,3 +113,12 @@
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
 }
+
+// Dark mode switch (ThemeService.setDarkMode): the browser snapshots the page
+// before and after, and the new theme grows out from the switch as a circle.
+// Turn off the default cross-fade so only that circle moves.
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

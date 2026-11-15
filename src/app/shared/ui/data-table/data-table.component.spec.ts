@@ -32,7 +32,7 @@ class ProjectedEmptyHost {
 }
 
 const transloco = TranslocoTestingModule.forRoot({
-  langs: { en: { table: { emptyTitle: 'No data yet' } } },
+  langs: { en: { table: { emptyTitle: 'No data yet' }, common: { loading: 'Loading…' } } },
   translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
   preloadLangs: true,
 });
@@ -72,6 +72,17 @@ describe('DataTableComponent empty state', () => {
     await fixture.whenStable();
 
     expect(element().querySelector('app-empty-state')).toBeNull();
+  });
+
+  it('shows the app loader over the table while loading', async () => {
+    expect(element().querySelector('app-loader')).toBeNull();
+
+    fixture.componentInstance.loading.set(true);
+    await fixture.whenStable();
+
+    const loader = element().querySelector('.p-datatable-mask app-loader');
+    expect(loader?.getAttribute('role')).toBe('status');
+    expect(loader?.textContent?.trim()).toBe('Loading…');
   });
 
   it('renders projected [empty] content instead of the default', async () => {

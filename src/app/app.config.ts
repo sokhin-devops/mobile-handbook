@@ -15,6 +15,7 @@ import { DEFAULT_APP_OPTIONS, PRIMEUI_LICENSE_KEY } from './core/config/app-opti
 import { TranslocoHttpLoader } from './core/i18n/transloco-loader';
 import { LanguageService, readStoredLanguage } from './core/services/language.service';
 import { PageMetaService } from './core/services/page-meta.service';
+import { SplashService } from './core/services/splash.service';
 import { readStoredTheme, ThemeService } from './core/services/theme.service';
 import { routes } from './app.routes';
 
@@ -58,6 +59,8 @@ export const appConfig: ApplicationConfig = {
       inject(ThemeService);
       inject(LanguageService);
       inject(PageMetaService);
+      // Keep the start-up screen until the first page is ready, then fade it out.
+      inject(SplashService).hideWhenReady();
     }),
   ],
 };

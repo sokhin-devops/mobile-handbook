@@ -69,15 +69,15 @@ To replace the menus without editing the defaults, provide your own config:
 
 ## What is where
 
-| Path | Contents |
-|---|---|
-| `src/app/core/config` | `MENU_CONFIG`, `APP_OPTIONS` (languages, organisations, layout default), theme presets |
+| Path                    | Contents                                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `src/app/core/config`   | `MENU_CONFIG`, `APP_OPTIONS` (languages, organisations, layout default), theme presets                                                                                         |
 | `src/app/core/services` | `LayoutService` (layout mode, sidebar, detail panel), `ThemeService`, `LanguageService`, `PageMetaService` (route data → breadcrumb/title), `MenuService`, `PermissionService` |
-| `src/app/core/utils` | Pure helpers: menu active state, breadcrumb builder, colour palette/contrast |
-| `src/app/layout` | Shell, header, sidebar, menu, mobile nav, sub-tabs, breadcrumb, detail panel, settings layout, theme customizer |
-| `src/app/shared/ui` | `page-toolbar`, `period-selector`, `data-table`, `empty-state`, `stat-card`, `chart-card`, `confirm-delete` |
-| `src/app/features` | Demo pages with mock data only (dashboard, list, settings, fullscreen page) |
-| `src/styles` | `_tokens.scss` (design tokens), `_primeng-theme.ts` (PrimeNG preset), `_overrides.scss`, `tailwind.css` |
+| `src/app/core/utils`    | Pure helpers: menu active state, breadcrumb builder, colour palette/contrast                                                                                                   |
+| `src/app/layout`        | Shell, header, sidebar, menu, mobile nav, sub-tabs, breadcrumb, detail panel, settings layout, theme customizer                                                                |
+| `src/app/shared/ui`     | `page-toolbar`, `period-selector`, `data-table`, `empty-state`, `stat-card`, `chart-card`, `confirm-delete`                                                                    |
+| `src/app/features`      | Demo pages with mock data only (dashboard, list, settings, fullscreen page)                                                                                                    |
+| `src/styles`            | `_tokens.scss` (design tokens), `_primeng-theme.ts` (PrimeNG preset), `_overrides.scss`, `tailwind.css`                                                                        |
 
 ## Layout and theme
 
@@ -100,6 +100,18 @@ To replace the menus without editing the defaults, provide your own config:
   dropdowns open as a panel in the header colour, flush under the bar. The side layout, drawer and
   bottom bar keep icons.
 - **Dark mode:** `.app-dark` on `<html>`, shared by PrimeNG (`darkModeSelector`) and Tailwind (`dark:`).
+  Switching it from the theme popover reveals the new theme as a circle growing out from the switch
+  (View Transitions API, `ThemeService.setDarkMode(dark, origin)`). Browsers without view transitions
+  and users who prefer reduced motion get an instant switch.
+- **App name:** shown in the header as a frosted pill with a solid icon tile (`app.component.html`
+  and `.scss`); it follows the header text and primary colours.
+- **Loading screen:** while the app starts, `src/index.html` shows the logo in a circle with a
+  spinning ring in the saved primary colour (light or dark background). `SplashService` keeps it
+  over the app until the first page is ready (page code loaded and rendered, translations and fonts
+  in), then fades it out over the finished page, so the user never sees an empty header or content.
+  It gives up after 20 seconds so it can never get stuck. To use your own logo, replace the
+  `<svg class="app-splash-logo">` there (an `<img src="logo.svg">` with the same class works too),
+  and change the header logo in `app.component.html`.
 
 ## Scrolling
 
@@ -129,15 +141,16 @@ the main client app's style (10px, flat grey thumb; `--scrollbar-*` tokens).
 
 ## Reusable components
 
-| Component | Inputs and slots |
-|---|---|
-| `app-shell` | slots `[logo]`, `[headerActions]` |
-| `app-menu` | `items`, `orientation` (`horizontal` / `vertical`), `collapsed` |
-| `app-page-toolbar` | `showPeriod`, `showFilter`, `showRefresh`, `[(period)]`, `[(filter)]`, `filterOptions`, `(refresh)`; slots `[left]`, `[actions]` |
-| `app-data-table` | `columns`, `rows`, `selectable`, `loading`, `[(selection)]`, `pageSize` (25), `pageSizeOptions`, `fill`; templates `#cell`, `#rowActions`; slot `[empty]` |
-| `app-empty-state` | `icon`, `title`, `description`; slot `[action]` |
-| `app-stat-card` | `icon`, `label`, `value`, `tone` (`peach`, `teal`, `lavender`, `sky`, `mint`, `pink`) |
-| `app-chart-card` | `title`, `legend`; the chart is projected |
-| `app-detail-panel` | `[(open)]`; slots `[start]`, `[end]` |
-| `app-settings-layout` | `menu` (defaults to `SETTINGS_MENU`); slot `[footerAction]` |
-| `ConfirmDeleteService` | `ask({ header, message, params })` → `Promise<boolean>` |
+| Component              | Inputs and slots                                                                                                                                          |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app-shell`            | slots `[logo]`, `[headerActions]`                                                                                                                         |
+| `app-menu`             | `items`, `orientation` (`horizontal` / `vertical`), `collapsed`                                                                                           |
+| `app-page-toolbar`     | `showPeriod`, `showFilter`, `showRefresh`, `[(period)]`, `[(filter)]`, `filterOptions`, `(refresh)`; slots `[left]`, `[actions]`                          |
+| `app-data-table`       | `columns`, `rows`, `selectable`, `loading`, `[(selection)]`, `pageSize` (25), `pageSizeOptions`, `fill`; templates `#cell`, `#rowActions`; slot `[empty]` |
+| `app-loader`           | `label` (translated), `size` (`md` / `sm`): the logo with a spinning ring; `app-data-table` shows it while `loading`                                      |
+| `app-empty-state`      | `icon`, `title`, `description`; slot `[action]`                                                                                                           |
+| `app-stat-card`        | `icon`, `label`, `value`, `tone` (`peach`, `teal`, `lavender`, `sky`, `mint`, `pink`)                                                                     |
+| `app-chart-card`       | `title`, `legend`; the chart is projected                                                                                                                 |
+| `app-detail-panel`     | `[(open)]`; slots `[start]`, `[end]`                                                                                                                      |
+| `app-settings-layout`  | `menu` (defaults to `SETTINGS_MENU`); slot `[footerAction]`                                                                                               |
+| `ConfirmDeleteService` | `ask({ header, message, params })` → `Promise<boolean>`                                                                                                   |

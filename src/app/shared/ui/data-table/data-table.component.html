@@ -81,6 +81,10 @@
       </tr>
     </ng-template>
 
+    <ng-template #loadingicon>
+      <app-loader [label]="'common.loading' | transloco" />
+    </ng-template>
+
     <ng-template #emptymessage>
       <tr>
         <td class="empty-cell" [attr.colspan]="colspan()">

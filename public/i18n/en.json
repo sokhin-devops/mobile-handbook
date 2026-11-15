@@ -23,7 +23,8 @@
     "edit": "Edit",
     "search": "Search",
     "noResults": "No results",
-    "noResultsFor": "Nothing matches “{{ query }}”. Try another search."
+    "noResultsFor": "Nothing matches “{{ query }}”. Try another search.",
+    "loading": "Loading…"
   },
   "header": {
     "mainNav": "Main navigation",

@@ -13,6 +13,7 @@ import { TranslocoPipe } from '@jsverse/transloco';
 import { TableModule } from 'primeng/table';
 import { LayoutService } from '../../../core/services/layout.service';
 import { EmptyStateComponent } from '../empty-state/empty-state.component';
+import { LoaderComponent } from '../loader/loader.component';
 
 let nextTableId = 0;
 
@@ -39,7 +40,7 @@ export interface DataTableRowContext<T> {
 
 /**
  * p-table wrapper with a light header row, optional row checkboxes, an action
- * column, sorting and an empty state.
+ * column, sorting, an empty state and the app loader while `loading` is true.
  *
  * Slots: `<ng-template #rowActions let-row>`, `<ng-template #cell ...>` for custom
  * cells, and `[empty]` to replace the default empty state.
@@ -50,7 +51,7 @@ export interface DataTableRowContext<T> {
  */
 @Component({
   selector: 'app-data-table',
-  imports: [NgTemplateOutlet, TranslocoPipe, TableModule, EmptyStateComponent],
+  imports: [NgTemplateOutlet, TranslocoPipe, TableModule, EmptyStateComponent, LoaderComponent],
   templateUrl: './data-table.component.html',
   styleUrl: './data-table.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

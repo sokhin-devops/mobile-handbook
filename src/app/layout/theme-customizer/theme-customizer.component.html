@@ -62,7 +62,7 @@
     <p-toggleswitch
       [inputId]="uid + '-dark'"
       [ngModel]="theme.darkMode()"
-      (ngModelChange)="theme.setDarkMode($event)"
+      (ngModelChange)="onDarkModeChange($event)"
     />
   </div>
 

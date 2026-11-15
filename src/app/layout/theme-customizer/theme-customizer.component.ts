@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DOCUMENT,
+  computed,
+  inject,
+  linkedSignal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { Button } from 'primeng/button';
@@ -32,6 +39,7 @@ export class ThemeCustomizerComponent {
   /** Prefix for element ids, unique per instance (the popover and a settings page can both show it). */
   protected readonly uid = `theme-customizer-${nextCustomizerId++}`;
   protected readonly theme = inject(ThemeService);
+  private readonly document = inject(DOCUMENT);
   protected readonly layout = inject(LayoutService);
 
   protected readonly presets = THEME_PRESETS.map((preset) => ({
@@ -58,5 +66,14 @@ export class ThemeCustomizerComponent {
     if (value) {
       this.theme.setPrimary(value);
     }
+  }
+
+  /** Switches the theme with the circle reveal starting at the switch itself. */
+  protected onDarkModeChange(dark: boolean): void {
+    const rect = this.document.getElementById(`${this.uid}-dark`)?.getBoundingClientRect();
+    const origin = rect
+      ? { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+      : undefined;
+    this.theme.setDarkMode(dark, origin);
   }
 }

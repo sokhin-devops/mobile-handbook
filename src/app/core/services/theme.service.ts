@@ -1,4 +1,12 @@
-import { DOCUMENT, Injectable, computed, effect, inject, signal } from '@angular/core';
+import {
+  ApplicationRef,
+  DOCUMENT,
+  Injectable,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { updatePreset } from '@primeuix/themes';
 import { primarySemantic } from '../../../styles/_primeng-theme';
 import { APP_OPTIONS } from '../config/app-options.config';
@@ -25,6 +33,14 @@ export interface StoredTheme {
 }
 
 const DARK_SURFACE = '#111827';
+/** Length of the dark mode reveal; matches the feel of the other UI transitions. */
+const THEME_SWITCH_MS = 550;
+
+/** A screen point (CSS pixels) the dark mode reveal grows from, usually the switch. */
+export interface ThemeSwitchOrigin {
+  x: number;
+  y: number;
+}
 
 export function readStoredTheme(): { primary: string; dark: boolean } {
   const stored = readStorage<StoredTheme>(THEME_STORAGE_KEY);
@@ -61,6 +77,7 @@ export function themeVariables(
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
+  private readonly appRef = inject(ApplicationRef);
   private readonly headerText = inject(APP_OPTIONS).headerText;
   private readonly initial = readStoredTheme();
   /** The primary colour the PrimeNG preset was last built with. */
@@ -105,8 +122,52 @@ export class ThemeService {
     return hex !== null;
   }
 
-  setDarkMode(dark: boolean): void {
-    this.darkMode.set(dark);
+  /**
+   * Switches light/dark. With an `origin`, the new theme grows out from that point
+   * as a circle (View Transitions API), so the whole page changes in one smooth
+   * motion instead of each part flipping on its own. Browsers without view
+   * transitions, and users who prefer reduced motion, get an instant switch.
+   */
+  setDarkMode(dark: boolean, origin?: ThemeSwitchOrigin): void {
+    if (dark === this.darkMode()) {
+      return;
+    }
+    const view = this.document.defaultView;
+    const reduceMotion = view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? true;
+    if (!origin || !view || reduceMotion || !this.document.startViewTransition) {
+      this.darkMode.set(dark);
+      return;
+    }
+
+    const transition = this.document.startViewTransition(() => {
+      // The browser has captured the old page; apply the new theme right away
+      // (tick runs the effect above and re-renders) so it captures the new one.
+      this.darkMode.set(dark);
+      this.appRef.tick();
+    });
+
+    // Far corner distance, so the circle covers the whole screen at the end.
+    const radius = Math.hypot(
+      Math.max(origin.x, view.innerWidth - origin.x),
+      Math.max(origin.y, view.innerHeight - origin.y),
+    );
+    void transition.ready
+      .then(() =>
+        this.document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${origin.x}px ${origin.y}px)`,
+              `circle(${radius}px at ${origin.x}px ${origin.y}px)`,
+            ],
+          },
+          {
+            duration: THEME_SWITCH_MS,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+            pseudoElement: '::view-transition-new(root)',
+          },
+        ),
+      )
+      .catch(() => undefined);
   }
 
   reset(): void {
