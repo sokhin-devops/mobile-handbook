@@ -1,7 +1,7 @@
 // PrimeNG deep overrides. Keep this file small: colours come from the preset
 // (_primeng-theme.ts), so only layout-specific tweaks live here.
 
-// Header popup menus (organisation, language). Colours come from the menu's
+// Header popup menus (organisation). Colours come from the menu's
 // `dt` tokens in app-header; these rules attach the panel flush under the
 // header bar and mark the current entry like the menu bar's dropdown.
 .p-menu.app-header-menu {
@@ -14,14 +14,19 @@
   }
 }
 
-// Tables. The header row's colours and type come from the preset (datatable
-// tokens); these only handle spacing and number alignment.
+// Tables. The header row's colours and weight come from the preset (datatable
+// tokens); these handle the title size, spacing and number alignment.
 app-data-table {
   // One line per cell keeps every row the same compact height; narrow
   // screens scroll the table sideways instead of wrapping.
   .p-datatable-thead > tr > th,
   .p-datatable-tbody > tr > td {
     white-space: nowrap;
+  }
+
+  // 13px column titles (PrimeUI themes 2.x has no font-size token for them).
+  .p-datatable-column-title {
+    font-size: var(--font-size-sm);
   }
 
   // Space between a column title and its sort icon.
@@ -49,6 +54,11 @@ app-data-table {
   .p-datatable-loading .p-datatable-table-container {
     min-height: 12rem;
   }
+}
+
+// Paginator "1–25 of 44" text at the small size (no font-size token in themes 2.x).
+.p-paginator-current {
+  font-size: var(--font-size-sm);
 }
 
 // Dialogs (p-dialog, p-confirmdialog), styled like the localize app: a 50px

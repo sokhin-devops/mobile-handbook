@@ -113,29 +113,27 @@
       </div>
     </p-popover>
 
-    <!-- Language -->
-    <button
-      type="button"
-      class="header-action"
-      aria-haspopup="menu"
-      [class.is-open]="languageMenuOpen()"
-      [attr.aria-expanded]="languageMenuOpen()"
-      [attr.aria-label]="('header.language' | transloco) + ': ' + language.currentOption().name"
-      (click)="languageMenu.toggle($event)"
-    >
-      <i class="pi pi-globe" aria-hidden="true"></i>
-      <span class="header-lang-code">{{ language.currentOption().short }}</span>
-    </button>
-    <p-menu
-      #languageMenu
-      [model]="languageItems()"
-      [popup]="true"
-      appendTo="body"
-      styleClass="app-header-menu"
-      [dt]="menuTokens"
-      (onShow)="languageMenuOpen.set(true)"
-      (onHide)="languageMenuOpen.set(false)"
-    />
+    <!-- Language toggle (only when the app offers more than one): one click switches -->
+    @if (language.languages.length > 1) {
+      <div class="lang-toggle" role="group" [attr.aria-label]="'header.language' | transloco">
+        @for (option of language.languages; track option.code) {
+          @let active = option.code === language.current();
+          <button
+            type="button"
+            class="lang-option"
+            [class.is-active]="active"
+            [attr.aria-pressed]="active"
+            [attr.aria-label]="option.name"
+            [attr.lang]="option.code"
+            [pTooltip]="option.name"
+            tooltipPosition="bottom"
+            (click)="language.use(option.code)"
+          >
+            {{ option.short }}
+          </button>
+        }
+      </div>
+    }
 
     <!-- Theme customizer -->
     <button

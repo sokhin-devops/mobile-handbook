@@ -26,7 +26,7 @@ interface HeaderNotification {
 }
 
 /**
- * Design tokens for the header's popup menus (organisation, language), so they
+ * Design tokens for the header's popup menus (organisation), so they
  * match the menu bar's dropdowns: header colour, full-width rows, darker band.
  */
 const HEADER_MENU_TOKENS = {
@@ -123,7 +123,6 @@ export class AppHeaderComponent {
 
   // Open state of each popup, so its trigger shows the same band as an open menu.
   protected readonly orgMenuOpen = signal(false);
-  protected readonly languageMenuOpen = signal(false);
   protected readonly notificationsOpen = signal(false);
   protected readonly themeOpen = signal(false);
 
@@ -137,14 +136,6 @@ export class AppHeaderComponent {
     this.options.organizations.map((org) =>
       selectableItem(org.name, org.id === this.organization()?.id, () =>
         this.organization.set(org),
-      ),
-    ),
-  );
-
-  protected readonly languageItems = computed<PrimeMenuItem[]>(() =>
-    this.language.languages.map((option) =>
-      selectableItem(option.name, option.code === this.language.current(), () =>
-        this.language.use(option.code),
       ),
     ),
   );

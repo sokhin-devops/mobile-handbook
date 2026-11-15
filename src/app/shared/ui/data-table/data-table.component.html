@@ -21,7 +21,7 @@
         @if (selectable()) {
           <th class="w-12">
             <!-- A real <label> names the checkbox (PrimeNG's ariaLabel is only applied after the data changes). -->
-            <p-tableheadercheckbox [inputId]="uid + '-select-all'" />
+            <p-tableHeaderCheckbox [inputId]="uid + '-select-all'" />
             <label class="sr-only" [for]="uid + '-select-all'">{{
               'table.selectAll' | transloco
             }}</label>
@@ -35,7 +35,7 @@
               [class.text-right]="column.align === 'end'"
             >
               <span class="p-datatable-column-title">{{ column.header | transloco }}</span>
-              <p-sorticon [field]="column.field" />
+              <p-sortIcon [field]="column.field" />
             </th>
           } @else {
             <th [style.width]="column.width" [class.text-right]="column.align === 'end'">
@@ -55,7 +55,7 @@
       <tr>
         @if (selectable()) {
           <td>
-            <p-tablecheckbox [value]="row" [ariaLabel]="'table.selectRow' | transloco" />
+            <p-tableCheckbox [value]="row" [ariaLabel]="'table.selectRow' | transloco" />
           </td>
         }
         @for (column of columns(); track column.field) {

@@ -1,6 +1,6 @@
 # App Layout
 
-A reusable, config-driven application shell built with Angular 22, PrimeNG 22, SCSS and Tailwind CSS 4.
+A reusable, config-driven application shell built with Angular 21, PrimeNG 21, SCSS and Tailwind CSS 4.
 Menus, breadcrumbs, sub-tabs and page chrome all come from configuration and route `data`, so the same
 layout works for any product without changing components.
 
@@ -13,9 +13,9 @@ npm test           # unit tests (Vitest)
 npm run build      # production build → dist/layout
 ```
 
-> PrimeNG 22 checks for a PrimeUI license key and shows a small "Invalid PrimeUI License" badge when
-> none is set. Put your key in `PRIMEUI_LICENSE_KEY` in
-> [src/app/core/config/app-options.config.ts](src/app/core/config/app-options.config.ts).
+> `primeng`, `primeicons` and `@primeuix/themes` are pinned to exact versions (21.1.10, 7.0.0, 2.0.3),
+> the last MIT-licensed releases. From PrimeNG 22 / primeicons 8 the packages use the commercial
+> PrimeUI license and need a license key, so don't upgrade them with `npm update` / `ng update`.
 
 ## Add a menu item and a page
 

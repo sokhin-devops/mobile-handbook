@@ -97,7 +97,8 @@ export function createAppPreset(primaryHex: string) {
       tag: {
         root: { fontSize: 'var(--font-size-xs)', fontWeight: 'var(--font-weight-semibold)' },
       },
-      // Light grey header row with 13px semibold titles.
+      // Light grey header row with semibold titles (their 13px size is set in
+      // _overrides.scss: this theme version has no column-title font-size token).
       datatable: {
         headerCell: {
           background: 'var(--color-bg)',
@@ -107,19 +108,17 @@ export function createAppPreset(primaryHex: string) {
           padding: '0.5rem 0.75rem',
         },
         columnTitle: {
-          fontSize: 'var(--font-size-sm)',
           fontWeight: 'var(--font-weight-semibold)',
         },
-        // Compact rows (about 38px with small action buttons). Aura sets the body
-        // font weight to a font size by mistake; keep body cells regular.
-        bodyCell: { fontWeight: 'var(--font-weight-regular)', padding: '0.3125rem 0.75rem' },
+        // Compact rows (about 38px with small action buttons).
+        bodyCell: { padding: '0.3125rem 0.75rem' },
         // The paginator stays at the bottom of the card, so it gets a top border.
         paginatorBottom: { borderWidth: '1px 0 0 0' },
       },
       paginator: {
         root: { padding: '0.3125rem 0.75rem' },
+        // The "1–25 of 44" text size is set in _overrides.scss (no token for it).
         navButton: { width: '2rem', height: '2rem' },
-        currentPageReport: { fontSize: 'var(--font-size-sm)' },
       },
       toast: {
         summary: { fontWeight: 'var(--font-weight-semibold)' },
