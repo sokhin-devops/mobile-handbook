@@ -9,7 +9,7 @@ describe('App', () => {
       imports: [
         App,
         TranslocoTestingModule.forRoot({
-          langs: { en: { app: { name: 'Mobile Frameworks' } } },
+          langs: { en: { app: { name: 'Mobile Handbook' } } },
           translocoConfig: { availableLangs: ['en'], defaultLang: 'en' },
           preloadLangs: true,
         }),
@@ -25,7 +25,7 @@ describe('App', () => {
 
     expect(element.querySelector('app-shell app-header')).not.toBeNull();
     expect(element.querySelector('app-header .app-logo')?.textContent).toContain(
-      'Mobile Frameworks',
+      'Mobile Handbook',
     );
     expect(element.querySelector('main#main-content')).not.toBeNull();
   });

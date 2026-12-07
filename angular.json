@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "mobile-frameworks": {
+    "mobile-handbook": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -95,10 +95,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "mobile-frameworks:build:production"
+              "buildTarget": "mobile-handbook:build:production"
             },
             "development": {
-              "buildTarget": "mobile-frameworks:build:development"
+              "buildTarget": "mobile-handbook:build:development"
             }
           },
           "defaultConfiguration": "development"

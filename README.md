@@ -1,13 +1,13 @@
-# Mobile Frameworks Compared
+# Mobile Handbook
 
-An Angular version of `../Mobile Frameworks Compared.html`. It compares Flutter with Jetpack Compose, Kotlin Multiplatform and SwiftUI side by side, and it uses the App Layout shell (`D:\Project_Learning\applayout`): Angular 21, PrimeNG 21, SCSS and Tailwind CSS 4.
+An Angular app for mobile developers: side-by-side comparisons of Flutter with Jetpack Compose, Kotlin Multiplatform and SwiftUI (ported from `../Mobile Frameworks Compared.html`), plus interview questions by topic. It uses the App Layout shell (`D:\Project_Learning\applayout`): Angular 21, PrimeNG 21, SCSS and Tailwind CSS 4.
 
 ## Run
 
 ```bash
 npm install
 npm start          # http://localhost:4200
-npm run build      # dist/mobile-frameworks
+npm run build      # dist/mobile-handbook
 npm test
 ```
 
