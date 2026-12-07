@@ -20,26 +20,26 @@
   }
 </label>
 
-<select
-  #jump
+<p-select
   class="jump"
-  [attr.aria-label]="'docs.jump' | transloco"
-  (change)="navigate.emit(jump.value)"
+  [options]="jumpOptions()"
+  [group]="true"
+  optionLabel="label"
+  optionValue="value"
+  optionDisabled="disabled"
+  optionGroupLabel="label"
+  optionGroupChildren="items"
+  [ngModel]="activeId() || null"
+  [ariaLabel]="'docs.jump' | transloco"
+  [placeholder]="'docs.jump' | transloco"
+  appendTo="body"
+  scrollHeight="20rem"
+  (onChange)="$event.value && navigate.emit($event.value)"
 >
-  @for (group of groups(); track group.label) {
-    <optgroup [label]="group.label | transloco">
-      @for (section of group.sections; track section.id) {
-        <option
-          [value]="section.id"
-          [selected]="section.id === activeId()"
-          [disabled]="!hasHits(section.id)"
-        >
-          {{ section.short }}
-        </option>
-      }
-    </optgroup>
-  }
-</select>
+  <ng-template #group let-group>
+    <span class="jump-group">{{ group.label | transloco }}</span>
+  </ng-template>
+</p-select>
 
 <nav class="toc" [attr.aria-label]="'docs.sections' | transloco">
   @for (group of groups(); track group.label) {

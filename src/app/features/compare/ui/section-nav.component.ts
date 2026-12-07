@@ -8,17 +8,19 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { Select } from 'primeng/select';
 import { NavGroup } from '../compare.model';
 
 /**
  * Search box plus the list of sections, grouped. Wide screens show the list;
- * narrow screens show a sticky bar with a jump select instead.
+ * narrow screens show a sticky bar with a PrimeNG jump menu instead.
  * `/` anywhere focuses the search box; Escape in it clears the search.
  */
 @Component({
   selector: 'app-section-nav',
-  imports: [TranslocoPipe],
+  imports: [TranslocoPipe, FormsModule, Select],
   templateUrl: './section-nav.component.html',
   styleUrl: './section-nav.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,6 +39,18 @@ export class SectionNavComponent {
   private readonly searchInput = viewChild.required<ElementRef<HTMLInputElement>>('search');
 
   protected readonly searching = computed(() => this.query().trim().length > 0);
+
+  /** Grouped options for the narrow-screen jump menu. Group labels are i18n keys. */
+  protected readonly jumpOptions = computed(() =>
+    this.groups().map((group) => ({
+      label: group.label,
+      items: group.sections.map((section) => ({
+        label: section.short,
+        value: section.id,
+        disabled: !this.hasHits(section.id),
+      })),
+    })),
+  );
 
   protected hasHits(id: string): boolean {
     return (this.counts().get(id) ?? 0) > 0;
