@@ -136,9 +136,42 @@
         }
       </div>
     } @else if (data.isLoading()) {
-      <div class="iv-loading app-card" role="status">
-        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-        {{ 'interview.loading' | transloco }}
+      <div class="sk-page" role="status" aria-busy="true">
+        <span class="sr-only">{{ 'interview.loading' | transloco }}</span>
+
+        <!-- Hero placeholder: eyebrow, title, lede, level filter -->
+        <section class="iv-hero app-card" aria-hidden="true">
+          <span class="sk sk-eyebrow"></span>
+          <span class="sk sk-title"></span>
+          <span class="sk sk-line"></span>
+          <span class="sk sk-line sk-short"></span>
+          <div class="sk-tools">
+            @for (_ of [1, 2, 3, 4]; track $index) {
+              <span class="sk sk-pill"></span>
+            }
+          </div>
+        </section>
+
+        <!-- Section placeholders: heading, intro and a few questions -->
+        @for (_ of [1, 2]; track $index) {
+          <section class="sec app-card" aria-hidden="true">
+            <div class="sk-head">
+              <span class="sk sk-heading"></span>
+              <span class="sk sk-count"></span>
+            </div>
+            <span class="sk sk-line sk-intro"></span>
+            @for (_ of [1, 2, 3]; track $index) {
+              <div class="sk-qa">
+                <span class="sk sk-num"></span>
+                <div class="sk-qa-text">
+                  <span class="sk sk-line"></span>
+                  <span class="sk sk-line sk-mid"></span>
+                </div>
+                <span class="sk sk-badge"></span>
+              </div>
+            }
+          </section>
+        }
       </div>
     }
   </div>
