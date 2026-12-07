@@ -675,6 +675,85 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'webviews',
+      title: 'WebViews and embedded web content',
+      short: 'WebViews',
+      intro: 'When and how to embed web content safely, and how native and web code talk to each other.',
+      questions: [
+        {
+          q: 'Which WebView options exist on each platform?',
+          level: 'junior',
+          a: 'Android uses `android.webkit.WebView`, iOS uses `WKWebView` (the old `UIWebView` is removed), and Flutter typically uses the `webview_flutter` plugin that wraps both.',
+          points: [
+            'Android WebView is updated through the Play Store, separately from the OS.',
+            'Every iOS browser engine view is WebKit-based.',
+          ],
+          remember: 'Android WebView, iOS WKWebView, Flutter wraps both.',
+        },
+        {
+          q: 'When should you open a link in an in-app browser tab instead of a WebView?',
+          level: 'junior',
+          a: 'Use Custom Tabs on Android or `SFSafariViewController` on iOS for external pages and OAuth sign-in; use a WebView only for your own content that needs native integration.',
+          points: [
+            'Browser tabs share cookies and saved passwords with the browser.',
+            'Your app cannot read or inject script into a browser tab, which protects users.',
+            'Google and other providers block OAuth inside embedded WebViews.',
+          ],
+          remember: 'Other people\'s pages go in a browser tab, yours can go in a WebView.',
+        },
+        {
+          q: 'How do native code and JavaScript communicate in a WebView?',
+          level: 'mid',
+          a: 'Native calls into the page with `evaluateJavascript` (Android) or `evaluateJavaScript` (iOS), and the page calls native through a registered bridge such as `addJavascriptInterface` or a `WKScriptMessageHandler`.',
+          code: {
+            lang: 'swift',
+            code: "let config = WKWebViewConfiguration()\nconfig.userContentController.add(handler, name: \"app\")\nlet webView = WKWebView(frame: .zero, configuration: config)\n// JS: window.webkit.messageHandlers.app.postMessage({ type: 'close' })",
+          },
+          points: [
+            'Treat every message from the page as untrusted input.',
+            'Use a small, versioned message format such as JSON with a type field.',
+          ],
+          remember: 'Evaluate script one way, message handler the other way.',
+        },
+        {
+          q: 'How do you restrict which URLs a WebView can load?',
+          level: 'mid',
+          a: 'Intercept navigation (`shouldOverrideUrlLoading` on Android, `decidePolicyFor navigationAction` on iOS), allow only your trusted HTTPS hosts, and send everything else to the system browser.',
+          code: {
+            lang: 'kotlin',
+            code: "webView.webViewClient = object : WebViewClient() {\n  override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {\n    val host = request.url.host ?: return true\n    if (host == \"app.example.com\") return false\n    startActivity(Intent(Intent.ACTION_VIEW, request.url))\n    return true\n  }\n}",
+          },
+          points: [
+            'Compare the parsed host exactly, not with `contains`.',
+            'Block `file://` and `javascript:` URLs from untrusted sources.',
+          ],
+          remember: 'Allowlist hosts, push the rest to the browser.',
+        },
+        {
+          q: 'What are the main security risks of a JavaScript bridge?',
+          level: 'senior',
+          a: 'If untrusted content loads in the WebView, it can call every exposed native method, so a bridge can leak tokens or trigger actions; expose minimal methods, check the origin of each call and never load third-party content in a bridged WebView.',
+          points: [
+            'On Android, prefer `WebViewCompat.addWebMessageListener` with allowed origin rules over `addJavascriptInterface`.',
+            'Keep file access and universal file access disabled.',
+            'Do not pass long-lived auth tokens into the page.',
+          ],
+          remember: 'A bridge is an API: any page you load can call it.',
+        },
+        {
+          q: 'When does a hybrid screen in a WebView make sense, and what does it cost?',
+          level: 'senior',
+          a: 'It fits content that changes often or is shared with the web, such as help pages, checkout or campaign pages; the cost is weaker performance, offline support, accessibility and native feel, plus review risk if the app is mostly a website.',
+          points: [
+            'Preload or cache web content so screens do not open blank.',
+            'Match native navigation, back handling and theming.',
+            'Apple can reject apps that are only a wrapped website.',
+          ],
+          remember: 'Web for content that changes, native for core flows.',
+        },
+      ],
+    },
   ],
 };
 

@@ -713,6 +713,85 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'network-security',
+      title: 'Network security',
+      short: 'Security',
+      intro: 'How mobile apps protect data in transit and resist interception and tampering.',
+      questions: [
+        {
+          q: 'Why must apps use HTTPS for all traffic?',
+          level: 'junior',
+          a: 'HTTPS encrypts traffic with TLS and verifies the server\'s identity, so attackers on the same network cannot read or modify requests. Plain HTTP exposes tokens and personal data on public Wi-Fi.',
+          points: [
+            'TLS gives confidentiality, integrity and server authentication.',
+            'Use TLS 1.2 or newer; prefer TLS 1.3.',
+          ],
+          remember: 'No HTTPS, no privacy.',
+        },
+        {
+          q: 'How do Android and iOS block cleartext traffic by default?',
+          level: 'junior',
+          a: 'Android blocks cleartext HTTP by default for modern target SDKs, configured through a Network Security Config XML. iOS App Transport Security (ATS) requires HTTPS with strong TLS unless you add exceptions in Info.plist.',
+          points: [
+            'Scope exceptions to specific domains, never allow all.',
+            'App Review may ask you to justify broad ATS exceptions.',
+          ],
+          code: {
+            lang: 'plain',
+            code: '<!-- res/xml/network_security_config.xml -->\n<network-security-config>\n    <base-config cleartextTrafficPermitted="false" />\n    <domain-config cleartextTrafficPermitted="true">\n        <domain includeSubdomains="false">10.0.2.2</domain>\n    </domain-config>\n</network-security-config>',
+          },
+          remember: 'Cleartext is off unless you opt in.',
+        },
+        {
+          q: 'What is a man-in-the-middle attack and how does TLS prevent it?',
+          level: 'mid',
+          a: 'An attacker sits between the app and the server, reading or altering traffic. TLS prevents it by checking that the server\'s certificate chains to a trusted CA and matches the hostname, so an impostor cannot present a valid certificate.',
+          points: [
+            'Never disable certificate or hostname verification, even "temporarily".',
+            'A user-installed or compromised CA can still enable interception.',
+          ],
+          remember: 'Trusted chain plus matching hostname.',
+        },
+        {
+          q: 'How do you implement certificate pinning, and what are the risks?',
+          level: 'mid',
+          a: 'Pin the hash of the server\'s public key (SPKI) so the app only trusts certificates with that key, using OkHttp `CertificatePinner`, Android Network Security Config, or a `URLSession` delegate on iOS. The risk is bricking the app if the key rotates, so always ship backup pins and an expiry plan.',
+          points: [
+            'Pin public keys, not leaf certificates.',
+            'Include at least one backup key you control.',
+            'Weigh it against operational cost; many apps rely on standard TLS alone.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'val pinner = CertificatePinner.Builder()\n    .add("api.example.com", "sha256/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=")\n    .add("api.example.com", "sha256/BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=")\n    .build()\n\nval client = OkHttpClient.Builder().certificatePinner(pinner).build()',
+          },
+          remember: 'Pin the key, keep a backup.',
+        },
+        {
+          q: 'Why should you never ship API secrets in the app binary?',
+          level: 'senior',
+          a: 'Anything in the app can be extracted by decompiling or by inspecting traffic on a device the attacker controls. Keep real secrets on your backend and have the app call your server, which talks to third-party APIs on its behalf.',
+          points: [
+            'Obfuscation only slows attackers down.',
+            'Use short-lived, user-scoped tokens instead of static keys.',
+            'Restrict any key that must ship, for example by app signature or bundle ID.',
+          ],
+          remember: 'The client is hostile territory.',
+        },
+        {
+          q: 'How can the backend verify that requests come from your genuine app?',
+          level: 'senior',
+          a: 'Use platform attestation: Play Integrity API on Android and App Attest with DeviceCheck on iOS. The app gets a signed token from the platform, and the server verifies it before trusting the request.',
+          points: [
+            'Verification must happen on the server, not in the app.',
+            'Treat attestation as one risk signal, combined with rate limiting and auth.',
+            'Cache verdicts and handle failures gracefully to avoid locking out real users.',
+          ],
+          remember: 'Let the platform vouch, let the server decide.',
+        },
+      ],
+    },
   ],
 };
 

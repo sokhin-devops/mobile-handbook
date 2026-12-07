@@ -668,6 +668,84 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'network-data',
+      title: 'Testing network and data layers',
+      short: 'Data layer',
+      intro: 'How to test API clients, local databases and repositories without a flaky real backend.',
+      questions: [
+        {
+          q: 'How do you unit test code that makes HTTP requests?',
+          level: 'junior',
+          a: 'Hide the HTTP client behind an interface or inject it, then in tests return canned responses from a fake or mock client instead of calling the network.',
+          points: [
+            'Test success, error status codes, timeouts and malformed bodies.',
+            'Unit tests should never depend on the internet.',
+          ],
+          remember: 'Inject the client, fake the response.',
+        },
+        {
+          q: 'What is a JSON fixture and why use one?',
+          level: 'junior',
+          a: 'A fixture is a saved sample API response stored as a file in the test folder; tests load it to check parsing against realistic data.',
+          points: [
+            'Capture fixtures from real responses, then strip personal data.',
+            'Add fixtures for edge cases such as null fields and empty lists.',
+          ],
+          remember: 'Real payloads on disk make parsing tests honest.',
+        },
+        {
+          q: 'How do you test an API client with a mock web server?',
+          level: 'mid',
+          a: 'Start a local server such as OkHttp `MockWebServer`, point the client at its URL, queue responses and then assert both the parsed result and the recorded request.',
+          code: {
+            lang: 'kotlin',
+            code: "val server = MockWebServer()\nserver.enqueue(MockResponse().setResponseCode(200).setBody(fixture(\"user.json\")))\nserver.start()\nval api = createApi(baseUrl = server.url(\"/\"))\n\nval user = api.getUser(\"42\")\n\nassertEquals(\"Ada\", user.name)\nassertEquals(\"/users/42\", server.takeRequest().path)\nserver.shutdown()",
+          },
+          points: [
+            'This tests real serialization, headers and HTTP handling.',
+            'On iOS a custom `URLProtocol` gives the same effect; in Dart use `MockClient` from `package:http/testing.dart`.',
+          ],
+          remember: 'Real HTTP stack, fake server.',
+        },
+        {
+          q: 'How do you test a local database layer?',
+          level: 'mid',
+          a: 'Run real queries against an in-memory database (Room `inMemoryDatabaseBuilder`, an in-memory SQLDelight driver, Drift `NativeDatabase.memory()` or a SwiftData in-memory container) so each test starts clean and fast.',
+          code: {
+            lang: 'dart',
+            code: "late AppDatabase db;\n\nsetUp(() => db = AppDatabase(NativeDatabase.memory()));\ntearDown(() => db.close());\n\ntest('inserts and reads a todo', () async {\n  await db.into(db.todos).insert(TodosCompanion.insert(title: 'Buy milk'));\n  final all = await db.select(db.todos).get();\n  expect(all.single.title, 'Buy milk');\n});",
+          },
+          points: [
+            'Do not mock the database itself; test the real SQL.',
+            'Test migrations separately from older schema versions.',
+          ],
+          remember: 'Real queries, throwaway database.',
+        },
+        {
+          q: 'How do you test database migrations?',
+          level: 'senior',
+          a: 'Create a database at the old schema version, insert data, run the migration and check both the new schema and that the data survived; Room `MigrationTestHelper` and Drift schema tests automate this.',
+          points: [
+            'Export and commit schema files for every version.',
+            'Test every path users can take, such as version 3 straight to 7.',
+            'A broken migration can crash the app on launch for every upgrading user.',
+          ],
+          remember: 'Old schema in, real data out the other side.',
+        },
+        {
+          q: 'What is contract testing and when is it worth it for a mobile app?',
+          level: 'senior',
+          a: 'Contract testing checks that the client and the API agree on request and response shapes, using a shared spec such as OpenAPI or consumer-driven tools like Pact, so breaking backend changes fail in CI instead of in production.',
+          points: [
+            'Most valuable when separate teams own the app and the backend.',
+            'Old app versions stay installed for months, so the API must keep old contracts working.',
+            'Generated clients from an OpenAPI spec reduce drift.',
+          ],
+          remember: 'Shipped app versions live forever; the contract must too.',
+        },
+      ],
+    },
   ],
 };
 

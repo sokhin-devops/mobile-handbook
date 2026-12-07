@@ -599,6 +599,83 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'storage-perf',
+      title: 'Data and storage performance',
+      short: 'Storage',
+      intro: 'How to keep local reads, writes and data processing fast and off the main thread.',
+      questions: [
+        {
+          q: 'Why should disk and database work never run on the main thread?',
+          level: 'junior',
+          a: 'Disk I/O has unpredictable latency, especially on cheap flash storage, so blocking the main thread causes dropped frames and, on Android, ANRs after about five seconds of unresponsiveness.',
+          points: [
+            'Android `StrictMode` can flag disk access on the main thread.',
+            'Room refuses main-thread queries by default.',
+          ],
+          remember: 'The main thread draws; it does not wait on disk.',
+        },
+        {
+          q: 'When should you use key-value storage versus a database?',
+          level: 'junior',
+          a: 'Use key-value storage (DataStore, `UserDefaults`, shared preferences) for small settings, and a database for larger, structured or queryable data.',
+          points: [
+            'Key-value stores often load the whole file into memory.',
+            'Storing large JSON blobs in preferences slows startup.',
+          ],
+          remember: 'Settings in key-value, records in a database.',
+        },
+        {
+          q: 'How do you speed up many database inserts?',
+          level: 'mid',
+          a: 'Wrap them in a single transaction so the database commits once instead of once per row, and use batch insert APIs where available.',
+          code: {
+            lang: 'kotlin',
+            code: "@Dao\ninterface ItemDao {\n  @Insert(onConflict = OnConflictStrategy.REPLACE)\n  suspend fun insertAll(items: List<Item>)\n}\n\n// One transaction for the whole list\nitemDao.insertAll(items)",
+          },
+          points: [
+            'Each separate commit forces a slow sync to disk.',
+            'Batching can turn seconds into milliseconds for thousands of rows.',
+          ],
+          remember: 'One transaction, many rows.',
+        },
+        {
+          q: 'How do indexes help query performance, and what do they cost?',
+          level: 'mid',
+          a: 'An index lets SQLite find rows by a column without scanning the whole table, which makes filtered and sorted queries much faster; the cost is extra storage and slower writes.',
+          points: [
+            'Index columns used in `WHERE`, `JOIN` and `ORDER BY`.',
+            'Use `EXPLAIN QUERY PLAN` to check whether a query scans the table.',
+          ],
+          remember: 'Indexes trade write speed for read speed.',
+        },
+        {
+          q: 'How do you parse a large JSON response without janking the UI?',
+          level: 'senior',
+          a: 'Decode it on a background thread or isolate, stream or page large payloads instead of loading everything at once, and parse only the fields you need into compact models.',
+          code: {
+            lang: 'dart',
+            code: "Future<List<Product>> parseProducts(String body) {\n  return Isolate.run(() {\n    final list = jsonDecode(body) as List<dynamic>;\n    return list\n        .map((e) => Product.fromJson(e as Map<String, dynamic>))\n        .toList();\n  });\n}",
+          },
+          points: [
+            'In Kotlin use `withContext(Dispatchers.Default)` for CPU-bound decoding.',
+            'Ask the backend for pagination instead of one huge payload.',
+          ],
+          remember: 'Big parses belong off the UI thread.',
+        },
+        {
+          q: 'How would you design an offline cache that stays fast as data grows?',
+          level: 'senior',
+          a: 'Store normalized data in a database with indexes, expose it as observable queries the UI reads from, sync changes in the background in batches, and evict or prune old data with a clear size or age policy.',
+          points: [
+            'Let the UI read only the local database, a single source of truth.',
+            'Use paging so screens load only visible rows.',
+            'Enable SQLite WAL mode so reads do not block on writes (Room does this by default).',
+          ],
+          remember: 'Local database as truth, background sync, bounded size.',
+        },
+      ],
+    },
   ],
 };
 

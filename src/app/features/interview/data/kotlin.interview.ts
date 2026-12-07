@@ -733,6 +733,87 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'java-interop',
+      title: 'Java interop',
+      short: 'Interop',
+      intro: 'How Kotlin code calls Java and stays pleasant to call from Java.',
+      questions: [
+        {
+          q: 'Can Kotlin and Java code live in the same module?',
+          level: 'junior',
+          a: 'Yes. Kotlin and Java files compile together in one module and can call each other directly, because both target JVM bytecode.',
+          points: [
+            'Kotlin sees Java getters and setters as properties.',
+            'Java sees Kotlin properties as `getX()` and `setX()` methods.',
+            'Top-level Kotlin functions become static methods on a `FileNameKt` class.',
+          ],
+          remember: 'One module, one bytecode, two languages.',
+        },
+        {
+          q: 'What does `@JvmStatic` do?',
+          level: 'junior',
+          a: 'It makes a function or property in an `object` or `companion object` compile to a real static member, so Java can call `Foo.create()` instead of `Foo.Companion.create()`.',
+          points: [
+            'Without it Java must go through the `Companion` instance.',
+            'It has no effect on how Kotlin callers write the call.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'class Parser {\n    companion object {\n        @JvmStatic\n        fun create(): Parser = Parser()\n    }\n}\n// Java: Parser.create();',
+          },
+          remember: 'Companion for Kotlin, @JvmStatic for Java.',
+        },
+        {
+          q: 'What are `@JvmOverloads`, `@JvmName` and `@JvmField` for?',
+          level: 'mid',
+          a: '`@JvmOverloads` generates Java overloads for default arguments, `@JvmName` changes the JVM name to avoid clashes or improve readability, and `@JvmField` exposes a property as a plain public field without accessors.',
+          points: [
+            'Java has no default arguments, so it otherwise must pass every parameter.',
+            '`@JvmName` fixes signature clashes caused by type erasure, such as two `List` overloads.',
+            '`@file:JvmName("Utils")` renames the generated `FileNameKt` class.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'class Toast @JvmOverloads constructor(\n    val text: String,\n    val durationMs: Long = 2_000,\n)\n\n@JvmName("sumInts")\nfun sum(values: List<Int>): Int = values.sum()',
+          },
+          remember: 'Jvm annotations shape what Java sees.',
+        },
+        {
+          q: 'How do nullability annotations on Java code affect Kotlin callers?',
+          level: 'mid',
+          a: 'Annotations such as `@Nullable` and `@NonNull` (JetBrains, AndroidX or JSpecify) let Kotlin treat Java types as `T?` or `T` instead of platform types. Without them Kotlin cannot check null safety at the boundary.',
+          points: [
+            'JSpecify is the emerging shared standard for Java nullness annotations.',
+            'Annotated APIs turn runtime NPEs into compile-time errors in Kotlin.',
+            'Wrap unannotated Java APIs in a small Kotlin layer with explicit types.',
+          ],
+          remember: 'Annotate Java and the platform types disappear.',
+        },
+        {
+          q: 'How are checked exceptions handled across Kotlin and Java?',
+          level: 'senior',
+          a: 'Kotlin has no checked exceptions, so it never forces callers to catch them. To let Java callers catch a checked exception thrown from Kotlin, declare it with `@Throws`, otherwise Java will not compile a `catch` for it.',
+          points: [
+            'Kotlin can call Java methods that declare `throws` without try/catch.',
+            '`@Throws(IOException::class)` adds the `throws` clause to the bytecode.',
+            'The same annotation matters for Swift interop in Kotlin Multiplatform.',
+          ],
+          remember: 'Kotlin ignores checked exceptions; @Throws tells Java about them.',
+        },
+        {
+          q: 'What should you watch for when calling Kotlin suspend functions or inline classes from Java?',
+          level: 'senior',
+          a: 'A suspend function compiles to a method with an extra `Continuation` parameter that returns `Object`, which is awkward from Java. Value classes are mangled or unboxed in signatures, so Java may not see the function at all under its expected name.',
+          points: [
+            'Expose a Java-friendly wrapper returning `CompletableFuture` or using a callback, for example via `future { }`.',
+            'Functions taking value classes get mangled names unless annotated with `@JvmName`.',
+            'Keep the Java-facing API in plain types and keep Kotlin-only features internal.',
+          ],
+          remember: 'Suspend and value classes need a Java facade.',
+        },
+      ],
+    },
   ],
 };
 

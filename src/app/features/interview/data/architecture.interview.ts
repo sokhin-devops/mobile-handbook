@@ -643,6 +643,84 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'design-principles',
+      title: 'Design principles and SOLID',
+      short: 'Principles',
+      intro: 'The core principles interviewers use to judge whether your code will stay easy to change.',
+      questions: [
+        {
+          q: 'What does SOLID stand for?',
+          level: 'junior',
+          a: 'Single responsibility, Open/closed, Liskov substitution, Interface segregation and Dependency inversion. Together they aim for code that is easy to change without breaking other parts.',
+          points: [
+            'They are guidelines, not laws; apply them where change is likely.',
+            'Most of them reduce coupling between classes.',
+          ],
+          remember: 'SOLID: small, open, substitutable, lean, inverted.',
+        },
+        {
+          q: 'Why prefer composition over inheritance?',
+          level: 'junior',
+          a: 'Composition builds behavior by combining small objects, so you can swap parts and avoid deep, fragile class hierarchies. Inheritance couples a subclass tightly to its parent\'s implementation details.',
+          points: [
+            'Modern UI toolkits (Compose, SwiftUI, Flutter) are built on composition.',
+            'Use inheritance only for true "is-a" relationships.',
+          ],
+          remember: 'Has-a beats is-a.',
+        },
+        {
+          q: 'What is the Dependency Inversion Principle in practice?',
+          level: 'mid',
+          a: 'High-level code depends on abstractions it owns, and low-level details implement them. For example, a use case depends on a `UserRepository` interface, and the Retrofit or database implementation is plugged in from outside.',
+          points: [
+            'It is what makes fakes possible in unit tests.',
+            'Dependency injection is the mechanism; inversion is the principle.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'interface UserRepository {\n    suspend fun user(id: String): User\n}\n\nclass GetProfile(private val users: UserRepository) {\n    suspend operator fun invoke(id: String) = users.user(id)\n}\n\nclass NetworkUserRepository(private val api: Api) : UserRepository {\n    override suspend fun user(id: String) = api.user(id).toDomain()\n}',
+          },
+          remember: 'Depend on the interface, inject the detail.',
+        },
+        {
+          q: 'How do you spot a violation of the Single Responsibility Principle?',
+          level: 'mid',
+          a: 'A class has more than one reason to change, for example a view model that formats dates, calls the network and writes to the database. Split it so each part has one job and one owner.',
+          points: [
+            'Warning signs: huge files, many unrelated dependencies, tests that need lots of setup.',
+            'Extract use cases, mappers and repositories.',
+          ],
+          remember: 'One class, one reason to change.',
+        },
+        {
+          q: 'What is the Liskov Substitution Principle and how can it break in mobile code?',
+          level: 'senior',
+          a: 'Any implementation of a type must be usable wherever the type is expected without surprising the caller. It breaks when, say, a cached repository throws on writes that the interface promises to support, or a subclass silently ignores a method.',
+          points: [
+            'Honor the contract: inputs, outputs, errors and threading.',
+            'Throwing `UnsupportedOperationException` is often a smell.',
+            'Interface segregation helps: split interfaces so nobody implements methods they cannot honor.',
+          ],
+          remember: 'A subtype must keep the parent\'s promises.',
+        },
+        {
+          q: 'When can following design principles do more harm than good?',
+          level: 'senior',
+          a: 'When abstractions are added before there is a real need, creating layers of interfaces with one implementation that slow everyone down. Apply principles where change or testing pressure exists, and keep simple code simple.',
+          points: [
+            'YAGNI and KISS balance SOLID.',
+            'Prefer the rule of three before extracting an abstraction.',
+            'Measure by how easy the next change is, not by pattern count.',
+          ],
+          code: {
+            lang: 'plain',
+            code: 'Over-engineered:\n  UserViewModel -> GetUserUseCase -> UserRepository\n    -> UserDataSource -> UserApi   (each just forwards)\n\nPragmatic:\n  UserViewModel -> UserRepository -> UserApi',
+          },
+          remember: 'Abstract for real change, not imagined change.',
+        },
+      ],
+    },
   ],
 };
 

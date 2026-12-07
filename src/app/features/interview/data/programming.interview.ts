@@ -719,6 +719,86 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'testing-basics',
+      title: 'Testing fundamentals',
+      short: 'Testing',
+      intro: 'Language-agnostic testing ideas that come up in every mobile interview.',
+      questions: [
+        {
+          q: 'What is the testing pyramid?',
+          level: 'junior',
+          a: 'It is a guideline to have many fast unit tests, fewer integration tests and only a few slow end-to-end UI tests. Lower layers are cheaper to write, run and debug.',
+          points: [
+            'Unit tests check one class or function in isolation.',
+            'Integration tests check that pieces work together.',
+            'End-to-end tests check full user flows on a real app.',
+          ],
+          remember: 'Wide base of unit tests, thin tip of UI tests.',
+        },
+        {
+          q: 'What makes a good unit test?',
+          level: 'junior',
+          a: 'A good unit test is fast, deterministic, isolated and checks one behavior with a clear name. It follows the Arrange, Act, Assert structure.',
+          points: [
+            'No real network, disk or clock: inject them.',
+            'Test behavior, not private implementation details.',
+            'A failure message should tell you what broke.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: '@Test\nfun `total applies discount`() {\n    val cart = Cart(discount = 0.1)      // Arrange\n    cart.add(Item(price = 100.0))        // Act\n    assertEquals(90.0, cart.total())     // Assert\n}',
+          },
+          remember: 'Fast, isolated, deterministic, one behavior.',
+        },
+        {
+          q: 'What is the difference between a mock, a stub and a fake?',
+          level: 'mid',
+          a: 'A stub returns canned answers, a mock also verifies how it was called, and a fake is a simple working implementation such as an in-memory repository. Fakes often make tests less brittle than heavy mocking.',
+          points: [
+            'Over-mocking couples tests to implementation details.',
+            'Verify interactions only when the call itself is the behavior.',
+          ],
+          remember: 'Stub answers, mock checks, fake works.',
+        },
+        {
+          q: 'How does dependency injection make code testable?',
+          level: 'mid',
+          a: 'When a class receives its collaborators through the constructor instead of creating them, a test can pass in fakes. This removes hidden dependencies on the network, database or system clock.',
+          points: [
+            'Depend on interfaces at boundaries such as I/O.',
+            'Inject a clock or time source to test time-based logic.',
+          ],
+          code: {
+            lang: 'dart',
+            code: 'class SessionService {\n  SessionService(this._api, this._clock);\n  final AuthApi _api;\n  final DateTime Function() _clock;\n\n  bool isExpired(Session s) => _clock().isAfter(s.expiresAt);\n}',
+          },
+          remember: 'If you can pass it in, you can fake it.',
+        },
+        {
+          q: 'What causes flaky tests and how do you fix them?',
+          level: 'senior',
+          a: 'Flaky tests usually come from shared state, real time and timers, network calls, test order dependence or races in async code. Fix the root cause by isolating state, controlling time and awaiting conditions instead of sleeping.',
+          points: [
+            'Replace fixed sleeps with waits on a specific condition.',
+            'Reset singletons and databases between tests.',
+            'Quarantine and track flaky tests rather than ignoring failures.',
+          ],
+          remember: 'Flaky means hidden shared state or uncontrolled time.',
+        },
+        {
+          q: 'Is high code coverage a good goal?',
+          level: 'senior',
+          a: 'Coverage shows what code was executed, not whether the assertions are meaningful, so a high number can still hide weak tests. Use it to find untested risky areas rather than as a target to hit.',
+          points: [
+            'Focus tests on business logic and bug-prone edges.',
+            'Mutation testing reveals whether tests actually catch changes.',
+            'A coverage gate can encourage assertion-free tests.',
+          ],
+          remember: 'Coverage finds gaps; it does not prove quality.',
+        },
+      ],
+    },
   ],
 };
 

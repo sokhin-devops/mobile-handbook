@@ -678,6 +678,87 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'accessibility',
+      title: 'Accessibility & localization',
+      short: 'A11y',
+      intro: 'Making Android apps usable by everyone, in every language and screen setting.',
+      questions: [
+        {
+          q: 'What is TalkBack, and how do you make an image accessible in Compose?',
+          level: 'junior',
+          a: 'TalkBack is the Android screen reader that announces UI elements and lets users navigate by gestures. Give meaningful images a `contentDescription`, and pass `null` for purely decorative ones so they are skipped.',
+          points: [
+            'Describe purpose, not appearance: "Delete item", not "trash can".',
+            'Icon buttons need a description because they have no visible text.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'IconButton(onClick = onDelete) {\n    Icon(\n        imageVector = Icons.Default.Delete,\n        contentDescription = stringResource(R.string.delete_item),\n    )\n}',
+          },
+          remember: 'Describe what it does; null if it is decoration.',
+        },
+        {
+          q: 'How do you localize strings in an Android app?',
+          level: 'junior',
+          a: 'Put user-facing text in `res/values/strings.xml` and add translated copies in folders such as `values-fr`. Read them with `stringResource` in Compose or `getString` elsewhere, and use plurals resources for counts.',
+          points: [
+            'Never hard-code UI text or concatenate translated fragments.',
+            'Use format arguments like `%1$s` so translators can reorder words.',
+            'Per-app language preferences let users pick a language separately from the system.',
+          ],
+          remember: 'Strings live in resources, never in code.',
+        },
+        {
+          q: 'What do the `semantics` modifiers do in Compose?',
+          level: 'mid',
+          a: 'Semantics describe meaning to accessibility services and tests. `Modifier.semantics` adds properties like a role or state description, and `mergeDescendants = true` makes a group read as one item.',
+          points: [
+            '`Modifier.clickable` and Material components already add sensible semantics.',
+            '`clearAndSetSemantics` replaces children semantics with a custom summary.',
+            'The same semantics tree powers Compose UI tests.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'Row(\n    Modifier.semantics(mergeDescendants = true) {}\n) {\n    Text(name)\n    Text(price)\n}',
+          },
+          remember: 'Semantics are the UI as a screen reader sees it.',
+        },
+        {
+          q: 'How do you support large font sizes and minimum touch targets?',
+          level: 'mid',
+          a: 'Use `sp` for text so it scales with the user font setting, and avoid fixed heights that clip scaled text. Keep interactive elements at least 48dp, which Material components enforce via minimum interactive size.',
+          points: [
+            'Test with the largest font scale; Android allows non-linear scaling up to 200%.',
+            'Prefer `heightIn(min = ...)` over fixed `height` for text containers.',
+            'Check color contrast for text and icons.',
+          ],
+          remember: 'sp for text, 48dp for touch, no fixed heights.',
+        },
+        {
+          q: 'How do you support right-to-left languages?',
+          level: 'senior',
+          a: 'Use start and end instead of left and right, and Compose mirrors layouts automatically for RTL locales through `LocalLayoutDirection`. Mirror directional icons such as back arrows, and use auto-mirrored icon variants where available.',
+          points: [
+            'Set `android:supportsRtl="true"` in the manifest for the View system.',
+            'Do not mirror non-directional content like logos, media controls or numbers.',
+            'Preview with a pseudo-locale such as `ar-XB` to catch issues early.',
+          ],
+          remember: 'Start and end, never left and right.',
+        },
+        {
+          q: 'How would you build accessibility checks into a team workflow?',
+          level: 'senior',
+          a: 'Combine automated checks with manual testing: run the Accessibility Scanner and lint, enable accessibility checks in UI tests, and regularly test key flows with TalkBack and Switch Access.',
+          points: [
+            'Compose and Espresso tests can run ATF accessibility checks automatically.',
+            'Add accessibility criteria to the definition of done and design reviews.',
+            'Automation catches labels and contrast; only humans catch confusing flows.',
+          ],
+          remember: 'Automate the basics, test the flows by hand.',
+        },
+      ],
+    },
   ],
 };
 

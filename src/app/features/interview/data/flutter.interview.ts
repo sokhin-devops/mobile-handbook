@@ -613,6 +613,83 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'animations',
+      title: 'Animations',
+      short: 'Animations',
+      intro: 'Implicit, explicit and hero animations and how to keep them smooth.',
+      questions: [
+        {
+          q: 'What is the difference between implicit and explicit animations?',
+          level: 'junior',
+          a: 'Implicit animations such as `AnimatedContainer` animate automatically when a property changes. Explicit animations use an `AnimationController` you start, stop, repeat or reverse yourself.',
+          points: [
+            'Start with implicit widgets; switch to explicit for control.',
+            '`TweenAnimationBuilder` animates any value implicitly.',
+          ],
+          remember: 'Implicit reacts to changes; explicit is driven by a controller.',
+        },
+        {
+          q: 'What is a Hero animation?',
+          level: 'junior',
+          a: 'A `Hero` widget animates a shared element between two routes when both use the same `tag`. Flutter flies the widget across an overlay during the route transition.',
+          points: [
+            'Tags must be unique within each route.',
+            'Keep the hero child visually similar on both screens.',
+          ],
+          remember: 'Same tag on two routes, one flying widget.',
+        },
+        {
+          q: 'How do you set up an `AnimationController`?',
+          level: 'mid',
+          a: 'Create it in `initState` with a `duration` and `vsync: this` from a `SingleTickerProviderStateMixin`, then dispose it in `dispose`. Chain it with a `Tween` and `CurvedAnimation` to map progress to values.',
+          points: [
+            '`vsync` stops ticking when the widget is off screen.',
+            'Forgetting `dispose` leaks a ticker.',
+          ],
+          code: {
+            lang: 'dart',
+            code: 'class _PulseState extends State<Pulse>\n    with SingleTickerProviderStateMixin {\n  late final _c = AnimationController(\n    vsync: this,\n    duration: const Duration(milliseconds: 600),\n  )..repeat(reverse: true);\n\n  @override\n  void dispose() {\n    _c.dispose();\n    super.dispose();\n  }\n\n  @override\n  Widget build(BuildContext context) =>\n      ScaleTransition(scale: Tween(begin: 1.0, end: 1.2).animate(_c), child: widget.child);\n}',
+          },
+          remember: 'Create in initState, vsync this, dispose always.',
+        },
+        {
+          q: 'What do Tweens and Curves do?',
+          level: 'mid',
+          a: 'A controller produces a value from 0.0 to 1.0 over time; a `Curve` reshapes that progress (for example ease-in-out), and a `Tween` maps it to a concrete range such as colors, sizes or offsets.',
+          points: [
+            '`Interval` runs part of a staggered animation in a time slice.',
+            'Built-in tweens include `ColorTween` and `RectTween`.',
+          ],
+          remember: 'Controller gives time, Curve gives feel, Tween gives values.',
+        },
+        {
+          q: 'Why use `AnimatedBuilder` or transition widgets instead of calling `setState` on every tick?',
+          level: 'senior',
+          a: '`setState` on each frame rebuilds the whole widget subtree, while `AnimatedBuilder` and transitions like `FadeTransition` rebuild or repaint only what depends on the animation. Passing a static `child` lets the expensive subtree be built once.',
+          points: [
+            '`FadeTransition` and `ScaleTransition` avoid rebuilds entirely.',
+            'Prefer `FadeTransition` over animating `Opacity` with `setState`.',
+          ],
+          code: {
+            lang: 'dart',
+            code: 'AnimatedBuilder(\n  animation: _c,\n  child: const ExpensiveCard(),\n  builder: (context, child) => Transform.rotate(\n    angle: _c.value * 2 * pi,\n    child: child,\n  ),\n)',
+          },
+          remember: 'Animate the small part; pass the big part as `child`.',
+        },
+        {
+          q: 'How do you build gesture-driven or physics-based animations?',
+          level: 'senior',
+          a: 'Update the controller value directly from drag updates, then on release call `animateWith` with a simulation such as `SpringSimulation` using the fling velocity. This makes motion continue naturally from the gesture.',
+          points: [
+            'Convert pixel deltas to controller units by dividing by the travel distance.',
+            'Use `unbounded` controllers when the value can exceed 0 to 1.',
+            'Respect reduced-motion settings via `MediaQuery.disableAnimations`.',
+          ],
+          remember: 'Drag sets the value; release hands off to physics.',
+        },
+      ],
+    },
   ],
 };
 

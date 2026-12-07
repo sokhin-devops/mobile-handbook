@@ -581,6 +581,89 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'codable',
+      title: 'Codable & serialization',
+      short: 'Codable',
+      intro: 'How Swift turns models into JSON and back, and how to handle messy real-world payloads.',
+      questions: [
+        {
+          q: 'What is `Codable`?',
+          level: 'junior',
+          a: '`Codable` is a type alias for `Encodable & Decodable`. When all stored properties are codable, the compiler synthesizes the conformance, so `JSONDecoder` and `JSONEncoder` can convert the type to and from JSON.',
+          points: [
+            'Works for structs, classes and enums.',
+            'Optionals decode as `nil` when the key is missing or null.',
+          ],
+          code: {
+            lang: 'swift',
+            code: 'struct User: Codable {\n    let id: Int\n    let name: String\n}\n\nlet user = try JSONDecoder().decode(User.self, from: data)',
+          },
+          remember: 'Conform to Codable and the compiler writes the boring part.',
+        },
+        {
+          q: 'How do you map JSON keys that differ from your property names?',
+          level: 'junior',
+          a: 'Declare a nested `CodingKeys` enum with raw values matching the JSON keys. For consistent snake_case APIs you can instead set `keyDecodingStrategy = .convertFromSnakeCase` on the decoder.',
+          points: [
+            'Properties left out of `CodingKeys` are not encoded or decoded and need default values.',
+            'Snake-case conversion handles most cases but can surprise you with acronyms like `userID`.',
+          ],
+          remember: 'CodingKeys rename; key strategies convert.',
+        },
+        {
+          q: 'How do you decode dates and other custom formats?',
+          level: 'mid',
+          a: 'Set `dateDecodingStrategy` on the decoder, such as `.iso8601`, `.secondsSince1970` or `.formatted(formatter)`. For anything more unusual, use `.custom` or decode a raw value and convert it in a custom initializer.',
+          points: [
+            'Use the matching `dateEncodingStrategy` so round trips stay symmetric.',
+            'Reuse a single configured decoder instead of creating formatters repeatedly.',
+          ],
+          remember: 'Tell the decoder how dates look.',
+        },
+        {
+          q: 'When do you write a custom `init(from:)`?',
+          level: 'mid',
+          a: 'When the JSON shape does not match your model: nested containers to flatten, default values for missing keys, polymorphic payloads or validation. You use `decoder.container(keyedBy:)` and `decodeIfPresent` to read values manually.',
+          points: [
+            '`nestedContainer` lets you pull values out of nested objects.',
+            'Adding a custom init in an extension keeps the memberwise initializer.',
+            'Throw `DecodingError.dataCorruptedError` for invalid values.',
+          ],
+          code: {
+            lang: 'swift',
+            code: 'extension Product {\n    init(from decoder: Decoder) throws {\n        let c = try decoder.container(keyedBy: CodingKeys.self)\n        id = try c.decode(String.self, forKey: .id)\n        tags = try c.decodeIfPresent([String].self, forKey: .tags) ?? []\n    }\n}',
+          },
+          remember: 'Mismatched JSON? Write init(from:).',
+        },
+        {
+          q: 'How would you decode a polymorphic JSON array where each item has a `type` field?',
+          level: 'senior',
+          a: 'Model it as an enum with associated values and a custom `init(from:)` that first decodes the `type` discriminator, then decodes the matching payload type from the same decoder.',
+          points: [
+            'Add an `unknown` case so new server types do not break older app versions.',
+            'Keep the discriminator in a separate `CodingKeys` enum.',
+            'An enum gives exhaustive `switch` handling in the UI.',
+          ],
+          code: {
+            lang: 'swift',
+            code: 'enum Block: Decodable {\n    case text(TextBlock), image(ImageBlock), unknown\n\n    private enum Keys: String, CodingKey { case type }\n\n    init(from decoder: Decoder) throws {\n        let type = try decoder.container(keyedBy: Keys.self)\n            .decode(String.self, forKey: .type)\n        switch type {\n        case "text": self = .text(try TextBlock(from: decoder))\n        case "image": self = .image(try ImageBlock(from: decoder))\n        default: self = .unknown\n        }\n    }\n}',
+          },
+          remember: 'Decode the type first, then the payload.',
+        },
+        {
+          q: 'How do you keep one bad item from failing a whole decoded list?',
+          level: 'senior',
+          a: 'By default one invalid element throws and the whole array fails. Wrap elements in a lossy wrapper that catches errors per item, for example decoding through an unkeyed container and skipping failures, and log what was dropped.',
+          points: [
+            'A property wrapper such as `@LossyArray` keeps models clean.',
+            'Log or report dropped items so contract bugs stay visible.',
+            'Decide per field whether failing loudly or degrading gracefully is safer.',
+          ],
+          remember: 'Be lossy per item, not silent.',
+        },
+      ],
+    },
   ],
 };
 

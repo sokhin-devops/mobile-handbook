@@ -637,6 +637,83 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'functions',
+      title: 'Functions and parameters',
+      short: 'Functions',
+      intro: 'How Dart functions, parameters and function types work.',
+      questions: [
+        {
+          q: 'What is the difference between positional, optional positional and named parameters?',
+          level: 'junior',
+          a: 'Positional parameters are passed in order, optional positional ones go in `[]`, and named ones go in `{}` and are passed by name. Named parameters are optional unless marked `required` or given a default.',
+          points: [
+            'Non-nullable optional parameters need a default value.',
+            'Flutter widgets use named parameters for readability.',
+          ],
+          code: {
+            lang: 'dart',
+            code: 'void greet(String name, [String? title]) {}\nvoid connect({required String host, int port = 443}) {}\n\ngreet(\'Ana\');\nconnect(host: \'api.example.com\');',
+          },
+          remember: '`[]` optional by position, `{}` by name.',
+        },
+        {
+          q: 'What is the arrow (`=>`) syntax?',
+          level: 'junior',
+          a: '`=> expr` is shorthand for `{ return expr; }` and works for any function, method or getter whose body is a single expression. It cannot hold statements such as `if` blocks or loops.',
+          points: [
+            'Common for getters and short callbacks.',
+            'A conditional expression `a ? b : c` is allowed.',
+          ],
+          remember: 'One expression, one arrow.',
+        },
+        {
+          q: 'What is a tear-off?',
+          level: 'mid',
+          a: 'A tear-off is a reference to a function, method or constructor used without calling it, such as `list.forEach(print)`. It avoids writing a wrapper lambda.',
+          points: [
+            'Constructor tear-offs look like `Item.new` or `Item.fromJson`.',
+            'Linters prefer tear-offs over `(x) => f(x)`.',
+          ],
+          code: {
+            lang: 'dart',
+            code: 'final names = [\'a\', \'b\'];\nnames.forEach(print);\nfinal items = jsonList.map(Item.fromJson).toList();',
+          },
+          remember: 'Name it without parentheses to pass it.',
+        },
+        {
+          q: 'How do you declare function types with `typedef`?',
+          level: 'mid',
+          a: 'A `typedef` gives a name to a function type, such as `typedef Validator = String? Function(String value);`. Since Dart 2.13 it can alias any type, not only functions.',
+          points: [
+            'Makes callback parameters easier to read.',
+            'Functions are first-class objects of type `Function`.',
+          ],
+          remember: 'Name the signature once, reuse it everywhere.',
+        },
+        {
+          q: 'Why should you avoid parameters typed as plain `Function`?',
+          level: 'senior',
+          a: '`Function` drops the signature, so calls are dynamic and the compiler cannot check arguments or return types. Use a precise function type like `void Function(int)` instead.',
+          points: [
+            'Dynamic calls are slower and fail only at runtime.',
+            'Precise types enable inference in lambdas passed by callers.',
+          ],
+          remember: 'Plain `Function` is `dynamic` in disguise.',
+        },
+        {
+          q: 'What are generator functions (`sync*` and `async*`) and when do you use `sync*`?',
+          level: 'senior',
+          a: '`sync*` returns a lazy `Iterable` and `async*` returns a `Stream`, each producing values with `yield` and `yield*`. Use `sync*` for lazily computed sequences where elements are generated only as they are consumed.',
+          points: [
+            'The body runs only when iteration starts.',
+            '`yield*` delegates to another iterable or stream.',
+            'Iterating a `sync*` iterable twice reruns the body.',
+          ],
+          remember: '`sync*` yields an Iterable, `async*` yields a Stream.',
+        },
+      ],
+    },
   ],
 };
 

@@ -512,6 +512,84 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'swift-concurrency',
+      title: 'Swift Concurrency',
+      short: 'Concurrency',
+      intro: 'How async/await, actors and Sendable keep iOS code fast and free of data races.',
+      questions: [
+        {
+          q: 'What does `async`/`await` give you over completion handlers?',
+          level: 'junior',
+          a: 'It lets asynchronous code read top to bottom like synchronous code, with normal `try`/`catch` error handling. The compiler also guarantees each path returns exactly once, which completion handlers cannot.',
+          points: [
+            '`await` marks a suspension point where the thread is freed for other work.',
+            'Wrap old callback APIs with `withCheckedThrowingContinuation`.',
+          ],
+          code: {
+            lang: 'swift',
+            code: 'func loadUser(id: String) async throws -> User {\n    let (data, _) = try await URLSession.shared.data(from: url(for: id))\n    return try JSONDecoder().decode(User.self, from: data)\n}',
+          },
+          remember: 'Async code that reads like sync code.',
+        },
+        {
+          q: 'What is `@MainActor` and when do you use it?',
+          level: 'junior',
+          a: '`@MainActor` is a global actor that runs code on the main thread. Mark view models and UI-touching code with it so the compiler guarantees UI updates happen on the main thread.',
+          points: [
+            'SwiftUI views are already main-actor isolated.',
+            'Calling main-actor code from elsewhere requires `await`.',
+          ],
+          remember: 'UI state lives on the main actor.',
+        },
+        {
+          q: 'What is an actor and what problem does it solve?',
+          level: 'mid',
+          a: 'An actor is a reference type that protects its mutable state by allowing only one task to access it at a time. It removes data races without manual locks, and outside callers must `await` its methods.',
+          points: [
+            'Good for shared caches, token stores and counters.',
+            'Beware reentrancy: state can change across an `await` inside the actor.',
+          ],
+          code: {
+            lang: 'swift',
+            code: 'actor ImageCache {\n    private var images: [URL: UIImage] = [:]\n\n    func image(for url: URL) -> UIImage? { images[url] }\n    func store(_ image: UIImage, for url: URL) { images[url] = image }\n}',
+          },
+          remember: 'One task at a time inside an actor.',
+        },
+        {
+          q: 'What is the difference between `async let` and a `TaskGroup`?',
+          level: 'mid',
+          a: '`async let` runs a fixed, known number of child tasks in parallel. A `TaskGroup` handles a dynamic number of child tasks, such as one per item in an array.',
+          points: [
+            'Both are structured: children are cancelled if the parent is cancelled or exits.',
+            'Use `withThrowingTaskGroup` when children can fail.',
+          ],
+          remember: 'Fixed count: `async let`. Dynamic count: task group.',
+        },
+        {
+          q: 'What does `Sendable` mean and why does strict concurrency checking care?',
+          level: 'senior',
+          a: '`Sendable` marks a type as safe to pass across concurrency domains, such as between actors or tasks. With strict checking (the default in the Swift 6 language mode), the compiler rejects non-Sendable values crossing isolation boundaries, turning data races into compile errors.',
+          points: [
+            'Value types with Sendable members are implicitly Sendable.',
+            'Classes need immutability or internal locking; `@unchecked Sendable` is an escape hatch you must justify.',
+            'Migrate module by module, fixing warnings before switching language mode.',
+          ],
+          remember: 'Sendable: safe to cross the boundary.',
+        },
+        {
+          q: 'How does task cancellation work in Swift Concurrency?',
+          level: 'senior',
+          a: 'Cancellation is cooperative: cancelling a task only sets a flag, and the task must check it with `Task.isCancelled` or `try Task.checkCancellation()`. Cancellation propagates to structured child tasks, and SwiftUI cancels a `.task` when its view disappears.',
+          points: [
+            'Many system APIs like `URLSession` and `Task.sleep` throw `CancellationError` automatically.',
+            'Unstructured `Task {}` is not cancelled for you; keep a handle and cancel it.',
+            'Use `withTaskCancellationHandler` to cancel non-async work.',
+          ],
+          remember: 'Cancel sets a flag; your code must check it.',
+        },
+      ],
+    },
   ],
 };
 

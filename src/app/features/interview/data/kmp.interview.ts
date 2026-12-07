@@ -525,6 +525,90 @@ const topic: InterviewTopic = {
         },
       ],
     },
+    {
+      id: 'platform-services',
+      title: 'Concurrency, errors & platform services',
+      short: 'Platform',
+      intro: 'How shared code handles threads, failures, storage and diagnostics on each platform.',
+      questions: [
+        {
+          q: 'Which coroutine dispatchers can you use in common code?',
+          level: 'mid',
+          a: '`Dispatchers.Default` and `Dispatchers.Main` work in common code, and `Dispatchers.IO` is available on Kotlin/Native as well as the JVM. On iOS, `Main` is the main dispatch queue, so UI-facing state should be collected there.',
+          points: [
+            'On native, `Dispatchers.IO` needs the `kotlinx.coroutines.IO` import because it is an extension.',
+            'Inject dispatchers instead of hard-coding them so tests can swap in a `TestDispatcher`.',
+            'Unit tests that touch `Main` need `Dispatchers.setMain`.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'class UserRepository(\n    private val api: UserApi,\n    private val io: CoroutineDispatcher = Dispatchers.IO,\n) {\n    suspend fun load(id: String) = withContext(io) { api.user(id) }\n}',
+          },
+          remember: 'Default, Main and IO are all common; inject them anyway.',
+        },
+        {
+          q: 'What happens when a Kotlin exception reaches Swift, and how do you prevent crashes?',
+          level: 'senior',
+          a: 'An exception that is not declared with `@Throws` crashes the app when it crosses into Swift or Objective-C. Annotate exported functions with `@Throws`, or better, return a sealed result type so Swift handles failures as values.',
+          points: [
+            'Suspend functions are exported with `CancellationException` handling; add `@Throws(Exception::class)` for other errors.',
+            'Swift sees declared throws as `throws` functions or an `NSError` completion argument.',
+            'A sealed `Result`-style type with SKIE becomes an exhaustive Swift enum.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: '@Throws(IOException::class, CancellationException::class)\nsuspend fun refresh(): Feed = api.feed()',
+          },
+          remember: 'Undeclared exceptions crash at the Swift border.',
+        },
+        {
+          q: 'How do you get readable crash reports from Kotlin code running on iOS?',
+          level: 'senior',
+          a: 'Kotlin/Native crashes need the framework dSYM uploaded and a bridge that records Kotlin stack traces as non-fatal or fatal reports. Libraries such as CrashKiOS work with Crashlytics or Bugsnag and pair with a multiplatform logger like Kermit.',
+          points: [
+            'Upload the shared framework dSYM in the same build step as the app dSYM.',
+            'Set an unhandled-exception hook early in app launch.',
+            'Log breadcrumbs from common code so both platforms tell the same story.',
+          ],
+          remember: 'No dSYM, no readable Kotlin stack.',
+        },
+        {
+          q: 'How do you share key-value settings and preferences?',
+          level: 'mid',
+          a: 'Use a multiplatform wrapper over `SharedPreferences` and `NSUserDefaults`, such as Multiplatform Settings, or Jetpack DataStore, which now supports KMP. Expose it through a small interface in common code.',
+          points: [
+            'DataStore gives a `Flow` of values and safe async writes.',
+            'Do not store tokens or secrets in plain preferences.',
+          ],
+          remember: 'One interface, platform storage underneath.',
+        },
+        {
+          q: 'How would you store secrets such as auth tokens securely in shared code?',
+          level: 'senior',
+          a: 'Define a `SecureStore` interface in common code and implement it with Android Keystore-backed storage and the iOS Keychain. The shared logic only depends on the interface, while each platform keeps its native security guarantees.',
+          points: [
+            'Use `expect`/`actual` or DI to supply the platform implementation.',
+            'Choose a Keychain accessibility level such as after-first-unlock for background refresh.',
+            'Never log or serialize the raw token in common code.',
+          ],
+          code: {
+            lang: 'kotlin',
+            code: 'interface SecureStore {\n    suspend fun put(key: String, value: String)\n    suspend fun get(key: String): String?\n    suspend fun remove(key: String)\n}',
+          },
+          remember: 'Share the contract, keep the vault native.',
+        },
+        {
+          q: 'How do you share data models and JSON parsing across platforms?',
+          level: 'junior',
+          a: 'Annotate data classes with `@Serializable` from kotlinx.serialization, which generates serializers at compile time without reflection, so it works on every target. Ktor uses it through the content negotiation plugin.',
+          points: [
+            'Configure `Json { ignoreUnknownKeys = true }` so new server fields do not break old apps.',
+            'Keep network DTOs separate from domain models when the API is unstable.',
+          ],
+          remember: '`@Serializable` once, parse everywhere.',
+        },
+      ],
+    },
   ],
 };
 
