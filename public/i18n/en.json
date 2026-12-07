@@ -3,12 +3,14 @@
     "name": "Mobile Frameworks"
   },
   "menu": {
+    "interview": "Interview",
     "nativeKotlin": "Flutter vs Kotlin",
     "kmp": "Flutter vs KMP",
     "swiftui": "Flutter vs SwiftUI",
     "nativeVsKmp": "Kotlin vs KMP"
   },
   "menuShort": {
+    "interview": "Interview",
     "nativeKotlin": "Kotlin",
     "kmp": "KMP",
     "swiftui": "SwiftUI",
@@ -19,6 +21,35 @@
     "comparisons": "Comparisons",
     "light": "Light",
     "dark": "Dark"
+  },
+  "interview": {
+    "topics": {
+      "programming": "Programming fundamentals",
+      "dart": "Dart",
+      "flutter": "Flutter",
+      "kotlin": "Kotlin",
+      "android": "Android & Compose",
+      "kmp": "Kotlin Multiplatform",
+      "swift": "Swift",
+      "ios": "iOS & SwiftUI",
+      "architecture": "Architecture & patterns",
+      "networking": "Networking & data",
+      "integrations": "Packages & integrations",
+      "testing": "Testing & CI/CD",
+      "performance": "Performance & security"
+    },
+    "sections": "Sections",
+    "questions": "{{ count }} questions",
+    "all": "All",
+    "junior": "Junior",
+    "mid": "Mid",
+    "senior": "Senior",
+    "level": "Level",
+    "practice": "Practice mode",
+    "practiceHint": "Hide answers until you reveal them",
+    "showAnswer": "Show answer",
+    "remember": "Remember",
+    "loading": "Loading questions…"
   },
   "docs": {
     "search": "Search",

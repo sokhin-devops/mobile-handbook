@@ -1,0 +1,145 @@
+<div class="docs">
+  <app-section-nav
+    [groups]="navGroups()"
+    [counts]="counts()"
+    [activeId]="activeId()"
+    [totalHits]="totalHits()"
+    [(query)]="query"
+    (navigate)="scrollTo($event)"
+  />
+
+  <div class="main">
+    @if (data.value(); as t) {
+      <!-- Hero: topic, counts, level filter, practice mode -->
+      <section class="iv-hero app-card compare-rise">
+        <p class="iv-eyebrow">
+          <span class="iv-mark" aria-hidden="true">
+            @if (t.tone) {
+              <app-tech-logo [tone]="t.tone" />
+            } @else {
+              <i [class]="t.icon ?? 'pi pi-comments'"></i>
+            }
+          </span>
+          {{ 'menu.interview' | transloco }}
+        </p>
+        <h1 class="iv-title">{{ t.title }}</h1>
+        <p class="iv-lede" [appInline]="t.lede"></p>
+
+        <div class="iv-tools">
+          <div class="iv-levels" role="group" [attr.aria-label]="'interview.level' | transloco">
+            @for (option of levels; track option) {
+              <button
+                type="button"
+                [class]="'lv-' + option"
+                [class.is-active]="level() === option"
+                [attr.aria-pressed]="level() === option"
+                (click)="level.set(option)"
+              >
+                {{ 'interview.' + option | transloco }}
+                <span class="iv-count">{{ levelCounts()[option] }}</span>
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="iv-practice"
+            role="switch"
+            [class.is-on]="practice()"
+            [attr.aria-checked]="practice()"
+            [title]="'interview.practiceHint' | transloco"
+            (click)="togglePractice()"
+          >
+            <span class="iv-switch" aria-hidden="true"></span>
+            {{ 'interview.practice' | transloco }}
+          </button>
+        </div>
+      </section>
+
+      <div class="content">
+        @for (section of t.sections; track section.id; let si = $index) {
+          <section
+            #section
+            class="sec app-card compare-rise"
+            [id]="section.id"
+            [hidden]="!hasHits(section.id)"
+          >
+            <header class="sec-head">
+              <h2>{{ section.title }}</h2>
+              <span class="sec-count">{{
+                'interview.questions' | transloco: { count: section.questions.length }
+              }}</span>
+            </header>
+            @if (section.intro) {
+              <p class="intro" [appInline]="section.intro"></p>
+            }
+
+            <ol class="qa-list">
+              @for (item of section.questions; track item.q; let qi = $index) {
+                <li class="qa" [hidden]="!isVisible(section.id, qi)">
+                  <div class="qa-head">
+                    <span class="qa-num">Q{{ number(si, qi) }}</span>
+                    <h3 [appInline]="item.q"></h3>
+                    <span class="lv" [class]="'lv-' + item.level">{{
+                      'interview.' + item.level | transloco
+                    }}</span>
+                  </div>
+
+                  @if (showAnswer(section.id, qi)) {
+                    <div class="qa-body">
+                      <p class="qa-answer" [appInline]="item.a"></p>
+                      @if (item.points?.length) {
+                        <ul class="qa-points">
+                          @for (point of item.points; track $index) {
+                            <li [appInline]="point"></li>
+                          }
+                        </ul>
+                      }
+                      @if (item.code; as code) {
+                        <pre
+                          class="qa-code"
+                        ><app-code-lines [code]="code.code" [lang]="code.lang" /></pre>
+                      }
+                      <p class="qa-remember">
+                        <i class="pi pi-bookmark" aria-hidden="true"></i>
+                        <span
+                          ><b>{{ 'interview.remember' | transloco }}:</b>
+                          <span [appInline]="item.remember"></span
+                        ></span>
+                      </p>
+                    </div>
+                  } @else {
+                    <button type="button" class="qa-reveal" (click)="reveal(section.id, qi)">
+                      <i class="pi pi-eye" aria-hidden="true"></i>
+                      {{ 'interview.showAnswer' | transloco }}
+                    </button>
+                  }
+                </li>
+              }
+            </ol>
+          </section>
+        }
+
+        @if (totalHits() === 0) {
+          <div class="no-results app-card" role="status">
+            <span class="no-results-art" aria-hidden="true"><i class="pi pi-search"></i></span>
+            <h2>{{ 'docs.emptyTitle' | transloco }}</h2>
+            <p>{{ 'docs.emptyText' | transloco }}</p>
+            <p-button
+              icon="pi pi-times"
+              [label]="'docs.clear' | transloco"
+              [outlined]="true"
+              size="small"
+              (onClick)="clearFilters()"
+            />
+          </div>
+        }
+      </div>
+    } @else if (data.isLoading()) {
+      <div class="iv-loading app-card" role="status">
+        <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+        {{ 'interview.loading' | transloco }}
+      </div>
+    }
+  </div>
+</div>

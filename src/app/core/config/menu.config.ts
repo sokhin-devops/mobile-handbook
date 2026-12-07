@@ -1,8 +1,9 @@
 import { InjectionToken } from '@angular/core';
 import { MenuConfig, MenuItem } from '../models/menu.model';
+import { INTERVIEW_MENU } from '../../features/interview/interview.menu';
 
 /** One menu item per comparison. Routes come from features/compare/compare.routes.ts. */
-export const MAIN_MENU: MenuItem[] = [
+export const COMPARE_MENU: MenuItem[] = [
   {
     id: 'native-kotlin',
     label: 'menu.nativeKotlin',
@@ -32,6 +33,9 @@ export const MAIN_MENU: MenuItem[] = [
     route: '/native-vs-kmp',
   },
 ];
+
+/** The four comparisons, then the Interview dropdown (features/interview/interview.menu.ts). */
+export const MAIN_MENU: MenuItem[] = [...COMPARE_MENU, INTERVIEW_MENU];
 
 /** The guide has no settings pages; the shell still supports a settings menu. */
 export const SETTINGS_MENU: MenuItem[] = [];

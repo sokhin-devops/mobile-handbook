@@ -1,0 +1,99 @@
+@use 'typography' as type;
+
+// Same frame as the comparison pages: on wide screens the section menu is a
+// full-height left column and only the content column scrolls.
+$wide: 1100px;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+
+  @media (min-width: $wide) {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: calc(-1 * var(--content-gap)) calc(-1 * var(--shell-gutter));
+  }
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+.docs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+
+  @media (min-width: $wide) {
+    flex-direction: row;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0;
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  min-width: 0;
+
+  @media (min-width: $wide) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--content-gap) var(--shell-gutter);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  min-width: 0;
+}
+
+.sec {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  scroll-margin-top: 4.5rem;
+
+  @media (min-width: $wide) {
+    scroll-margin-top: var(--content-gap);
+  }
+}
+
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.375rem;
+
+  h2 {
+    @include type.heading(lg);
+  }
+}
+
+.sec-count {
+  color: var(--color-muted);
+  @include type.text(sm);
+}
+
+.intro {
+  max-width: 70ch;
+  margin-bottom: 0.5rem;
+  color: var(--color-muted);
+}
+
+.iv-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  padding: 3rem 1rem;
+  color: var(--color-muted);
+}
