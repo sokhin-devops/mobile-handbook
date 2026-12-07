@@ -1,4 +1,3 @@
-import { MAIN_MENU } from '../config/menu.config';
 import { MenuItem } from '../models/menu.model';
 import {
   cleanUrl,
@@ -9,6 +8,26 @@ import {
   matchesRoute,
   primaryRoute,
 } from './menu.utils';
+
+/** A nested menu fixture, independent of the app menu (which has no children). */
+const MAIN_MENU: MenuItem[] = [
+  { id: 'menu-a', label: 'menu.a', icon: 'pi pi-home', route: '/menu-a' },
+  {
+    id: 'menu-b',
+    label: 'menu.b',
+    children: [
+      { id: 'menu-b1', label: 'menu.b1', route: '/menu-b/item-1' },
+      { id: 'menu-b2', label: 'menu.b2', route: '/menu-b/item-2' },
+    ],
+  },
+  { id: 'menu-c', label: 'menu.c', route: '/menu-c' },
+  {
+    id: 'menu-d',
+    label: 'menu.d',
+    group: 'menu.groupMore',
+    children: [{ id: 'menu-d1', label: 'menu.d1', route: '/menu-d/item-1' }],
+  },
+];
 
 const menuB = MAIN_MENU.find((item) => item.id === 'menu-b') as MenuItem;
 const menuA = MAIN_MENU.find((item) => item.id === 'menu-a') as MenuItem;

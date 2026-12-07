@@ -1,0 +1,102 @@
+@let d = data();
+@let left = 'tone-' + d.left.tone;
+@let right = 'tone-' + d.right.tone;
+
+<section class="hero">
+  <p class="eyebrow">
+    <span class="eyebrow-logos">
+      <app-tech-logo [tone]="d.left.tone" />
+      <app-tech-logo [tone]="d.right.tone" />
+    </span>
+    Side-by-side guide
+  </p>
+  <h2 class="hero-title">{{ d.hero.title }}</h2>
+  <p class="lede" [appInline]="d.hero.lede"></p>
+
+  <div class="legend">
+    <span class="chip" [class]="left"
+      ><app-tech-logo [tone]="d.left.tone" />{{ d.left.label }}</span
+    >
+    <i class="pi pi-arrow-right legend-arrow" aria-hidden="true"></i>
+    <span class="chip" [class]="right"
+      ><app-tech-logo [tone]="d.right.tone" />{{ d.right.label }}</span
+    >
+    <span class="legend-meta">
+      {{ glanceCount() }} comparison points and {{ exampleCount() }} side-by-side examples
+    </span>
+  </div>
+
+  <div class="fig" role="group" [attr.aria-label]="d.hero.figureLabel">
+    <div class="win" [class]="left">
+      <div class="wbar">
+        <b><app-tech-logo [tone]="d.left.tone" />{{ d.hero.left.title }}</b
+        ><span>{{ d.hero.left.tag }}</span>
+      </div>
+      <pre
+        class="code"
+      ><app-code-lines [code]="d.hero.left.code" [lang]="d.hero.left.lang" [marks]="d.hero.left.marks" [numbered]="true" /></pre>
+    </div>
+
+    <div class="result">
+      <div class="badge" [class]="right" aria-hidden="true">
+        @switch (d.hero.icon) {
+          @case ('hand') {
+            <svg viewBox="0 0 48 48">
+              <g class="hand" fill="currentColor">
+                <rect x="15" y="10" width="5" height="20" rx="2.5" />
+                <rect x="20.5" y="7" width="5" height="22" rx="2.5" />
+                <rect x="26" y="9" width="5" height="20" rx="2.5" />
+                <rect x="31.5" y="13" width="4.5" height="16" rx="2.25" />
+                <rect x="15" y="21" width="21" height="19" rx="8" />
+                <rect
+                  x="12"
+                  y="23"
+                  width="5"
+                  height="13"
+                  rx="2.5"
+                  transform="rotate(-35 14.5 36)"
+                />
+                <path
+                  d="M39 6q4 3 2 9M43 3q6 5 2 13"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  opacity=".55"
+                />
+              </g>
+            </svg>
+          }
+          @case ('move') {
+            <svg
+              viewBox="0 0 48 48"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="6" y="11" width="15" height="26" rx="3" />
+              <rect x="29" y="7" width="13" height="16" rx="3" />
+              <rect x="29" y="27" width="13" height="14" rx="3" />
+              <path d="M21 24h4M25 15v18M25 15h4M25 33h4" />
+            </svg>
+          }
+        }
+      </div>
+      <p>{{ d.hero.result }}</p>
+    </div>
+
+    <div class="win" [class]="right">
+      <div class="wbar">
+        <b><app-tech-logo [tone]="d.right.tone" />{{ d.hero.right.title }}</b
+        ><span>{{ d.hero.right.tag }}</span>
+      </div>
+      <pre
+        class="code"
+      ><app-code-lines [code]="d.hero.right.code" [lang]="d.hero.right.lang" [marks]="d.hero.right.marks" [numbered]="true" /></pre>
+    </div>
+  </div>
+
+  <p class="cap" [appInline]="d.hero.caption"></p>
+</section>

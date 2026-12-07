@@ -28,158 +28,56 @@
   <div class="header-actions">
     <ng-content select="[headerActions]" />
 
-    <!-- Organisation switcher -->
-    <button
-      type="button"
-      class="header-action header-org"
-      aria-haspopup="menu"
-      [class.is-open]="orgMenuOpen()"
-      [attr.aria-expanded]="orgMenuOpen()"
-      [attr.aria-label]="('header.organization' | transloco) + ': ' + (organization()?.name ?? '')"
-      (click)="orgMenu.toggle($event)"
-    >
-      <span class="org-avatar" aria-hidden="true">{{ organizationInitial() }}</span>
-      <span class="org-name">{{ organization()?.name }}</span>
-      <i class="pi pi-angle-down header-chevron" aria-hidden="true"></i>
-    </button>
-    <p-menu
-      #orgMenu
-      [model]="organizationItems()"
-      [popup]="true"
-      appendTo="body"
-      styleClass="app-header-menu"
-      [dt]="menuTokens"
-      (onShow)="orgMenuOpen.set(true)"
-      (onHide)="orgMenuOpen.set(false)"
-    />
-
-    <span class="header-divider" aria-hidden="true"></span>
-
-    <!-- Notifications -->
-    <button
-      type="button"
-      class="header-action is-icon"
-      aria-haspopup="dialog"
-      [class.is-open]="notificationsOpen()"
-      [attr.aria-expanded]="notificationsOpen()"
-      [attr.aria-label]="
-        notifications().length > 0
-          ? ('header.notificationsCount' | transloco: { count: notifications().length })
-          : ('header.notifications' | transloco)
-      "
-      [pTooltip]="'header.notifications' | transloco"
-      tooltipPosition="bottom"
-      (click)="notificationPopover.toggle($event)"
-    >
-      <i class="pi pi-bell" aria-hidden="true"></i>
-      @if (notifications().length > 0) {
-        <span class="header-badge" aria-hidden="true">{{ notifications().length }}</span>
+    <!-- Light / dark switch: one click switches, the theme reveal starts here -->
+    <div class="mode-toggle" role="group" [attr.aria-label]="'header.colorMode' | transloco">
+      @for (option of modes; track option.dark) {
+        @let active = option.dark === theme.darkMode();
+        <button
+          type="button"
+          class="mode-option"
+          [class.is-active]="active"
+          [attr.aria-pressed]="active"
+          [attr.aria-label]="option.label | transloco"
+          [pTooltip]="option.label | transloco"
+          tooltipPosition="bottom"
+          (click)="setDarkMode(option.dark, $event)"
+        >
+          <i [class]="option.icon" aria-hidden="true"></i>
+        </button>
       }
-    </button>
-    <p-popover
-      #notificationPopover
-      [style]="popoverStyle()"
-      (onShow)="notificationsOpen.set(true)"
-      (onHide)="notificationsOpen.set(false)"
-    >
-      <div class="flex flex-col gap-2">
-        <div class="flex items-center justify-between">
-          <h2 class="m-0 text-base font-semibold">{{ 'header.notifications' | transloco }}</h2>
-          @if (notifications().length > 0) {
-            <p-button
-              [label]="'notifications.markAllRead' | transloco"
-              [text]="true"
-              size="small"
-              (onClick)="markAllRead()"
-            />
-          }
-        </div>
-        @for (notification of notifications(); track notification.id) {
-          <div class="notification">
-            <span class="notification-dot" aria-hidden="true"></span>
-            <div>
-              <p class="m-0 font-medium">{{ notification.title | transloco }}</p>
-              <p class="m-0 text-xs text-app-muted">{{ notification.time | transloco }}</p>
-            </div>
-          </div>
-        } @empty {
-          <app-empty-state
-            icon="pi pi-bell"
-            [compact]="true"
-            [title]="'notifications.emptyTitle' | transloco"
-            [description]="'notifications.emptyDescription' | transloco"
-          />
-        }
-      </div>
-    </p-popover>
+    </div>
 
-    <!-- Language toggle (only when the app offers more than one): one click switches -->
-    @if (language.languages.length > 1) {
-      <div class="lang-toggle" role="group" [attr.aria-label]="'header.language' | transloco">
-        @for (option of language.languages; track option.code) {
-          @let active = option.code === language.current();
-          <button
-            type="button"
-            class="lang-option"
-            [class.is-active]="active"
-            [attr.aria-pressed]="active"
-            [attr.aria-label]="option.name"
-            [attr.lang]="option.code"
-            [pTooltip]="option.name"
-            tooltipPosition="bottom"
-            (click)="language.use(option.code)"
-          >
-            {{ option.short }}
-          </button>
-        }
-      </div>
-    }
-
-    <!-- Theme customizer -->
-    <button
-      type="button"
-      class="header-action is-icon"
-      aria-haspopup="dialog"
-      [class.is-open]="themeOpen()"
-      [attr.aria-expanded]="themeOpen()"
-      [attr.aria-label]="'header.theme' | transloco"
-      [pTooltip]="'header.theme' | transloco"
-      tooltipPosition="bottom"
-      (click)="themePopover.toggle($event)"
-    >
-      <i class="pi pi-palette" aria-hidden="true"></i>
-    </button>
-    <p-popover
-      #themePopover
-      [style]="popoverStyle()"
-      [ariaLabel]="'header.theme' | transloco"
-      (onShow)="themeOpen.set(true)"
-      (onHide)="themeOpen.set(false)"
-    >
-      <!-- Lazy chunk: the colour picker is only needed once the popover opens. -->
-      @defer {
-        <app-theme-customizer />
-      } @loading {
-        <div class="grid h-24 place-items-center text-app-muted">
-          <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
-        </div>
-      }
-    </p-popover>
-
-    <!-- Settings: always the last item -->
-    @if (canOpenSettings()) {
+    <!-- Theme customizer: a design tool, shown in development builds only -->
+    @if (showThemeCustomizer) {
       <button
         type="button"
         class="header-action is-icon"
-        [class.is-active]="settingsActive()"
-        [attr.aria-current]="settingsActive() ? 'page' : null"
-        [attr.aria-label]="'header.settings' | transloco"
-        [pTooltip]="'header.settings' | transloco"
+        aria-haspopup="dialog"
+        [class.is-open]="themeOpen()"
+        [attr.aria-expanded]="themeOpen()"
+        [attr.aria-label]="'header.theme' | transloco"
+        [pTooltip]="'header.theme' | transloco"
         tooltipPosition="bottom"
-        (click)="openSettings()"
+        (click)="themePopover.toggle($event)"
       >
-        <i class="pi pi-cog" aria-hidden="true"></i>
+        <i class="pi pi-palette" aria-hidden="true"></i>
       </button>
+      <p-popover
+        #themePopover
+        [style]="popoverStyle()"
+        [ariaLabel]="'header.theme' | transloco"
+        (onShow)="themeOpen.set(true)"
+        (onHide)="themeOpen.set(false)"
+      >
+        <!-- Lazy chunk: the colour picker is only needed once the popover opens. -->
+        @defer {
+          <app-theme-customizer />
+        } @loading {
+          <div class="grid h-24 place-items-center text-app-muted">
+            <i class="pi pi-spin pi-spinner" aria-hidden="true"></i>
+          </div>
+        }
+      </p-popover>
     }
   </div>
 </header>

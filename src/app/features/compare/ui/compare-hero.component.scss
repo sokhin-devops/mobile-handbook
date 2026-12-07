@@ -1,0 +1,256 @@
+@use 'typography' as type;
+
+:host {
+  display: block;
+}
+
+h2,
+p {
+  margin: 0;
+}
+
+.hero {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+// Eyebrow: both logos in overlapping discs, then a quiet label.
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.875rem;
+  color: var(--color-muted);
+  @include type.overline;
+}
+
+.eyebrow-logos {
+  display: inline-flex;
+
+  app-tech-logo {
+    --logo-size: 1.75rem;
+    padding: 0.3125rem;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    background: var(--color-surface);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+
+    & + app-tech-logo {
+      margin-left: -0.5rem;
+    }
+  }
+}
+
+.hero-title {
+  @include type.heading(2xl);
+  font-size: clamp(1.625rem, 1.1rem + 1.6vw, 2.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  margin-bottom: 0.875rem;
+}
+
+.lede {
+  @include type.text(md);
+  max-width: 72ch;
+  color: var(--color-text-secondary);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  margin: 1.25rem 0 1.75rem;
+  color: var(--color-muted);
+  @include type.text(sm);
+}
+
+.legend-arrow {
+  font-size: 0.875rem;
+}
+
+.legend-meta {
+  margin-left: 0.5rem;
+
+  @media (max-width: 639.98px) {
+    flex-basis: 100%;
+    margin-left: 0;
+  }
+}
+
+.fig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1fr) 9.5rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+// Editor window: a tinted title bar with the logo over a clean code surface.
+.win {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+  transition:
+    transform 250ms var(--ease-out),
+    box-shadow 250ms var(--ease-out),
+    border-color 250ms ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--c) 35%, var(--c-border));
+    box-shadow: 0 10px 28px -12px color-mix(in srgb, var(--c) 40%, transparent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:hover {
+      transform: none;
+    }
+  }
+}
+
+.wbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-bottom: 1px solid var(--c-border);
+  background: var(--c-bg);
+
+  b {
+    --logo-size: 1.125rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--c);
+    @include type.weight(semibold);
+  }
+
+  span {
+    padding: 0.0625rem 0.5rem;
+    border: 1px solid var(--c-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    color: var(--color-muted);
+    @include type.text(xs);
+    @include type.weight(medium);
+  }
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+
+  @media (min-width: 900px) {
+    flex-direction: column;
+  }
+
+  p {
+    color: var(--color-muted);
+    @include type.weight(medium);
+    text-align: center;
+
+    @media (min-width: 900px) {
+      max-width: 16ch;
+    }
+  }
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 7rem;
+  height: 7rem;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle at 30% 25%, var(--color-surface), color-mix(in srgb, var(--c) 16%, transparent) 70%);
+  color: var(--c);
+  box-shadow: inset 0 0 0 1px var(--c-border);
+
+  // A soft ring breathes out from the result.
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 30%, transparent);
+    animation: ring 2.8s ease-out infinite;
+
+    @media (prefers-reduced-motion: reduce) {
+      animation: none;
+    }
+  }
+
+  svg {
+    width: 3.75rem;
+    height: 3.75rem;
+  }
+
+  @media (max-width: 639.98px) {
+    width: 5.5rem;
+    height: 5.5rem;
+
+    svg {
+      width: 2.875rem;
+      height: 2.875rem;
+    }
+  }
+}
+
+.hand {
+  transform-box: view-box;
+  transform-origin: 25px 40px;
+  animation: wave 2.8s ease-in-out infinite;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 30%, transparent);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}
+
+@keyframes wave {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  12% {
+    transform: rotate(-14deg);
+  }
+  24% {
+    transform: rotate(10deg);
+  }
+  36% {
+    transform: rotate(-10deg);
+  }
+  48% {
+    transform: rotate(6deg);
+  }
+}
+
+.cap {
+  max-width: 88ch;
+  margin-top: 1.125rem;
+  color: var(--color-muted);
+}

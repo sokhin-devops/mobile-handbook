@@ -53,8 +53,10 @@ export function createAppPreset(primaryHex: string) {
         fontWeight: 'var(--font-weight-regular)',
         lineHeight: 'var(--line-height-base)',
       },
+      // The app uses size="small" controls throughout; 13px keeps their labels
+      // (and Khmer text) readable. Buttons, inputs and selects all read this.
       formField: {
-        sm: { fontSize: 'var(--font-size-xs)' },
+        sm: { fontSize: 'var(--font-size-sm)' },
         lg: { fontSize: 'var(--font-size-md)' },
       },
       text: {

@@ -4,11 +4,85 @@
   display: block;
 }
 
+.tc {
+  display: flex;
+  flex-direction: column;
+}
+
+.tc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.875rem;
+
+  p {
+    margin: 0;
+  }
+}
+
+.tc-title {
+  @include type.heading(md);
+  color: var(--color-text);
+}
+
+.tc-sub {
+  @include type.text(xs);
+  color: var(--color-muted);
+}
+
+.tc-reset {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-strong);
+    outline-offset: 2px;
+  }
+
+  i {
+    font-size: 0.8125rem;
+  }
+}
+
+.tc-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--color-border);
+
+  &:last-child {
+    padding-bottom: 0;
+  }
+}
+
 .section-title {
   margin: 0;
-  @include type.text(sm);
-  @include type.weight(semibold);
-  color: var(--color-text);
+  @include type.overline;
+  color: var(--color-muted);
+}
+
+// ---- Colour -------------------------------------------------------------
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(1.75rem, 1fr));
+  gap: 0.5rem;
+  justify-items: center;
 }
 
 .swatch {
@@ -16,14 +90,32 @@
   place-items: center;
   width: 1.75rem;
   height: 1.75rem;
-  border-radius: 999px;
+  padding: 0;
   border: 2px solid var(--color-surface);
+  border-radius: 999px;
   box-shadow: 0 0 0 1px var(--color-border);
   cursor: pointer;
   font-size: 0.75rem;
+  transition: box-shadow 160ms ease;
 
   &[aria-pressed='true'] {
     box-shadow: 0 0 0 2px var(--color-text);
+  }
+
+  &.is-custom {
+    border: 1px dashed var(--color-muted);
+    box-shadow: none;
+    background: conic-gradient(from 0deg, #f43f5e, #f59e0b, #22c55e, #0ea5e9, #8b5cf6, #f43f5e);
+    color: #fff;
+
+    i {
+      text-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+      transition: transform 200ms ease;
+    }
+
+    &.is-on i {
+      transform: rotate(45deg);
+    }
   }
 
   &:focus-visible {
@@ -32,9 +124,36 @@
   }
 }
 
+.custom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 0.75rem;
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+  animation: tc-open 220ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes tc-open {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+.hex-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .preview {
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
   border-radius: var(--radius-control);
   border: 1px solid var(--color-border);
@@ -42,4 +161,84 @@
 
 .error-text {
   color: var(--p-red-600);
+}
+
+// ---- Segmented controls --------------------------------------------------
+
+.seg,
+.layouts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--radius-control);
+  background: var(--color-panel);
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-height: 2.125rem;
+    border: 0;
+    border-radius: calc(var(--radius-control) - 2px);
+    background: transparent;
+    color: var(--color-text-secondary);
+    font: inherit;
+    @include type.text(sm);
+    @include type.weight(medium);
+    cursor: pointer;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease,
+      box-shadow 160ms ease;
+
+    &.is-active {
+      background: var(--color-surface);
+      color: var(--color-text);
+      box-shadow: 0 1px 3px rgb(16 24 40 / 0.12);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary-strong);
+      outline-offset: 1px;
+    }
+  }
+}
+
+// Layout options show a tiny sketch of the shell.
+.layouts .layout-opt {
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.5rem 0;
+}
+
+.mini {
+  display: grid;
+  width: 3rem;
+  height: 2rem;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+}
+
+.mini-bar {
+  background: var(--color-primary);
+}
+
+.mini-body {
+  background: var(--color-panel);
+}
+
+.mini-top {
+  grid-template-rows: 0.4375rem 1fr;
+}
+
+.mini-side {
+  grid-template-columns: 0.75rem 1fr;
+}
+
+.is-active .mini {
+  border-color: var(--color-primary);
 }

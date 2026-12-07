@@ -1,32 +1,40 @@
 import { InjectionToken } from '@angular/core';
 import { MenuConfig, MenuItem } from '../models/menu.model';
 
+/** One menu item per comparison. Routes come from features/compare/compare.routes.ts. */
 export const MAIN_MENU: MenuItem[] = [
-  { id: 'menu-a', label: 'menu.a', icon: 'pi pi-home', route: '/menu-a' },
   {
-    id: 'menu-b',
-    label: 'menu.b',
-    icon: 'pi pi-briefcase',
-    children: [
-      { id: 'menu-b1', label: 'menu.b1', icon: 'pi pi-list', route: '/menu-b/item-1' },
-      { id: 'menu-b2', label: 'menu.b2', icon: 'pi pi-inbox', route: '/menu-b/item-2' },
-    ],
+    id: 'native-kotlin',
+    label: 'menu.nativeKotlin',
+    shortLabel: 'menuShort.nativeKotlin',
+    icon: 'pi pi-android',
+    route: '/native-kotlin',
   },
-  { id: 'menu-c', label: 'menu.c', icon: 'pi pi-users', route: '/menu-c' },
   {
-    id: 'menu-d',
-    label: 'menu.d',
-    icon: 'pi pi-chart-bar',
-    group: 'menu.groupMore',
-    children: [{ id: 'menu-d1', label: 'menu.d1', icon: 'pi pi-desktop', route: '/menu-d/item-1' }],
+    id: 'kmp',
+    label: 'menu.kmp',
+    shortLabel: 'menuShort.kmp',
+    icon: 'pi pi-share-alt',
+    route: '/kmp',
+  },
+  {
+    id: 'swiftui',
+    label: 'menu.swiftui',
+    shortLabel: 'menuShort.swiftui',
+    icon: 'pi pi-apple',
+    route: '/swiftui',
+  },
+  {
+    id: 'native-vs-kmp',
+    label: 'menu.nativeVsKmp',
+    shortLabel: 'menuShort.nativeVsKmp',
+    icon: 'pi pi-arrow-right-arrow-left',
+    route: '/native-vs-kmp',
   },
 ];
 
-export const SETTINGS_MENU: MenuItem[] = [
-  { id: 'setting-a', label: 'setting.a', icon: 'pi pi-building', route: '/settings/a' },
-  { id: 'setting-b', label: 'setting.b', icon: 'pi pi-user', route: '/settings/b' },
-  { id: 'setting-c', label: 'setting.c', icon: 'pi pi-sliders-h', route: '/settings/c' },
-];
+/** The guide has no settings pages; the shell still supports a settings menu. */
+export const SETTINGS_MENU: MenuItem[] = [];
 
 /** Override with `{ provide: MENU_CONFIG, useValue: {...} }` to change the menus. */
 export const MENU_CONFIG = new InjectionToken<MenuConfig>('MENU_CONFIG', {

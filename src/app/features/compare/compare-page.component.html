@@ -1,0 +1,220 @@
+@let d = data();
+@let left = 'tone-' + d.left.tone;
+@let right = 'tone-' + d.right.tone;
+
+<div class="docs">
+  <app-section-nav
+    [groups]="navGroups()"
+    [counts]="counts()"
+    [activeId]="activeId()"
+    [totalHits]="totalHits()"
+    [(query)]="query"
+    (navigate)="scrollTo($event)"
+  />
+
+  <!-- Wide screens: only this column scrolls; the section menu stays put. -->
+  <div #main class="main">
+    <app-compare-hero [data]="d" [glanceCount]="glance().length" [exampleCount]="exampleCount()" />
+
+    <div class="content">
+      <!-- At a glance -->
+      <section
+        #section
+        id="at-a-glance"
+        class="sec app-card compare-rise"
+        [hidden]="!hasHits('at-a-glance')"
+      >
+        <h2>At a glance</h2>
+        <p class="intro" [appInline]="d.overview.glanceIntro"></p>
+        <div class="glance-head" aria-hidden="true">
+          <span></span>
+          <span class="chip" [class]="left"
+            ><app-tech-logo [tone]="d.left.tone" />{{ d.left.label }}</span
+          >
+          <span class="chip" [class]="right"
+            ><app-tech-logo [tone]="d.right.tone" />{{ d.right.label }}</span
+          >
+        </div>
+        @for (row of glance(); track $index) {
+          <div class="glance-row" [hidden]="!isVisible('at-a-glance', $index)">
+            <h3>{{ row.label }}</h3>
+            <p class="blk prose" [class]="left" [appInline]="row.left"></p>
+            <p class="blk prose" [class]="right" [appInline]="row.right"></p>
+          </div>
+        }
+      </section>
+
+      <!-- Which one to choose -->
+      <section
+        #section
+        id="which-to-choose"
+        class="sec app-card compare-rise"
+        [hidden]="!hasHits('which-to-choose')"
+      >
+        <h2>{{ d.overview.choose.title }}</h2>
+        <p class="intro" [appInline]="d.overview.choose.intro"></p>
+        <div class="choose">
+          @for (pick of d.overview.choose.picks; track $index) {
+            <div
+              class="pick"
+              [class]="$index === 0 ? left : right"
+              [hidden]="!isVisible('which-to-choose', $index)"
+            >
+              @let side = $index === 0 ? d.left : d.right;
+              <div class="pick-head">
+                <span class="pick-logo"><app-tech-logo [tone]="side.tone" /></span>
+                <div>
+                  <p class="pick-label">{{ side.label }}</p>
+                  <h3>{{ pick.title }}</h3>
+                </div>
+              </div>
+              <ul>
+                @for (item of pick.items; track $index) {
+                  <li>
+                    <i class="pi pi-check" aria-hidden="true"></i>
+                    <span [appInline]="item"></span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+        <p class="after">
+          <i class="pi pi-lightbulb" aria-hidden="true"></i>
+          <span [appInline]="d.overview.choose.after"></span>
+        </p>
+      </section>
+
+      <!-- Pitfalls -->
+      <section
+        #section
+        id="pitfalls"
+        class="sec app-card compare-rise"
+        [hidden]="!hasHits('pitfalls')"
+      >
+        <h2>{{ d.overview.pitfalls.title }}</h2>
+        <p class="intro" [appInline]="d.overview.pitfalls.intro"></p>
+        <div class="tips">
+          @for (tip of d.overview.pitfalls.tips; track $index) {
+            <article class="tip" [hidden]="!isVisible('pitfalls', $index)">
+              <div class="tip-head">
+                <span class="tip-num" aria-hidden="true">{{ $index + 1 }}</span>
+                <h3>{{ tip.title }}</h3>
+              </div>
+              <p [appInline]="tip.text"></p>
+              <div class="snip-wrap" [class]="right">
+                <div class="snip-bar">
+                  <app-tech-logo [tone]="d.right.tone" />
+                  <span>{{ tip.lang }}</span>
+                </div>
+                <pre class="snip"><app-code-lines [code]="tip.code" [lang]="tip.lang" /></pre>
+              </div>
+            </article>
+          }
+        </div>
+      </section>
+
+      <!-- Phrasebook -->
+      <div class="part compare-rise" [hidden]="searching()">
+        <span class="part-icon" aria-hidden="true"><i class="pi pi-book"></i></span>
+        <div>
+          <p class="part-eyebrow">
+            {{ 'docs.phrasebook' | transloco }} · {{ exampleCount() }} examples
+          </p>
+          <h2>{{ d.bookIntro.title }}</h2>
+          <p [appInline]="d.bookIntro.text"></p>
+        </div>
+      </div>
+
+      @for (section of phrasebook(); track section.id) {
+        <section
+          #section
+          class="sec app-card compare-rise"
+          [id]="section.id"
+          [hidden]="!hasHits(section.id)"
+        >
+          <h2>{{ section.title }}</h2>
+          @if (section.intro) {
+            <p class="intro" [appInline]="section.intro"></p>
+          }
+          <div class="phrase-head" aria-hidden="true">
+            <span class="chip" [class]="left"
+              ><app-tech-logo [tone]="d.left.tone" />{{ d.left.label }}</span
+            >
+            <span class="chip" [class]="right"
+              ><app-tech-logo [tone]="d.right.tone" />{{ d.right.label }}</span
+            >
+          </div>
+          @for (row of section.rows; track $index) {
+            <div class="phrase-row" [hidden]="!isVisible(section.id, $index)">
+              <div>
+                @if (row.left.prose) {
+                  <p class="blk prose" [class]="left" [appInline]="row.left.text"></p>
+                } @else {
+                  <code class="blk" [class]="left"
+                    ><app-code-lines [code]="row.left.text" [lang]="d.left.lang"
+                  /></code>
+                }
+              </div>
+              <span class="phrase-arrow" aria-hidden="true"><i class="pi pi-arrow-right"></i></span>
+              <div>
+                @if (row.right.prose) {
+                  <p class="blk prose" [class]="right" [appInline]="row.right.text"></p>
+                } @else {
+                  <code class="blk" [class]="right"
+                    ><app-code-lines [code]="row.right.text" [lang]="d.right.lang"
+                  /></code>
+                }
+                @if (row.note) {
+                  <p class="note">
+                    <i class="pi pi-info-circle" aria-hidden="true"></i
+                    ><span [appInline]="row.note"></span>
+                  </p>
+                }
+              </div>
+            </div>
+          }
+        </section>
+      }
+
+      @if (searching() && totalHits() === 0) {
+        <div class="no-results app-card" role="status">
+          <span class="no-results-art" aria-hidden="true">
+            <i class="pi pi-search"></i>
+          </span>
+          <h2>{{ 'docs.emptyTitle' | transloco }}</h2>
+          <p>
+            {{ 'docs.emptyFor' | transloco }} <q>{{ query().trim() }}</q
+            >.
+            {{ 'docs.emptyText' | transloco }}
+          </p>
+          <div class="no-results-try">
+            <span>{{ 'docs.tryLabel' | transloco }}</span>
+            @for (term of suggestions; track term) {
+              <button type="button" (click)="query.set(term)">{{ term }}</button>
+            }
+          </div>
+          <p-button
+            icon="pi pi-times"
+            [label]="'docs.clear' | transloco"
+            [outlined]="true"
+            size="small"
+            (onClick)="clearSearch()"
+          />
+        </div>
+      }
+
+      <footer class="footer">
+        <span class="footer-icon" aria-hidden="true"><i class="pi pi-calendar"></i></span>
+        <div class="footer-body">
+          <p class="footer-title">Versions covered</p>
+          <p>{{ footer }}</p>
+        </div>
+        <button type="button" class="footer-top" (click)="toTop()">
+          <i class="pi pi-arrow-up" aria-hidden="true"></i>
+          Back to top
+        </button>
+      </footer>
+    </div>
+  </div>
+</div>

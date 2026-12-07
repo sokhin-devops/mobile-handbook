@@ -2,20 +2,23 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>App Name</title>
+    <title>Mobile Frameworks</title>
     <base href="/" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Reusable, config-driven application layout." />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <meta
+      name="description"
+      content="Flutter, Jetpack Compose, Kotlin Multiplatform and SwiftUI compared side by side."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="favicon.svg" />
     <script>
       // Paint the saved theme before Angular starts, to avoid a colour flash.
       // ThemeService writes these values (see core/services/theme.service.ts).
       (function () {
         try {
           var theme = JSON.parse(localStorage.getItem('app.theme') || 'null');
-          var lang = JSON.parse(localStorage.getItem('app.language') || 'null');
           var root = document.documentElement;
-          if (lang && typeof lang.code === 'string') root.lang = lang.code;
           if (!theme) return;
           if (theme.dark) root.classList.add('app-dark');
           var vars = theme.vars || {};
@@ -101,20 +104,13 @@
     <app-root></app-root>
     <div id="app-splash" class="app-splash" role="status">
       <div class="app-splash-loader">
-        <svg class="app-splash-logo" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <rect x="2" y="2" width="9" height="9" rx="2.5" />
-          <rect x="13" y="2" width="9" height="9" rx="2.5" />
-          <rect x="2" y="13" width="9" height="9" rx="2.5" />
-          <rect x="13" y="13" width="9" height="9" rx="2.5" />
+        <!-- Same phone mark as the header logo and favicon.svg. -->
+        <svg class="app-splash-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" stroke-width="2" />
+          <circle cx="12" cy="18" r="1.1" fill="currentColor" stroke="none" />
         </svg>
       </div>
       <span class="app-splash-label">Loading…</span>
     </div>
-    <script>
-      // Read the loading label in the saved language.
-      if (document.documentElement.lang === 'km') {
-        document.querySelector('.app-splash-label').textContent = 'កំពុងផ្ទុក…';
-      }
-    </script>
   </body>
 </html>

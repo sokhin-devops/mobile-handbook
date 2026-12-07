@@ -8,7 +8,6 @@ import {
 } from '@angular/core';
 import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
 import { provideTransloco } from '@jsverse/transloco';
-import { ConfirmationService, MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { createAppPreset } from '../styles/_primeng-theme';
 import { DEFAULT_APP_OPTIONS } from './core/config/app-options.config';
@@ -51,8 +50,6 @@ export const appConfig: ApplicationConfig = {
       },
       loader: TranslocoHttpLoader,
     }),
-    MessageService,
-    ConfirmationService,
     // Start the services whose effects keep the DOM in sync (theme, <html lang>, title).
     provideAppInitializer(() => {
       inject(ThemeService);

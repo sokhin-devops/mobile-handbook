@@ -1,0 +1,227 @@
+@use 'typography' as type;
+
+// Wide enough for the section menu beside a readable column.
+$wide: 1100px;
+$narrow-bar: 4.5rem;
+
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+}
+
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+
+// ---- Docs: section menu + content ----------------------------------------
+
+// Wide screens follow the App Layout settings page: the page fills the shell
+// content area edge to edge, the section menu is a full-height column on the
+// left and only the content column scrolls.
+@media (min-width: $wide) {
+  :host {
+    flex: 1 1 auto;
+    min-height: 0;
+    margin: calc(-1 * var(--content-gap)) calc(-1 * var(--shell-gutter));
+  }
+}
+
+.docs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+
+  @media (min-width: $wide) {
+    flex-direction: row;
+    flex: 1 1 auto;
+    min-height: 0;
+    gap: 0;
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  min-width: 0;
+
+  @media (min-width: $wide) {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto;
+    padding: var(--content-gap) var(--shell-gutter);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--content-gap);
+  min-width: 0;
+}
+
+// ---- Sections ---------------------------------------------------------------
+
+.sec {
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  scroll-margin-top: $narrow-bar;
+
+  @media (min-width: $wide) {
+    scroll-margin-top: var(--content-gap);
+  }
+
+  > h2 {
+    @include type.heading(lg);
+    margin-bottom: 0.375rem;
+  }
+}
+
+.intro {
+  max-width: 70ch;
+  margin-bottom: 1.25rem;
+  color: var(--color-muted);
+}
+
+// At a glance: label + two columns.
+.glance-head,
+.glance-row {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.glance-head {
+  align-items: center;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+
+  .chip {
+    justify-self: start;
+  }
+}
+
+.glance-row {
+  align-items: stretch;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+
+  h3 {
+    padding-top: 0.5625rem;
+    @include type.text(base);
+    @include type.weight(semibold);
+  }
+
+  .blk {
+    height: 100%;
+    border-color: transparent;
+    border-left: 3px solid var(--c);
+    border-radius: 0 var(--radius-control) var(--radius-control) 0;
+    transition: background-color 200ms ease;
+  }
+
+  &:hover .blk {
+    background: color-mix(in srgb, var(--c) 12%, var(--color-surface));
+  }
+
+  &:last-child {
+    border-bottom: 0;
+  }
+}
+
+// Footer: version note beside a calendar tile, with a way back up.
+.footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  margin-top: 0.5rem;
+  padding: 1.125rem 1.25rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  color: var(--color-muted);
+  @include type.text(sm);
+  line-height: 1.6;
+
+  @media (max-width: 639.98px) {
+    flex-wrap: wrap;
+  }
+}
+
+.footer-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--color-panel);
+  color: var(--color-text-secondary);
+}
+
+.footer-body {
+  flex: 1;
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+.footer-title {
+  margin-bottom: 0.125rem;
+  color: var(--color-text);
+  @include type.weight(semibold);
+}
+
+.footer-top {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.375rem;
+  height: 2rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font: inherit;
+  @include type.weight(medium);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary-strong);
+    outline-offset: 2px;
+  }
+
+  i {
+    font-size: 0.75rem;
+  }
+}
+
+// Phones: rows stack, chips sit in one line.
+@media (max-width: 639.98px) {
+  .glance-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .glance-head > span:first-child {
+    display: none;
+  }
+
+  .glance-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+  }
+
+  .glance-row {
+    h3 {
+      padding-top: 0;
+    }
+
+    .blk {
+      height: auto;
+    }
+  }
+}

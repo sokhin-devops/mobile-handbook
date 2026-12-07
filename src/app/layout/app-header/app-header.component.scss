@@ -14,9 +14,13 @@
   gap: 1.5rem;
   height: var(--header-height);
   padding-inline: var(--shell-gutter);
-  background: var(--color-header-bg);
+  // Soft sheen over the theme colour, a hairline highlight and a gentle drop.
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), rgb(0 0 0 / 0.06)), var(--color-header-bg);
   color: var(--color-header-text);
-  box-shadow: 0 1px 3px rgb(16 24 40 / 0.12);
+  box-shadow:
+    inset 0 -1px 0 rgb(0 0 0 / 0.08),
+    0 4px 16px -8px rgb(16 24 40 / 0.35);
 
   @media (max-width: 639.98px) {
     gap: 0.75rem;
@@ -39,6 +43,11 @@
 .header-nav {
   align-self: stretch;
   min-width: 0;
+}
+
+// A little breathing room between the colour-mode switch and the palette button.
+.header-actions .mode-toggle {
+  margin-inline-end: 0.375rem;
 }
 
 .header-actions {
@@ -99,35 +108,9 @@
   }
 }
 
-// Organisation switcher: initial badge in the same style as the logo mark.
-.header-org {
-  padding-inline: 0.375rem 0.625rem;
-
-  @media (max-width: 639.98px) {
-    display: none;
-  }
-}
-
-.org-avatar {
-  display: grid;
-  place-items: center;
-  width: 1.5rem;
-  height: 1.5rem;
-  border-radius: 6px;
-  background: color-mix(in srgb, var(--color-header-text) 18%, transparent);
-  @include type.text(xs);
-  @include type.weight(semibold);
-}
-
-.org-name {
-  max-width: 10rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-// Language toggle: a frosted pill like the logo; the active language is a solid
+// Light / dark switch: a frosted pill like the logo; the active mode is a solid
 // segment in the header text colour. One click switches.
-.lang-toggle {
+.mode-toggle {
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -138,10 +121,12 @@
   background: color-mix(in srgb, var(--color-header-text) 14%, transparent);
 }
 
-.lang-option {
+.mode-option {
   height: 100%;
   min-width: 2.25rem;
   padding: 0 0.625rem;
+  display: inline-grid;
+  place-items: center;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -169,55 +154,4 @@
     outline: 2px solid var(--color-header-text);
     outline-offset: 1px;
   }
-}
-
-.header-divider {
-  width: 1px;
-  height: 1.25rem;
-  margin-inline: 0.375rem;
-  background: color-mix(in srgb, var(--color-header-text) 28%, transparent);
-
-  @media (max-width: 639.98px) {
-    display: none;
-  }
-}
-
-// Count badge kept inside the button, ringed with the header colour.
-.header-badge {
-  position: absolute;
-  top: 3px;
-  right: 2px;
-  min-width: 1rem;
-  height: 1rem;
-  padding: 0 0.25rem;
-  border-radius: 999px;
-  background: var(--p-red-600);
-  color: #ffffff;
-  box-shadow: 0 0 0 2px var(--color-header-bg);
-  font-size: var(--font-size-2xs);
-  line-height: 1rem;
-  @include type.weight(semibold);
-  font-variant-numeric: tabular-nums;
-  text-align: center;
-}
-
-// ---- Notifications popover content -------------------------------------
-.notification {
-  display: flex;
-  gap: 0.625rem;
-  padding: 0.5rem;
-  border-radius: var(--radius-control);
-
-  &:hover {
-    background: var(--color-bg);
-  }
-}
-
-.notification-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-top: 0.375rem;
-  flex-shrink: 0;
-  border-radius: 999px;
-  background: var(--color-primary);
 }

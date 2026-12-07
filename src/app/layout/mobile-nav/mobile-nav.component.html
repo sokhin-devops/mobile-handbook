@@ -1,13 +1,44 @@
 <p-drawer
   [(visible)]="drawerOpen"
   position="left"
-  [header]="appName | transloco"
-  [style]="{ width: '18rem' }"
+  styleClass="more-drawer"
+  [style]="{ width: 'min(20rem, 86vw)' }"
   [ariaCloseLabel]="'common.close' | transloco"
 >
+  <ng-template #header>
+    <div class="drawer-brand">
+      <span class="drawer-mark" aria-hidden="true"><i class="pi pi-mobile"></i></span>
+      <div class="drawer-brand-text">
+        <span class="drawer-title">{{ appName | transloco }}</span>
+        <span class="drawer-sub">{{ 'drawer.subtitle' | transloco }}</span>
+      </div>
+    </div>
+  </ng-template>
+
+  <p class="drawer-section">{{ 'drawer.comparisons' | transloco }}</p>
   <nav [attr.aria-label]="'header.mainNav' | transloco">
     <app-menu [items]="items()" orientation="vertical" />
   </nav>
+
+  <ng-template #footer>
+    <div class="drawer-footer">
+      <span class="drawer-footer-label">{{ 'header.colorMode' | transloco }}</span>
+      <div class="drawer-mode" role="group" [attr.aria-label]="'header.colorMode' | transloco">
+        @for (option of modes; track option.dark) {
+          @let active = option.dark === theme.darkMode();
+          <button
+            type="button"
+            [class.is-active]="active"
+            [attr.aria-pressed]="active"
+            (click)="setDarkMode(option.dark, $event)"
+          >
+            <i [class]="option.icon" aria-hidden="true"></i>
+            {{ option.label | transloco }}
+          </button>
+        }
+      </div>
+    </div>
+  </ng-template>
 </p-drawer>
 
 @if (layout.isMobile()) {
@@ -19,8 +50,12 @@
         [class.is-active]="entry.active"
         [attr.aria-current]="entry.active ? 'page' : null"
       >
-        <i [class]="entry.item.icon ?? 'pi pi-circle'" aria-hidden="true"></i>
-        <span>{{ entry.item.label | transloco }}</span>
+        <span class="bottom-icon"
+          ><i [class]="entry.item.icon ?? 'pi pi-circle'" aria-hidden="true"></i
+        ></span>
+        <span class="bottom-label">{{
+          entry.item.shortLabel ?? entry.item.label | transloco
+        }}</span>
       </a>
     }
     <button
@@ -30,8 +65,8 @@
       [attr.aria-expanded]="drawerOpen()"
       (click)="layout.openMobileMenu()"
     >
-      <i class="pi pi-ellipsis-h" aria-hidden="true"></i>
-      <span>{{ 'header.more' | transloco }}</span>
+      <span class="bottom-icon"><i class="pi pi-bars" aria-hidden="true"></i></span>
+      <span class="bottom-label">{{ 'header.more' | transloco }}</span>
     </button>
   </nav>
 }

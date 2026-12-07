@@ -63,11 +63,14 @@
     height: 100%;
     gap: 0.25rem;
     padding: 0 1rem;
+    opacity: 0.88;
     color: var(--color-header-text);
     @include type.text(base);
     // Semibold renders as Arial bold, like the main app's navbar.
     @include type.weight(semibold);
-    transition: background-color 120ms ease;
+    transition:
+      background-color 160ms ease,
+      opacity 160ms ease;
 
     .menu-chevron {
       margin-left: 0;
@@ -76,10 +79,17 @@
 
     &:hover {
       background: var(--color-header-hover);
+      opacity: 1;
+    }
+
+    &:hover::after {
+      transform: scaleX(0.4);
+      opacity: 0.5;
     }
 
     &.is-open,
     &.is-active {
+      opacity: 1;
       background: var(--color-header-active);
     }
 
@@ -90,7 +100,8 @@
 
     // Light underline marks the current section only; an open dropdown just
     // gets the darker band, so two items never look selected at once.
-    &.is-active::after {
+    // The underline grows from the centre: a hint on hover, full when active.
+    &::after {
       content: '';
       position: absolute;
       left: 1rem;
@@ -98,7 +109,24 @@
       bottom: 0;
       height: 3px;
       border-radius: 3px 3px 0 0;
-      background: color-mix(in srgb, var(--color-header-text) 80%, transparent);
+      background: var(--color-header-text);
+      opacity: 0;
+      transform: scaleX(0);
+      transition:
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 200ms ease;
+    }
+
+    &.is-active::after,
+    &.is-active:hover::after {
+      opacity: 0.9;
+      transform: scaleX(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &::after {
+        transition: none;
+      }
     }
   }
 }

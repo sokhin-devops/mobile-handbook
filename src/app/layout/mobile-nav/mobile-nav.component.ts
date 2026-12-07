@@ -5,6 +5,7 @@ import { Drawer } from 'primeng/drawer';
 import { APP_OPTIONS } from '../../core/config/app-options.config';
 import { MenuItem } from '../../core/models/menu.model';
 import { LayoutService } from '../../core/services/layout.service';
+import { ThemeService } from '../../core/services/theme.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
 import { isMenuItemActive, primaryRoute } from '../../core/utils/menu.utils';
 import { MenuComponent } from '../menu/menu.component';
@@ -32,6 +33,11 @@ export class MobileNavComponent {
   protected readonly layout = inject(LayoutService);
   protected readonly drawerOpen = this.layout.mobileMenuOpen;
   protected readonly appName = inject(APP_OPTIONS).appName;
+  protected readonly theme = inject(ThemeService);
+  protected readonly modes = [
+    { dark: false, icon: 'pi pi-sun', label: 'drawer.light' },
+    { dark: true, icon: 'pi pi-moon', label: 'drawer.dark' },
+  ];
   private readonly count = inject(APP_OPTIONS).bottomBarItemCount;
   private readonly url = inject(PageMetaService).url;
 
@@ -43,6 +49,12 @@ export class MobileNavComponent {
         return route ? [{ item, route, active: isMenuItemActive(item, this.url()) }] : [];
       }),
   );
+
+  /** Theme reveal starts at the tapped button. */
+  protected setDarkMode(dark: boolean, event: MouseEvent): void {
+    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
+    this.theme.setDarkMode(dark, { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+  }
 
   constructor() {
     // Close the drawer after navigating, and when the screen grows to desktop.

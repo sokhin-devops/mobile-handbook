@@ -61,6 +61,21 @@ app-data-table {
   font-size: var(--font-size-sm);
 }
 
+// The paginator's rows-per-page dropdown has no size input; give it the same
+// small size as the app's other selects (.p-select-sm) to match its 2rem buttons.
+.p-paginator .p-select {
+  .p-select-label {
+    font-size: var(--p-select-sm-font-size);
+    padding-block: var(--p-select-sm-padding-y);
+    padding-inline: var(--p-select-sm-padding-x);
+  }
+
+  .p-select-dropdown .p-icon {
+    width: var(--p-select-sm-font-size);
+    height: var(--p-select-sm-font-size);
+  }
+}
+
 // Dialogs (p-dialog, p-confirmdialog), styled like the localize app: a 50px
 // header band in a light grey, separated from the content by a border.
 // Padding and type come from the preset (dialog tokens).
@@ -79,5 +94,22 @@ app-data-table {
     text-overflow: ellipsis;
     white-space: nowrap;
     color: var(--color-text-secondary);
+  }
+}
+
+// "More" drawer frame: divided header and footer around the menu.
+.more-drawer {
+  .p-drawer-header {
+    padding: 1rem 1rem 1rem 1.125rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .p-drawer-content {
+    padding: 1rem 0.75rem;
+  }
+
+  .p-drawer-footer {
+    padding: 1rem 1.125rem calc(1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-border);
   }
 }

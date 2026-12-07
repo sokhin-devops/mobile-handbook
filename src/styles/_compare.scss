@@ -1,0 +1,230 @@
+// Comparison guide: one colour family per technology, syntax colours and the
+// code blocks. Global because the code lines and inline code are rendered by
+// child components (features/compare/ui).
+@use 'typography' as type;
+
+:root {
+  // Flutter blue, Compose green, Kotlin Multiplatform violet, SwiftUI orange.
+  --tone-fl: #0a62b4;
+  --tone-fl-bg: #f2f7fd;
+  --tone-fl-border: #d3e3f5;
+  --tone-co: #2e7d32;
+  --tone-co-bg: #f1f8f2;
+  --tone-co-border: #cfe5d3;
+  --tone-mp: #6b3fd4;
+  --tone-mp-bg: #f7f4ff;
+  --tone-mp-border: #e1d7fb;
+  --tone-sw: #c2410c;
+  --tone-sw-bg: #fff6f0;
+  --tone-sw-border: #fadcc8;
+
+  // IntelliJ-like syntax colours.
+  --syntax-keyword: #0033b3;
+  --syntax-string: #067d17;
+  --syntax-number: #1750eb;
+  --syntax-annotation: #7a6a00;
+  --syntax-comment: #6f7378;
+
+  --color-panel: #f6f8f8;
+}
+
+:root.app-dark {
+  --tone-fl: #7dbdff;
+  --tone-fl-bg: #0f1a26;
+  --tone-fl-border: #20354b;
+  --tone-co: #7ccf84;
+  --tone-co-bg: #0f1c14;
+  --tone-co-border: #213d29;
+  --tone-mp: #b9a3ff;
+  --tone-mp-bg: #16112a;
+  --tone-mp-border: #30255a;
+  --tone-sw: #ff9a66;
+  --tone-sw-bg: #23150d;
+  --tone-sw-border: #4a2b18;
+
+  --syntax-keyword: #cf8e6d;
+  --syntax-string: #6aab73;
+  --syntax-number: #2aacb8;
+  --syntax-annotation: #b3ae60;
+  --syntax-comment: #8b9097;
+
+  --color-panel: #161e2b;
+}
+
+// A tone class sets --c (ink), --c-bg (fill) and --c-border for its subtree.
+@each $tone in fl, co, mp, sw {
+  .tone-#{$tone} {
+    --c: var(--tone-#{$tone});
+    --c-bg: var(--tone-#{$tone}-bg);
+    --c-border: var(--tone-#{$tone}-border);
+  }
+}
+
+// Technology label: a tinted pill with the technology logo.
+.chip {
+  --logo-size: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.75rem 0.3125rem 0.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-bg);
+  color: var(--c);
+  @include type.text(sm);
+  @include type.weight(semibold);
+  white-space: nowrap;
+}
+
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// Cards rise in gently when a comparison opens.
+@keyframes compare-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.compare-rise {
+  animation: compare-rise 480ms var(--ease-out) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+// Inline code in prose.
+.ic {
+  padding: 0 0.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-panel);
+  font-size: 0.86em;
+  white-space: nowrap;
+}
+
+.t-k {
+  color: var(--syntax-keyword);
+  font-weight: var(--font-weight-medium);
+}
+.t-s {
+  color: var(--syntax-string);
+}
+.t-n {
+  color: var(--syntax-number);
+}
+.t-a {
+  color: var(--syntax-annotation);
+}
+.t-c {
+  color: var(--syntax-comment);
+  font-style: italic;
+}
+
+// ---- Code blocks --------------------------------------------------------
+
+// Numbered editor window (hero figure).
+pre.code {
+  flex: 1;
+  margin: 0;
+  padding: 0.875rem 1rem 1rem 0.375rem;
+  overflow-x: auto;
+  @include type.text(sm);
+  line-height: 1.8;
+  white-space: normal;
+
+  .ln {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+
+    > b {
+      display: flex;
+      justify-content: center;
+    }
+
+    > span {
+      padding: 0 0.375rem 0 calc(2ch + 0.375rem);
+      border-radius: 4px;
+      text-indent: -2ch;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    &.hit > span {
+      background: color-mix(in srgb, var(--c) 10%, transparent);
+      box-shadow: inset 2px 0 0 var(--c);
+      transition: background-color 200ms ease;
+    }
+
+    &.hit:hover > span {
+      background: color-mix(in srgb, var(--c) 18%, transparent);
+    }
+  }
+
+  // Layer number in the gutter.
+  .n {
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.25rem;
+    border-radius: 50%;
+    background: var(--c);
+    color: var(--color-surface);
+    font: var(--font-weight-semibold) var(--font-size-xs) / 1.25rem var(--font-family-base);
+    font-style: normal;
+    text-align: center;
+  }
+
+  @media (max-width: 639.98px) {
+    padding-right: 0.75rem;
+
+    .ln > span {
+      padding-left: 0.375rem;
+      text-indent: 0;
+      white-space: pre;
+      overflow-wrap: normal;
+    }
+  }
+}
+
+// Wrapping line with a hanging indent (snippets and phrasebook cells).
+.l {
+  display: block;
+  padding-left: 2ch;
+  text-indent: -2ch;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+// Short snippet at the bottom of a pitfall card.
+pre.snip {
+  margin: auto 0 0;
+  padding: 0.625rem 0.75rem;
+  overflow-x: auto;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-control);
+  background: var(--c-bg);
+  @include type.text(sm);
+  line-height: 1.65;
+  white-space: normal;
+}
+
+// One side of a comparison row: code or prose on the technology's tint.
+.blk {
+  display: block;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-control);
+  background: var(--c-bg);
+  @include type.text(base);
+  line-height: 1.6;
+
+  &.prose {
+    padding: 0.5625rem 0.75rem;
+    font-family: var(--font-family-base);
+  }
+}

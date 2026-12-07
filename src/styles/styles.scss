@@ -3,6 +3,9 @@
 @use 'tokens';
 @use 'typography' as type;
 @use 'overrides';
+@use 'compare';
+@use 'phrasebook';
+@use 'overview';
 
 @layer base {
   html,

@@ -15,11 +15,6 @@ export interface LanguageOption {
   name: string;
 }
 
-export interface OrganizationOption {
-  id: string;
-  name: string;
-}
-
 export interface ThemePreset {
   id: string;
   /** Translation key. */

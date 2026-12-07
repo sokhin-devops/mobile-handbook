@@ -3,6 +3,8 @@ export interface MenuItem {
   id: string;
   /** Translation key, e.g. 'menu.a'. */
   label: string;
+  /** Shorter translation key for tight spots such as the mobile bottom bar. */
+  shortLabel?: string;
   /** primeicons class, e.g. 'pi pi-home'. */
   icon?: string;
   /** Router link. Omit for parents. */

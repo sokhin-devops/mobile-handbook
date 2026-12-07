@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "layout": {
+    "mobile-frameworks": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -95,10 +95,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "layout:build:production"
+              "buildTarget": "mobile-frameworks:build:production"
             },
             "development": {
-              "buildTarget": "layout:build:development"
+              "buildTarget": "mobile-frameworks:build:development"
             }
           },
           "defaultConfiguration": "development"

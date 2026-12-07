@@ -8,11 +8,9 @@ import {
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { Toast } from 'primeng/toast';
 import { LayoutService } from '../../core/services/layout.service';
 import { MenuService } from '../../core/services/menu.service';
 import { PageMetaService } from '../../core/services/page-meta.service';
-import { ConfirmDeleteComponent } from '../../shared/ui/confirm-delete/confirm-delete.component';
 import { AppHeaderComponent } from '../app-header/app-header.component';
 import { AppSidebarComponent } from '../app-sidebar/app-sidebar.component';
 import { BreadcrumbComponent } from '../breadcrumb/breadcrumb.component';
@@ -29,8 +27,6 @@ import { SubTabsComponent } from '../sub-tabs/sub-tabs.component';
   imports: [
     RouterOutlet,
     TranslocoPipe,
-    Toast,
-    ConfirmDeleteComponent,
     AppHeaderComponent,
     AppSidebarComponent,
     BreadcrumbComponent,

@@ -1,0 +1,66 @@
+<label class="search">
+  <i class="pi pi-search" aria-hidden="true"></i>
+  <input
+    #search
+    type="search"
+    autocomplete="off"
+    spellcheck="false"
+    [placeholder]="'docs.search' | transloco"
+    [attr.aria-label]="'docs.searchLabel' | transloco"
+    [value]="query()"
+    (input)="query.set(search.value)"
+    (keydown.escape)="query.set('')"
+  />
+  @if (searching()) {
+    <span class="found" [class.zero]="totalHits() === 0" aria-live="polite">
+      {{ 'docs.found' | transloco: { count: totalHits() } }}
+    </span>
+  } @else {
+    <kbd [attr.title]="'docs.shortcut' | transloco">/</kbd>
+  }
+</label>
+
+<select
+  #jump
+  class="jump"
+  [attr.aria-label]="'docs.jump' | transloco"
+  (change)="navigate.emit(jump.value)"
+>
+  @for (group of groups(); track group.label) {
+    <optgroup [label]="group.label | transloco">
+      @for (section of group.sections; track section.id) {
+        <option
+          [value]="section.id"
+          [selected]="section.id === activeId()"
+          [disabled]="!hasHits(section.id)"
+        >
+          {{ section.short }}
+        </option>
+      }
+    </optgroup>
+  }
+</select>
+
+<nav class="toc" [attr.aria-label]="'docs.sections' | transloco">
+  @for (group of groups(); track group.label) {
+    <p class="toc-group">{{ group.label | transloco }}</p>
+    <div class="toc-list">
+      @for (section of group.sections; track section.id) {
+        @let active = section.id === activeId();
+        <button
+          type="button"
+          class="toc-link"
+          [class.is-active]="active"
+          [attr.aria-current]="active ? 'true' : null"
+          [disabled]="!hasHits(section.id)"
+          (click)="navigate.emit(section.id)"
+        >
+          <span>{{ section.short }}</span>
+          @if (searching() && hasHits(section.id)) {
+            <span class="toc-count">{{ counts().get(section.id) }}</span>
+          }
+        </button>
+      }
+    </div>
+  }
+</nav>

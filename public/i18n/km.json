@@ -1,41 +1,36 @@
 {
   "app": {
-    "name": "ឈ្មោះកម្មវិធី"
+    "name": "ក្របខ័ណ្ឌទូរស័ព្ទ"
   },
   "menu": {
-    "a": "MenuA",
-    "b": "MenuB",
-    "b1": "MenuB1",
-    "b2": "MenuB2",
-    "c": "MenuC",
-    "d": "MenuD",
-    "d1": "MenuD1",
-    "groupMore": "ផ្សេងទៀត"
+    "nativeKotlin": "Flutter និង Kotlin",
+    "kmp": "Flutter និង KMP",
+    "swiftui": "Flutter និង SwiftUI",
+    "nativeVsKmp": "Kotlin និង KMP"
   },
-  "page": {
-    "a": "ទំព័រ A"
+  "docs": {
+    "search": "ស្វែងរក",
+    "searchLabel": "ស្វែងរកក្នុងការប្រៀបធៀបនេះ",
+    "found": "រកឃើញ {{ count }}",
+    "jump": "លោតទៅផ្នែក",
+    "sections": "ផ្នែក",
+    "overview": "ទិដ្ឋភាពទូទៅ",
+    "phrasebook": "សៀវភៅឃ្លា",
+    "emptyTitle": "រកមិនឃើញ",
+    "emptyText": "សូមសាកល្បងពាក្យផ្សេង ឬប្តូរការប្រៀបធៀបនៅក្នុងម៉ឺនុយ។",
+    "clear": "សម្អាតការស្វែងរក",
+    "shortcut": "ចុច / ដើម្បីស្វែងរក"
   },
   "common": {
-    "addNew": "បន្ថែមថ្មី",
-    "cancel": "បោះបង់",
-    "close": "បិទ",
-    "delete": "លុប",
-    "edit": "កែសម្រួល",
     "search": "ស្វែងរក",
-    "noResults": "រកមិនឃើញលទ្ធផល",
-    "noResultsFor": "គ្មានអ្វីត្រូវនឹង “{{ query }}” ទេ។ សូមសាកល្បងស្វែងរកផ្សេងទៀត។",
     "loading": "កំពុងផ្ទុក…"
   },
   "header": {
     "mainNav": "ការរុករកមេ",
     "quickNav": "ការរុករករហ័ស",
     "toggleMenu": "បើក ឬបិទម៉ឺនុយ",
-    "organization": "អង្គភាព",
-    "notifications": "ការជូនដំណឹង",
-    "notificationsCount": "ការជូនដំណឹង មិនទាន់អាន {{ count }}",
     "language": "ភាសា",
     "theme": "រចនាប័ទ្ម",
-    "settings": "ការកំណត់",
     "more": "ច្រើនទៀត"
   },
   "sidebar": {
@@ -48,17 +43,6 @@
     "home": "ទំព័រដើម",
     "detail": "ព័ត៌មានលម្អិត",
     "subNav": "ការរុករកផ្នែក"
-  },
-  "notifications": {
-    "sample1": "កំណត់ត្រាថ្មីត្រូវបានបន្ថែម",
-    "sample2": "ឯកសារនាំចេញរបស់អ្នករួចរាល់ហើយ",
-    "sample3": "ការកំណត់ Org Name ត្រូវបានធ្វើបច្ចុប្បន្នភាព",
-    "time1": "៥ នាទីមុន",
-    "time2": "១ ម៉ោងមុន",
-    "time3": "ម្សិលមិញ",
-    "markAllRead": "សម្គាល់ថាបានអានទាំងអស់",
-    "emptyTitle": "អ្នកបានអានទាំងអស់ហើយ",
-    "emptyDescription": "ការជូនដំណឹងថ្មីនឹងបង្ហាញនៅទីនេះ។"
   },
   "theme": {
     "primaryColor": "ពណ៌ចម្បង",
@@ -80,121 +64,6 @@
       "orange": "ទឹកក្រូច",
       "teal": "ខៀវបៃតង"
     }
-  },
-  "toolbar": {
-    "period": "រយៈពេល",
-    "year": "ឆ្នាំ",
-    "previousPeriod": "ឆ្នាំមុន",
-    "nextPeriod": "ឆ្នាំបន្ទាប់",
-    "filter": "តម្រង",
-    "refresh": "ផ្ទុកឡើងវិញ"
-  },
-  "table": {
-    "actions": "សកម្មភាព",
-    "selectAll": "ជ្រើសរើសជួរទាំងអស់",
-    "selectRow": "ជ្រើសរើសជួរ",
-    "emptyTitle": "មិនទាន់មានទិន្នន័យ",
-    "emptyDescription": "កំណត់ត្រាដែលអ្នកបន្ថែមនឹងបង្ហាញនៅទីនេះ។",
-    "pageReport": "{first}–{last} នៃ {totalRecords}"
-  },
-  "confirm": {
-    "deleteHeader": "លុប",
-    "deleteMessage": "តើអ្នកប្រាកដថាចង់លុបធាតុនេះមែនទេ?",
-    "deleteCount": "លុបធាតុដែលបានជ្រើសរើសចំនួន {{ count }}? សកម្មភាពនេះមិនអាចត្រឡប់វិញបានទេ។"
-  },
-  "status": {
-    "active": "សកម្ម",
-    "pending": "កំពុងរង់ចាំ",
-    "inactive": "អសកម្ម"
-  },
-  "role": {
-    "owner": "ម្ចាស់",
-    "admin": "អ្នកគ្រប់គ្រង",
-    "member": "សមាជិក"
-  },
-  "detail": {
-    "title": "Org Name",
-    "subtitle": "សាខាធំ",
-    "address": "ផ្លូវ ១, ទីក្រុង",
-    "plan": "គម្រោង",
-    "members": "សមាជិក",
-    "created": "បានបង្កើត",
-    "region": "តំបន់"
-  },
-  "list": {
-    "code": "កូដ",
-    "name": "ឈ្មោះ",
-    "contact": "ទំនាក់ទំនង",
-    "status": "ស្ថានភាព",
-    "date": "កាលបរិច្ឆេទ",
-    "amount": "ចំនួនទឹកប្រាក់",
-    "download": "ទាញយក",
-    "downloadOptions": "ទម្រង់ទាញយកផ្សេងទៀត",
-    "exportCsv": "CSV",
-    "exportXlsx": "Excel",
-    "exportPdf": "PDF",
-    "downloadStarted": "កំពុងរៀបចំឯកសារ {{ format }}…",
-    "added": "{{ name }} ត្រូវបានបន្ថែម។",
-    "deleted": "បានលុបធាតុចំនួន {{ count }}។",
-    "emptyTitle": "រកមិនឃើញកំណត់ត្រា",
-    "emptyDescription": "មិនទាន់មានអ្វីសម្រាប់រយៈពេលនេះនៅឡើយទេ។ បន្ថែមកំណត់ត្រាដំបូងដើម្បីចាប់ផ្ដើម។"
-  },
-  "dashboard": {
-    "gettingStarted": "ការចាប់ផ្ដើម",
-    "stepsDone": "បានបញ្ចប់ {{ done }} ក្នុងចំណោម {{ total }} ជំហាន",
-    "done": "រួចរាល់",
-    "step1Title": "រៀបចំអង្គភាពរបស់អ្នក",
-    "step1Text": "បន្ថែមព័ត៌មានមូលដ្ឋាន និងសមាជិក។",
-    "step1Action": "បើកការកំណត់",
-    "step2Title": "បន្ថែមកំណត់ត្រាដំបូងរបស់អ្នក",
-    "step2Text": "បង្កើតកំណត់ត្រាពីបញ្ជី MenuB1។",
-    "step2Action": "ទៅកាន់ MenuB1",
-    "step3Title": "ជ្រើសរើសពណ៌របស់អ្នក",
-    "step3Text": "ជ្រើសរើសពណ៌ចម្បង និងប្លង់។",
-    "step3Action": "ប្ដូរតាមបំណង",
-    "statA": "ស្ថិតិ A",
-    "statB": "ស្ថិតិ B",
-    "statC": "ស្ថិតិ C",
-    "statD": "ស្ថិតិ D",
-    "statE": "ស្ថិតិ E",
-    "statF": "ស្ថិតិ F",
-    "chartWide": "ទិដ្ឋភាពប្រចាំខែ",
-    "chartNarrow": "តាមប្រភេទ",
-    "seriesA": "ស៊េរី A",
-    "seriesB": "ស៊េរី B",
-    "categoryA": "ប្រភេទ A",
-    "categoryB": "ប្រភេទ B",
-    "categoryC": "ប្រភេទ C",
-    "categoryD": "ប្រភេទ D"
-  },
-  "setting": {
-    "title": "ការកំណត់",
-    "menuLabel": "ម៉ឺនុយការកំណត់",
-    "a": "SettingA",
-    "b": "SettingB",
-    "c": "SettingC",
-    "role": "តួនាទី",
-    "invite": "អញ្ជើញ",
-    "inviteSent": "បានផ្ញើការអញ្ជើញ។",
-    "emptyTitle": "មិនទាន់មាននរណាម្នាក់នៅទីនេះ",
-    "emptyDescription": "អញ្ជើញមនុស្សដើម្បីឃើញពួកគេនៅក្នុងបញ្ជីនេះ។",
-    "appearance": "រូបរាង",
-    "general": "ទូទៅ",
-    "leave": "ចាកចេញពីអង្គភាព",
-    "leaveHeader": "ចាកចេញពីអង្គភាព?",
-    "leaveMessage": "អ្នកនឹងបាត់បង់សិទ្ធិចូលប្រើ {{ name }}។",
-    "leaveDone": "អ្នកបានចាកចេញពី {{ name }} (សម្រាប់សាកល្បងតែប៉ុណ្ណោះ)។"
-  },
-  "kiosk": {
-    "launcherTitle": "ទំព័រ A ដំណើរការដោយគ្មានស៊ុម",
-    "launcherText": "ផ្លូវដែលមាន fullscreen: true លាក់ក្បាល ផ្លូវរុករក និងម៉ឺនុយ សម្រាប់អេក្រង់ដូចជា POS ឬ kiosk។",
-    "open": "បើកទំព័រ A",
-    "exit": "ចាកចេញ",
-    "welcome": "សូមស្វាគមន៍! សូមជ្រើសរើសជម្រើសមួយ",
-    "tileA": "ជម្រើស A",
-    "tileB": "ជម្រើស B",
-    "tileC": "ជម្រើស C",
-    "tileD": "ជំនួយ"
   },
   "notFound": {
     "title": "រកមិនឃើញទំព័រ",
