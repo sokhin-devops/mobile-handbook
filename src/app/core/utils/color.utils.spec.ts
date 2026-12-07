@@ -32,8 +32,8 @@ describe('color utils', () => {
 
   it('picks the more readable text colour for a background', () => {
     expect(pickOnColor('#1d4ed8')).toBe(LIGHT_TEXT);
-    // White on the default light green is only ~2.3:1, so dark text wins.
-    expect(pickOnColor(DEFAULT_PRIMARY)).toBe(DARK_TEXT);
+    // White on light green is only ~2.3:1, so dark text wins.
+    expect(pickOnColor('#69be28')).toBe(DARK_TEXT);
   });
 
   it('finds a shade readable on white', () => {

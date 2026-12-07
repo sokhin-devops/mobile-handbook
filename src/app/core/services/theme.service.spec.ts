@@ -10,8 +10,8 @@ describe('themeVariables', () => {
   it('follows the headerText option', () => {
     expect(themeVariables(DEFAULT_PRIMARY, false, 'light')['--color-header-text']).toBe(LIGHT_TEXT);
     expect(themeVariables(DEFAULT_PRIMARY, false, 'dark')['--color-header-text']).toBe(DARK_TEXT);
-    // Auto: white is too faint on the default light green, so dark text wins.
-    expect(themeVariables(DEFAULT_PRIMARY, false, 'auto')['--color-header-text']).toBe(DARK_TEXT);
+    // Auto: white is too faint on light green, so dark text wins.
+    expect(themeVariables('#69be28', false, 'auto')['--color-header-text']).toBe(DARK_TEXT);
     expect(themeVariables('#1d4ed8', false, 'auto')['--color-header-text']).toBe(LIGHT_TEXT);
   });
 

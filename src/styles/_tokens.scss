@@ -5,13 +5,13 @@
 
 :root {
   // Primary (runtime-updated by ThemeService)
-  --color-primary: #69be28;
-  --color-primary-600: #4f9a1a;
-  --color-primary-50: #eaf6df;
+  --color-primary: #db2777;
+  --color-primary-600: #be185d;
+  --color-primary-50: #fdf2f8;
   // Darkest-enough primary shade for text on white / primary-50 (contrast >= 4.5)
-  --color-primary-strong: #3f7218;
+  --color-primary-strong: #be185d;
   // Text and icon colour on top of --color-primary (white or dark, picked by contrast)
-  --color-on-primary: #1f2a37;
+  --color-on-primary: #ffffff;
 
   // Header bar and its dropdowns. --color-header-text follows APP_OPTIONS.headerText
   // (set by ThemeService); the bands are shades of the primary colour.
