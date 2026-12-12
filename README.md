@@ -1,44 +1,93 @@
-# Mobile Handbook
+<div align="center">
 
-An Angular app for mobile developers: side-by-side comparisons of Flutter with Jetpack Compose, Kotlin Multiplatform and SwiftUI (ported from `../Mobile Frameworks Compared.html`), plus interview questions by topic. It uses the App Layout shell (`D:\Project_Learning\applayout`): Angular 21, PrimeNG 21, SCSS and Tailwind CSS 4.
+# 📘 Mobile Handbook
 
-## Run
+**A practical reference for mobile developers.**
+Side-by-side comparisons of Flutter with Jetpack Compose, Kotlin Multiplatform and SwiftUI — plus interview questions by topic.
+
+<a href="https://mobile-handbook.sokhin.site/"><img src="https://img.shields.io/badge/Live_demo-mobile--handbook.sokhin.site-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
+
+![Angular](https://img.shields.io/badge/Angular_21-DD0031?style=flat-square&logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
+![PrimeNG](https://img.shields.io/badge/PrimeNG_21-0C3D5E?style=flat-square)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![SCSS](https://img.shields.io/badge/SCSS-CC6699?style=flat-square&logo=sass&logoColor=white)
+![Vitest](https://img.shields.io/badge/Tested_with-Vitest-6E9F18?style=flat-square&logo=vitest&logoColor=white)
+
+<!-- Add a screenshot: save it as docs/screenshot.png and uncomment the next line -->
+<!-- <img src="docs/screenshot.png" alt="Mobile Handbook screenshot" width="860" /> -->
+
+</div>
+
+---
+
+## 🤔 Why I built this
+
+When you know one mobile framework, the hardest part of learning another is mapping concepts: *"What's the SwiftUI version of this Flutter widget?"* Mobile Handbook answers that directly — with side-by-side code, quick-glance tables and practical advice on which framework to choose.
+
+## ✨ Features
+
+- ⚖️ **Framework comparisons** — Flutter vs **Jetpack Compose**, **Kotlin Multiplatform** and **SwiftUI**.
+- 📊 **At a glance** — concise tables comparing each concept across frameworks.
+- 📖 **Phrasebook** — the same idea written in both frameworks, with syntax-highlighted code.
+- 🧭 **Which one to choose** — guidance and common pitfalls for each comparison.
+- 🎯 **Interview prep** — questions grouped by topic.
+- 🔎 **Search & section tracking** — jump to any concept fast.
+- 🌗 **Light & dark themes**, responsive layout with a mobile bottom bar, and translatable menus.
+
+## 🚀 Getting started
 
 ```bash
 npm install
-npm start          # http://localhost:4200
-npm run build      # dist/mobile-handbook
+npm start        # http://localhost:4200
+npm run build    # dist/mobile-handbook
 npm test
 ```
 
-On Windows, run the tests from an uppercase `D:\` path. From a lowercase `d:\` path, Vitest can fail with "failed to find the runner".
+> **Windows tip:** run the tests from an uppercase drive path (e.g. `D:\`). From a lowercase `d:\` path, Vitest can fail with *"failed to find the runner"*.
 
-## Where things are
+## 🗂️ Project structure
 
 | Path | What it holds |
 |---|---|
-| `src/app/layout/` | The App Layout shell: header, sidebar, breadcrumb, mobile bottom bar and theme customizer |
-| `src/app/core/config/menu.config.ts` | The menu: one item per comparison. Routes are generated from it |
-| `src/app/features/compare/compare-page.*` | The page: overview sections, the phrasebook, search and section tracking |
-| `src/app/features/compare/ui/` | Hero figure, section menu, highlighted code lines and inline code |
-| `src/app/features/compare/compare.utils.ts` | Phrasebook and glance parsers and the syntax highlighter |
-| `src/app/features/compare/data/` | All the content (see below) |
-| `src/styles/_compare.scss` | The colour for each technology, the syntax colours and the code block styles, in light and dark |
+| `src/app/layout/` | App shell: header, sidebar, breadcrumb, mobile bottom bar, theme customizer |
+| `src/app/core/config/menu.config.ts` | The menu — one item per comparison; routes are generated from it |
+| `src/app/features/compare/compare-page.*` | The page: overview sections, phrasebook, search, section tracking |
+| `src/app/features/compare/ui/` | Hero figure, section menu, highlighted code lines, inline code |
+| `src/app/features/compare/compare.utils.ts` | Phrasebook & glance parsers and the syntax highlighter |
+| `src/app/features/compare/data/` | All the content |
+| `src/styles/_compare.scss` | Per-technology colours, syntax colours and code block styles (light & dark) |
 
-## Editing content
+## ✍️ Editing content
 
-All the text is in `src/app/features/compare/data/`:
+All text lives in `src/app/features/compare/data/`:
 
-- `comparisons.data.ts`: the hero, "Which one to choose" and the pitfalls for each comparison.
-- `glance.data.ts`: the "At a glance" tables. Each line is `Label ⇒ left ⇒ right`.
-- `phrasebook.data.ts`: the phrasebooks. The format is described at the top of the file.
+- `comparisons.data.ts` — the hero, *"Which one to choose"* and pitfalls for each comparison.
+- `glance.data.ts` — the *"At a glance"* tables. Each line is `Label ⇒ left ⇒ right`.
+- `phrasebook.data.ts` — the phrasebooks (format documented at the top of the file).
 
-Wrap inline code in backticks, for example ``uses `tint` ``.
+Wrap inline code in backticks, e.g. ``uses `tint` ``.
 
-To add a comparison:
+<details>
+<summary><b>➕ Adding a new comparison</b></summary>
 
 1. Add a menu item in `menu.config.ts`.
-2. Add an entry with the same `key` to `COMPARISONS`.
+2. Add an entry with the same key to `COMPARISONS`.
 3. Add translations for the menu label in `public/i18n/*.json`.
 
-`compare.utils.spec.ts` checks the parsed content against the section and row counts from the original HTML. Update `ORIGINAL` in that file when you change the content on purpose.
+`compare.utils.spec.ts` checks the parsed content against the expected section and row counts. Update `ORIGINAL` in that file when you change content on purpose.
+
+</details>
+
+## 🛣️ Roadmap ideas
+
+- [ ] More comparisons (e.g. React Native)
+- [ ] More interview topics: state management, testing, CI/CD & mobile security
+
+---
+
+<div align="center">
+
+Written and built by **[Sing Sokhin](https://portfolio.sokhin.site)** · [GitHub](https://github.com/sokhin-devops) · [LinkedIn](https://www.linkedin.com/in/sing-sokhin-a06202302)
+
+</div>
