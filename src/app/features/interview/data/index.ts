@@ -11,6 +11,7 @@ export const INTERVIEW_LOADERS: Record<InterviewKey, () => Promise<InterviewTopi
   kmp: () => import('./kmp.interview').then((m) => m.default),
   swift: () => import('./swift.interview').then((m) => m.default),
   ios: () => import('./ios.interview').then((m) => m.default),
+  'react-native': () => import('./react-native.interview').then((m) => m.default),
   architecture: () => import('./architecture.interview').then((m) => m.default),
   networking: () => import('./networking.interview').then((m) => m.default),
   integrations: () => import('./integrations.interview').then((m) => m.default),

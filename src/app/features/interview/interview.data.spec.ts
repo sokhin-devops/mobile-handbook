@@ -24,7 +24,7 @@ describe('interview data', () => {
       expect(['junior', 'mid', 'senior']).toContain(q.level);
       expect(q.a.trim()).not.toBe('');
       expect(q.remember.trim()).not.toBe('');
-      if (q.code) expect(['dart', 'kotlin', 'swift', 'plain']).toContain(q.code.lang);
+      if (q.code) expect(['dart', 'kotlin', 'swift', 'tsx', 'plain']).toContain(q.code.lang);
     }
   });
 });

@@ -34,6 +34,7 @@
       "kmp": "Kotlin Multiplatform",
       "swift": "Swift",
       "ios": "iOS & SwiftUI",
+      "react-native": "React Native & Expo",
       "architecture": "Architecture & patterns",
       "networking": "Networking & data",
       "integrations": "Packages & integrations",

@@ -10,6 +10,7 @@ export const INTERVIEW_TOPICS = [
   { key: 'kmp', icon: 'pi pi-share-alt' },
   { key: 'swift', icon: 'pi pi-apple' },
   { key: 'ios', icon: 'pi pi-apple' },
+  { key: 'react-native', icon: 'pi pi-mobile' },
   { key: 'architecture', icon: 'pi pi-sitemap' },
   { key: 'networking', icon: 'pi pi-database' },
   { key: 'integrations', icon: 'pi pi-box' },
