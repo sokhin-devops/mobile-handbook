@@ -6,7 +6,8 @@
     "nativeKotlin": "Flutter និង Kotlin",
     "kmp": "Flutter និង KMP",
     "swiftui": "Flutter និង SwiftUI",
-    "nativeVsKmp": "Kotlin និង KMP"
+    "nativeVsKmp": "Kotlin និង KMP",
+    "reactNative": "Flutter និង React Native"
   },
   "docs": {
     "search": "ស្វែងរក",

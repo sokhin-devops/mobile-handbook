@@ -7,14 +7,16 @@
     "nativeKotlin": "Flutter vs Kotlin",
     "kmp": "Flutter vs KMP",
     "swiftui": "Flutter vs SwiftUI",
-    "nativeVsKmp": "Kotlin vs KMP"
+    "nativeVsKmp": "Kotlin vs KMP",
+    "reactNative": "Flutter vs React Native"
   },
   "menuShort": {
     "interview": "Interview",
     "nativeKotlin": "Kotlin",
     "kmp": "KMP",
     "swiftui": "SwiftUI",
-    "nativeVsKmp": "Native/KMP"
+    "nativeVsKmp": "Native/KMP",
+    "reactNative": "React Native"
   },
   "drawer": {
     "subtitle": "Flutter, side by side",

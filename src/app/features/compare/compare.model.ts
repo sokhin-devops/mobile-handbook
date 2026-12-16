@@ -1,8 +1,8 @@
-/** Colour family of a technology: Flutter, Compose, Kotlin Multiplatform, SwiftUI. */
-export type Tone = 'fl' | 'co' | 'mp' | 'sw';
+/** Colour family of a technology: Flutter, Compose, Kotlin Multiplatform, SwiftUI, React Native. */
+export type Tone = 'fl' | 'co' | 'mp' | 'sw' | 'rn';
 
 /** Languages the highlighter knows; 'plain' is shown as is. */
-export type CodeLang = 'dart' | 'kotlin' | 'swift' | 'plain';
+export type CodeLang = 'dart' | 'kotlin' | 'swift' | 'tsx' | 'plain';
 
 export interface TechSide {
   label: string;

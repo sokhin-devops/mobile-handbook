@@ -73,3 +73,25 @@ iOS interop ⇒ Not applicable. ⇒ Swift calls Kotlin through a generated Objec
 Testing ⇒ JUnit, Robolectric, Espresso and Compose UI tests. ⇒ kotlin.test in commonTest runs on every target; platform UI tests stay per platform.
 Google's position ⇒ Android's primary stack. ⇒ Officially supported for sharing business logic between Android and iOS. ViewModel, Room, DataStore and Paging publish multiplatform versions.
 Best fit ⇒ Android-only products. ⇒ Teams shipping Android and iOS who want one implementation of their logic, and optionally their UI.`;
+
+export const gReactNative = `Made by ⇒ Google. Open source under the BSD licence. ⇒ Meta, with Microsoft, Expo and the community. Open source under the MIT licence.
+Language ⇒ Dart ⇒ JavaScript, almost always written as TypeScript
+Platforms ⇒ Android, iOS, web, Windows, macOS and Linux from one codebase. ⇒ Android and iOS. Web through React Native Web; Windows and macOS through Microsoft's forks.
+Rendering ⇒ Its own engine (Impeller) draws every pixel, so the UI looks identical everywhere. ⇒ Each \`<View>\` and \`<Text>\` becomes a real native view, so controls look and feel like the platform's own.
+UI model ⇒ Immutable widget objects returned by \`build()\`, compared against an element tree. ⇒ Function components return JSX. React compares it with the previous result and updates only the native views that changed.
+Runtime ⇒ Dart compiled ahead of time to machine code. ⇒ JavaScript on the Hermes engine, compiled to bytecode at build time. The New Architecture (JSI, Fabric) calls native code directly, with no JSON bridge.
+State ⇒ \`setState\` for local state; Provider, Riverpod or Bloc for shared state. ⇒ \`useState\` and \`useReducer\` for local state; Zustand, Redux Toolkit or Jotai for shared state.
+Server data ⇒ Usually written by hand in a view model or a Riverpod provider. ⇒ TanStack Query handles caching, retries, refetching and loading states for you.
+Architecture ⇒ The official guide recommends MVVM: views, view models, repositories and services. ⇒ No official guide. Common practice: screens, custom hooks for logic, a typed API layer and small stores.
+Dependency injection ⇒ Community packages such as Provider, Riverpod or get_it. ⇒ Usually none: ES module imports and React context cover it.
+Navigation ⇒ \`Navigator\` and \`Router\`, usually through the go_router package. ⇒ Expo Router (one file per screen) or React Navigation, both on native stack screens.
+Async ⇒ \`Future\`, \`async\`/\`await\` and \`Stream\`; isolates for heavy work. ⇒ \`Promise\` and \`async\`/\`await\` on one JavaScript thread; heavy work goes to native modules or worklets.
+Animation ⇒ Implicit \`Animated…\` widgets for simple cases; an \`AnimationController\` for full control. ⇒ Reanimated: shared values and \`withTiming\`/\`withSpring\` run on the UI thread; \`entering\` and \`exiting\` for layout animations.
+Native APIs ⇒ Platform channels, Pigeon or FFI to reach native code. ⇒ Expo Modules or Turbo Modules in Kotlin and Swift; Expo's SDK already wraps most device APIs.
+Iteration ⇒ Stateful hot reload, usually in under a second. ⇒ Fast Refresh keeps component state; Expo Go runs the app on a phone without a native build.
+Packages ⇒ pub.dev ⇒ npm. \`npx expo install\` picks versions that match your Expo SDK.
+Releases ⇒ A new build through the stores for every change. ⇒ Store builds, plus over-the-air JavaScript updates with EAS Update.
+App size ⇒ Ships its engine inside the app, so even a minimal app is a few megabytes. ⇒ Ships Hermes and the React Native runtime, so also a few megabytes; about the same as Flutter.
+Testing ⇒ Unit, widget and integration tests built in, plus golden-file screenshot tests. ⇒ Jest for unit tests, React Native Testing Library for components, Maestro or Detox for end-to-end.
+Tooling ⇒ VS Code or Android Studio, the \`flutter\` CLI and DevTools. ⇒ VS Code, the Expo CLI, React Native DevTools, and EAS for cloud builds.
+Best fit ⇒ One team shipping the same pixel-perfect UI to mobile, web and desktop. ⇒ Teams that know React or TypeScript, apps that should feel native, and apps that share logic with a web app.`;

@@ -16,6 +16,7 @@ const GRAMMAR: Partial<Record<CodeLang, RegExp>> = {
   kotlin:
     /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|(@\w+)|\b(fun|val|var|when|if|else|object|class|data|sealed|enum|interface|private|const|suspend|by|it|null|in|is|true|false|typealias|lateinit|override|return|expect|actual)\b|\b(0x[0-9A-Fa-f]+|\d+(?:\.\d+)?f?)\b/g,
   dart: /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')|(@\w+)|\b(final|var|void|const|required|late|async|await|return|switch|case|class|extends|static|this|null|true|false|enum|sealed|mixin|extension|on|typedef|yield|if|else|with|try|catch)\b|\b(0x[0-9A-Fa-f]+|\d+(?:\.\d+)?)\b/g,
+  tsx: /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\\n]|\\.)*`)|(@\w+)|\b(const|let|var|function|return|if|else|import|from|export|default|async|await|type|interface|new|null|undefined|true|false|typeof|as|extends|class|switch|case|for|of|in|try|catch|throw)\b|\b(\d+(?:\.\d+)?)\b/g,
   swift:
     /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*")|([@#]\w+)|\b(struct|class|enum|protocol|extension|func|var|let|if|else|guard|return|switch|case|default|for|in|while|import|some|any|private|fileprivate|static|lazy|throws|throw|try|await|async|do|catch|self|nil|true|false|init|typealias|actor|where|is|as|mutating)\b|\b(\d+(?:\.\d+)?)\b/g,
 };

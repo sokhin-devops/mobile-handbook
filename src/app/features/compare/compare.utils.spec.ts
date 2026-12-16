@@ -60,6 +60,23 @@ const ORIGINAL: Record<string, { glance: number; sections: string[] }> = {
     glance: 16,
     sections: ['project-and-build:7', 'platform-code:6', 'libraries:17', 'ios-interop:7'],
   },
+  'react-native': {
+    glance: 21,
+    sections: [
+      'mental-model:11',
+      'typescript-for-dart-developers:23',
+      'layout:16',
+      'styling:9',
+      'components:13',
+      'state-and-lifecycle:10',
+      'async-and-data:11',
+      'animation:9',
+      'navigation:9',
+      'theme-and-resources:7',
+      'platform-code:7',
+      'tooling-and-testing:11',
+    ],
+  },
 };
 
 describe('compare utils', () => {

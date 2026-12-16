@@ -1,10 +1,10 @@
 // Generated from "Mobile Frameworks Compared.html". Edit the text freely.
 import { Comparison } from '../compare.model';
-import { gNativeKotlin, gKmp, gSwiftui, gNativeVsKmp } from './glance.data';
-import { dCompose, dSwift, dNative } from './phrasebook.data';
+import { gNativeKotlin, gKmp, gSwiftui, gNativeVsKmp, gReactNative } from './glance.data';
+import { dCompose, dSwift, dNative, dReactNative } from './phrasebook.data';
 
 export const FOOTER_NOTE =
-  'Based on stable releases as of mid-2026: Flutter 3.27 or later; Jetpack Compose with Material 3 (Navigation 2.8+ for type-safe routes, Compose 1.7+ for the animation APIs shown); Kotlin 2.x with Compose Multiplatform 1.8+; SwiftUI on iOS 17+, with newer APIs marked. Library recommendations change quickly, so check versions before relying on them.';
+  'Based on stable releases as of mid-2026: Flutter 3.27 or later; Jetpack Compose with Material 3 (Navigation 2.8+ for type-safe routes, Compose 1.7+ for the animation APIs shown); Kotlin 2.x with Compose Multiplatform 1.8+; SwiftUI on iOS 17+, with newer APIs marked; React Native 0.8x with Expo SDK 5x, Expo Router and Reanimated 4. Library recommendations change quickly, so check versions before relying on them.';
 
 export const COMPARISONS: Comparison[] = [
   {
@@ -506,6 +506,132 @@ export const COMPARISONS: Comparison[] = [
     bookIntro: {
       title: 'Phrasebook',
       text: 'Android-only Kotlin next to its Kotlin Multiplatform equivalent: project setup, platform code, libraries and iOS interop. Search from the sidebar, or press / anywhere.',
+    },
+  },
+  {
+    glance: gReactNative,
+    phrasebook: dReactNative,
+    key: 'react-native',
+    left: {
+      label: 'Flutter / Dart',
+      tone: 'fl',
+      lang: 'dart',
+    },
+    right: {
+      label: 'React Native / TypeScript',
+      tone: 'rn',
+      lang: 'tsx',
+    },
+    tag: 'react-native',
+    hero: {
+      title: 'Flutter vs React Native',
+      lede: 'Flutter compared with React Native and Expo: how each one renders, when each one fits, and how every common Flutter pattern is written in React Native with TypeScript.',
+      figureLabel: 'The same badge built in Flutter and in React Native',
+      left: {
+        title: 'Flutter nests a widget per layer',
+        tag: 'Dart',
+        lang: 'dart',
+        marks: {
+          '0': 1,
+          '2': 2,
+          '3': 3,
+          '5': 4,
+        },
+        code: 'SizedBox(\n  width: 112, height: 112,\n  child: ClipOval(\n    child: ColoredBox(\n      color: tint,\n      child: Center(\n        child: Icon(Icons.waving_hand),\n      ),\n    ),\n  ),\n)',
+      },
+      right: {
+        title: 'React Native puts every layer in one style',
+        tag: 'TSX',
+        lang: 'tsx',
+        marks: {
+          '1': 1,
+          '2': 2,
+          '3': 3,
+          '4': 4,
+        },
+        code: "<View style={{\n  width: 112, height: 112,\n  borderRadius: 56,\n  backgroundColor: tint,\n  alignItems: 'center',\n  justifyContent: 'center',\n}}>\n  <Ionicons name=\"hand-left\" size={40} />\n</View>",
+      },
+      icon: 'hand',
+      result: 'Same result',
+      caption:
+        'Both draw a 112-unit circle filled with a translucent `tint` and an icon in the middle. Each number is one layer, outside to inside. Flutter wraps a new widget for every layer; React Native describes all of them as properties of one `style` object on a single `View`, the way CSS does, and the order of the properties does not matter.',
+    },
+    overview: {
+      glanceIntro:
+        'Both build Android and iOS apps from one codebase with a declarative UI. The real differences are how they render, the language, and the ecosystem around them.',
+      choose: {
+        title: 'Which one to choose',
+        intro:
+          'Both are mature and used in large apps. Pick by what your team knows and how the app should look and feel.',
+        picks: [
+          {
+            title: 'Choose Flutter when',
+            items: [
+              'The UI should look exactly the same on every platform, or is heavily custom.',
+              'You also want desktop apps from the same code.',
+              'You prefer one complete toolkit: widgets, testing and animation come with the SDK.',
+              'Your team already knows Dart, or is starting fresh.',
+            ],
+          },
+          {
+            title: 'Choose React Native when',
+            items: [
+              'Your team already writes React, TypeScript or JavaScript.',
+              'The app should use real native controls and feel like the platform.',
+              'You want to share logic, types or people with a web app.',
+              'You want Expo Go, cloud builds and over-the-air updates.',
+            ],
+          },
+        ],
+        after:
+          'React Native is usually started with Expo, which adds the CLI, file-based routing, device APIs and cloud builds on top of React Native.',
+      },
+      pitfalls: {
+        title: 'Six things that trip up Flutter developers in React Native',
+        intro: 'Habits that work in Flutter and quietly break in React Native.',
+        tips: [
+          {
+            title: 'Text must be inside Text',
+            text: 'A bare string inside a `View` crashes on native. Every piece of text, even a single character, goes in a `Text`.',
+            lang: 'tsx',
+            code: '<View>\n  <Text>Hello</Text>\n</View>',
+          },
+          {
+            title: 'Never change state in place',
+            text: "Pushing into an array or editing an object keeps the same reference, so React doesn't notice. Always create a new value.",
+            lang: 'tsx',
+            code: 'setItems([...items, item]);\nsetUser({ ...user, name });',
+          },
+          {
+            title: 'Effects need their dependencies',
+            text: 'An effect sees the values from the render it was created in. Leave a value out of the list and it keeps using the old one.',
+            lang: 'tsx',
+            code: 'useEffect(() => {\n  load(userId);\n}, [userId]);',
+          },
+          {
+            title: 'Use a list component for long lists',
+            text: 'Mapping 500 items inside a `ScrollView` renders all of them at once. `FlatList` only renders what is on screen.',
+            lang: 'tsx',
+            code: '<FlatList\n  data={items}\n  renderItem={…}\n/>',
+          },
+          {
+            title: '&& can render a 0',
+            text: 'When the left side is the number 0, React renders it as text, which also crashes outside a `Text`. Compare explicitly.',
+            lang: 'tsx',
+            code: '{count > 0 && <Badge n={count} />}',
+          },
+          {
+            title: 'Hooks only at the top level',
+            text: 'React matches hooks by call order. Calling one inside an `if`, a loop or after an early `return` mixes up their state.',
+            lang: 'tsx',
+            code: 'const user = useUser();\nif (!user) return null;',
+          },
+        ],
+      },
+    },
+    bookIntro: {
+      title: 'Phrasebook',
+      text: 'Every common Flutter pattern next to its React Native equivalent, from TypeScript syntax to testing. Search from the sidebar, or press / anywhere.',
     },
   },
 ];

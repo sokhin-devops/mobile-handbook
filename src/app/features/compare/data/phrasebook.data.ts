@@ -458,3 +458,152 @@ sealed class Result ⇒ ~Seen in Swift as a class hierarchy. SKIE turns it into 
 Dispatchers.IO ⇒ Dispatchers.IO ¦ Available in shared code; import \`kotlinx.coroutines.IO\`.
 viewModelScope.launch { … } ⇒ viewModelScope.launch { … } ¦ Unchanged in the multiplatform ViewModel.
 ~A whole Compose app ⇒ ~Compose screens embedded in SwiftUI through \`UIViewControllerRepresentable\`, or a SwiftUI UI on top of shared view models`;
+
+export const dReactNative = `# Mental model
+Widget class + build() ⇒ function Greeting() {⏎  return <Text>Hi</Text>;⏎} ¦ A component is a function that returns JSX.
+class Greeting extends StatelessWidget ⇒ function Greeting({ name }: { name: string }) ¦ Props arrive as one object, usually destructured.
+class Counter extends StatefulWidget ⇒ function Counter() {⏎  const [count, setCount] = useState(0);⏎} ¦ Hooks give a function component its state.
+~Rebuild ⇒ ~Re-render ¦ The whole function runs again; React updates only the native views that changed.
+setState(() => n++) ⇒ setCount((n) => n + 1) ¦ Never change state in place; always pass a new value.
+child: / children: [ … ] ⇒ <View>⏎  <A />⏎  <B />⏎</View> ¦ Children are nested JSX tags.
+BuildContext context ⇒ ~None. Hooks such as \`useTheme()\` or \`useContext(X)\` read what the tree provides.
+InheritedWidget / Provider ⇒ <ThemeContext.Provider value={theme}>⏎  …⏎</ThemeContext.Provider>
+const Text('Hi') ⇒ <Text>Hi</Text> ¦ No \`const\`. The React Compiler, or \`memo\`, skips components whose props did not change.
+ValueKey(task.id) ⇒ <TaskRow key={task.id} /> ¦ Required on every item of a list.
+void main() => runApp(App()); ⇒ // src/app/_layout.tsx⏎export default function RootLayout() { … } ¦ With Expo Router, the root layout file is the entry point.
+# TypeScript for Dart developers | TypeScript basics
+final x = 1; ⇒ const x = 1;
+var x = 1; ⇒ let x = 1;
+String name ⇒ name: string ¦ Types go after the name, as in Kotlin and Swift.
+int / double ⇒ number ¦ One number type for both.
+void greet() { } ⇒ function greet() { }
+int twice(int n) => n * 2; ⇒ const twice = (n: number) => n * 2;
+'Hi $name, \${user.age}' ⇒ \`Hi \${name}, \${user.age}\` ¦ Interpolation only works in backtick strings.
+String? / a?.b ⇒ string | null / a?.b ¦ Same \`?.\` operator. Turn on \`strict\` so the compiler checks for null.
+a ?? b ⇒ a ?? b
+x! ⇒ x! ¦ Same: tells the compiler it is not null.
+switch (h) { < 12 => 'am', _ => 'pm' } ⇒ h < 12 ? 'am' : 'pm' ¦ No switch expression; use a ternary, a lookup object or a function.
+f(a: 1) with {required int a} ⇒ f({ a: 1 })⏎function f({ a }: { a: number }) ¦ Named parameters are an object you destructure.
+freezed class User ⇒ interface User {⏎  name: string;⏎} ¦ JSON is already an object, so a type is enough: no code generation.
+user.copyWith(name: 'x') ⇒ { ...user, name: 'x' } ¦ Spread copies an object.
+[1, 2] / {'a': 1} ⇒ [1, 2] / { a: 1 }
+list.where((t) => t.done).toList() ⇒ list.filter((t) => t.done)
+list.map((t) => t.title).toList() ⇒ list.map((t) => t.title)
+list.fold(0, (s, t) => s + t.price) ⇒ list.reduce((s, t) => s + t.price, 0)
+enum Status { paid, unpaid } ⇒ type Status = 'PAID' | 'UNPAID'; ¦ A union of string literals is the usual choice; it matches the JSON as is.
+sealed class Result ⇒ type Result =⏎  | { kind: 'ok'; data: User }⏎  | { kind: 'error'; message: string }; ¦ A discriminated union; \`switch (r.kind)\` narrows the type.
+_private ⇒ ~Don't export it. A name is private to its file unless exported.
+import 'package:app/x.dart'; ⇒ import { x } from '@/x'; ¦ \`@/\` is a path alias set in tsconfig.json.
+print('x') ⇒ console.log('x')
+# Layout
+Column(children: [a, b]) ⇒ <View>⏎  <A />⏎  <B />⏎</View> ¦ A View stacks its children vertically by default.
+Row(children: …) ⇒ <View style={{ flexDirection: 'row' }}>
+Stack ⇒ <View>…</View> with position: 'absolute' on the top child ¦ \`StyleSheet.absoluteFill\` covers the parent.
+Center(child: x) ⇒ <View style={{ alignItems: 'center', justifyContent: 'center' }}>
+SizedBox(height: 8) ⇒ <View style={{ height: 8 }} /> ¦ Or use \`gap\` on the parent.
+Expanded(child: x) ⇒ <View style={{ flex: 1 }}>
+mainAxisAlignment ⇒ justifyContent: 'space-between'
+crossAxisAlignment ⇒ alignItems: 'center'
+spacing: 8 ⇒ gap: 8
+Padding(padding: EdgeInsets.all(16)) ⇒ style={{ padding: 16 }} ¦ Also \`paddingHorizontal\` and \`paddingVertical\`.
+ListView.builder(itemBuilder: …) ⇒ <FlatList⏎  data={tasks}⏎  keyExtractor={(t) => t.id}⏎  renderItem={({ item }) => <TaskRow task={item} />}⏎/> ¦ Virtualised: only visible rows are rendered. FlashList is a faster drop-in.
+ListView with sticky headers ⇒ <SectionList sections={…} />
+SingleChildScrollView ⇒ <ScrollView>…</ScrollView>
+Wrap ⇒ <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
+SafeArea ⇒ const insets = useSafeAreaInsets(); ¦ From react-native-safe-area-context.
+LayoutBuilder ⇒ const { width } = useWindowDimensions();
+# Styling
+Container(color: c, borderRadius: …) ⇒ <View style={{ backgroundColor: c, borderRadius: 16 }}>
+TextStyle(fontSize: 16, fontWeight: w600) ⇒ <Text style={{ fontSize: 16, fontWeight: '600' }}> ¦ Text styles go on \`<Text>\` only; a View cannot hold raw text.
+~Style properties on each widget ⇒ const styles = StyleSheet.create({⏎  card: { padding: 16, borderRadius: 16 },⏎}); ¦ Defined once, outside the component.
+~Combining styles ⇒ style={[styles.card, selected && styles.selected]} ¦ Later entries win; \`false\` and \`null\` are ignored.
+BoxDecoration(boxShadow: …) ⇒ boxShadow: '0 2px 8px rgba(0,0,0,0.1)'
+ClipRRect ⇒ style={{ borderRadius: 12, overflow: 'hidden' }}
+Opacity(opacity: 0.5) ⇒ style={{ opacity: 0.5 }}
+LinearGradient decoration ⇒ <LinearGradient colors={[a, b]} /> ¦ From expo-linear-gradient.
+~Logical pixels ⇒ ~Density-independent numbers, the same idea: no units in styles.
+# Components
+Text('Hi') ⇒ <Text>Hi</Text>
+Icon(Icons.home) ⇒ <Ionicons name="home" size={24} /> ¦ From @expo/vector-icons.
+Image.network(url) ⇒ <Image source={{ uri: url }} style={{ width: 48, height: 48 }} /> ¦ expo-image adds caching. Remote images need a size.
+ElevatedButton(onPressed: …) ⇒ <Pressable onPress={…}>…</Pressable> ¦ There is no styled button: build one from Pressable.
+GestureDetector(onTap: …) ⇒ <Pressable onPress={…} onLongPress={…}>
+InkWell ripple ⇒ <Pressable android_ripple={{ color: '#0002' }}>
+TextField(controller: c) ⇒ <TextInput value={text} onChangeText={setText} /> ¦ Controlled: keep the value in state.
+Switch(value:, onChanged:) ⇒ <Switch value={on} onValueChange={setOn} />
+CircularProgressIndicator ⇒ <ActivityIndicator />
+RefreshIndicator ⇒ <ScrollView refreshControl={⏎  <RefreshControl refreshing={r} onRefresh={load} />⏎}>
+showDialog(AlertDialog(…)) ⇒ Alert.alert('Title', 'Message', [⏎  { text: 'Cancel', style: 'cancel' },⏎  { text: 'OK', onPress: save },⏎]); ¦ A native alert. For custom dialogs, render a \`<Modal>\`.
+showModalBottomSheet ⇒ <Modal transparent visible={open}>…</Modal> ¦ Or @gorhom/bottom-sheet for drag gestures.
+SnackBar ⇒ ~No built-in. Use a toast library or a small animated view.
+# State and lifecycle
+initState ⇒ useEffect(() => { … }, []); ¦ Runs once after the first render.
+dispose ⇒ useEffect(() => {⏎  const sub = subscribe();⏎  return () => sub.remove();⏎}, []); ¦ The function you return is the clean-up.
+didUpdateWidget ⇒ useEffect(() => { … }, [userId]); ¦ Runs again whenever a listed value changes.
+~A value computed in build() ⇒ const total = useMemo(⏎  () => items.reduce((s, i) => s + i.price, 0),⏎  [items],⏎);
+ChangeNotifier view model ⇒ function useCart() {⏎  const [items, setItems] = useState<Item[]>([]);⏎  return { items, add: … };⏎} ¦ A custom hook groups state and logic for a screen.
+Provider / Riverpod global state ⇒ const useSession = create((set) => ({⏎  user: null,⏎  signOut: () => set({ user: null }),⏎})); ¦ Zustand: a store is a hook.
+context.watch<Session>().user ⇒ const user = useSession((s) => s.user); ¦ The component re-renders only when \`user\` changes.
+GetIt.I<ApiClient>() ⇒ import { api } from '@/api'; ¦ Modules are singletons already.
+mounted check after await ⇒ ~Not needed: React ignores updates to unmounted components. Cancel requests with \`AbortController\` if needed.
+WidgetsBindingObserver (resumed) ⇒ AppState.addEventListener('change', (s) => …)
+# Async and data
+Future<User> ⇒ Promise<User>
+await http.get(url) ⇒ const res = await fetch(url);⏎const user: User = await res.json();
+dio interceptors ⇒ http.interceptors.request.use((config) => { … }) ¦ Axios.
+FutureBuilder ⇒ const { data, isPending, error } = useQuery({⏎  queryKey: ['user', id],⏎  queryFn: () => api.user(id),⏎}); ¦ TanStack Query caches by key and refetches when the app returns to the foreground.
+~Refresh a list after a save ⇒ queryClient.invalidateQueries({ queryKey: ['students'] })
+StreamBuilder ⇒ useEffect(() => {⏎  const unsub = listen(setValue);⏎  return unsub;⏎}, []);
+Future.wait([a, b]) ⇒ await Promise.all([a, b])
+try { … } on DioException catch (e) ⇒ try { … } catch (e) { … } ¦ \`e\` is \`unknown\`; check it with \`instanceof\`.
+shared_preferences ⇒ await AsyncStorage.setItem('key', value) ¦ Or MMKV, which is faster and synchronous.
+flutter_secure_storage ⇒ await SecureStore.setItemAsync('token', t) ¦ expo-secure-store: Keychain and Keystore.
+compute() / isolates ⇒ ~Move heavy work to a native module, or to a worklet with react-native-worklets
+# Animation
+AnimatedOpacity(opacity: v) ⇒ const style = useAnimatedStyle(() => ({⏎  opacity: withTiming(visible ? 1 : 0),⏎})); ¦ Reanimated. The style runs on the UI thread.
+AnimationController ⇒ const progress = useSharedValue(0);⏎progress.value = withTiming(1, { duration: 300 });
+Curves.easeOut ⇒ withTiming(1, { easing: Easing.out(Easing.cubic) })
+~Spring physics ⇒ withSpring(1, { damping: 18, stiffness: 220 })
+AnimatedSwitcher / fade in ⇒ <Animated.View entering={FadeIn} exiting={FadeOut}> ¦ Layout animations when a view mounts or unmounts.
+AnimatedList ⇒ <Animated.View layout={LinearTransition}> ¦ Items glide to their new position.
+Tween<Color> ⇒ interpolateColor(t.value, [0, 1], [grey, green])
+Hero ⇒ ~Shared element transitions in Reanimated (experimental), or a fade between screens
+GestureDetector(onPanUpdate) ⇒ Gesture.Pan().onUpdate((e) => {⏎  y.value = e.translationY;⏎}) ¦ react-native-gesture-handler, driving shared values directly.
+# Navigation
+MaterialApp.router(routerConfig: …) ⇒ src/app/_layout.tsx with <Stack /> ¦ Expo Router: the file tree is the route table.
+GoRoute(path: '/student/:id') ⇒ src/app/student/[id].tsx
+context.push('/student/42') ⇒ router.push('/student/42')
+context.go('/home') ⇒ router.replace('/home')
+context.pop() ⇒ router.back()
+state.pathParameters['id'] ⇒ const { id } = useLocalSearchParams<{ id: string }>();
+StatefulShellRoute (tabs) ⇒ src/app/(tabs)/_layout.tsx with <Tabs /> ¦ A folder in parentheses groups routes without adding to the URL.
+redirect: (context, state) => … ⇒ <Stack.Protected guard={signedIn}>⏎  <Stack.Screen name="(tabs)" />⏎</Stack.Protected> ¦ Screens outside the guard can't be reached.
+PopScope(canPop: false) ⇒ usePreventRemove(dirty, ({ repeat }) => …)
+# Theme and resources
+ThemeData(colorScheme: …) ⇒ ~No built-in theme object. Keep a palette and read it with a \`useTheme()\` hook.
+MediaQuery.platformBrightnessOf ⇒ const scheme = useColorScheme(); ¦ 'light' or 'dark'.
+Theme.of(context).colorScheme.primary ⇒ const { colors } = useTheme();⏎colors.primary
+assets: in pubspec.yaml ⇒ <Image source={require('./logo.png')} /> ¦ Bundled when you require it.
+google_fonts ⇒ useFonts({ Inter_400Regular }) ¦ From @expo-google-fonts.
+flutter_launcher_icons / native splash ⇒ ~\`icon\` and the expo-splash-screen plugin in app.json
+intl / flutter_localizations ⇒ ~i18next with react-i18next, or expo-localization; \`Intl.NumberFormat\` for money
+# Platform code
+Platform.isIOS ⇒ Platform.OS === 'ios'
+~Different code per platform ⇒ ~Files named \`x.ios.tsx\` and \`x.android.tsx\`; the bundler picks the right one
+MethodChannel ⇒ ~An Expo Module: a Kotlin and Swift class with a typed JavaScript API
+url_launcher ⇒ Linking.openURL('tel:012345678')
+image_picker ⇒ await ImagePicker.launchImageLibraryAsync()
+camera / location / notifications ⇒ ~expo-camera, expo-location, expo-notifications
+AndroidManifest.xml / Info.plist ⇒ ~app.json and config plugins; the native folders are generated
+# Tooling and testing
+flutter create ⇒ npx create-expo-app
+flutter run ⇒ npx expo start ¦ Then press \`a\` for Android or scan the QR code with Expo Go.
+flutter pub add x ⇒ npx expo install x
+flutter doctor ⇒ npx expo-doctor
+flutter analyze ⇒ npx tsc --noEmit⏎npx expo lint
+flutter build apk ⇒ eas build -p android ¦ EAS builds in the cloud; iOS builds need no Mac.
+~Ship a fix without a store release ⇒ eas update ¦ Over-the-air JavaScript update.
+flutter test ⇒ npx jest
+testWidgets + find.text ⇒ render(<Login />);⏎fireEvent.press(screen.getByText('Continue')); ¦ React Native Testing Library.
+integration_test ⇒ ~Maestro (YAML flows) or Detox
+DevTools ⇒ ~React Native DevTools: press \`j\` in the Expo CLI`;

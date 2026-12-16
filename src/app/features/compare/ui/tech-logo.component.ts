@@ -4,7 +4,7 @@ import { Tone } from '../compare.model';
 /**
  * Logo mark for each technology, drawn inline so it needs no requests and
  * stays sharp: Flutter, Android (Compose / native Kotlin), Kotlin (KMP) and
- * Swift. Decorative: the label next to it carries the name.
+ * Swift, and React (React Native). Decorative: the label next to it carries the name.
  */
 @Component({
   selector: 'app-tech-logo',
@@ -70,6 +70,16 @@ import { Tone } from '../compare.model';
             fill="#fff"
             d="M17.9 15.6c.9-2.9-.3-6.3-3-8.6 2 2.2 2.8 5 2.1 7.1-2.4-1.6-5.2-3.9-7.5-6.3 1.3 1.8 2.7 3.4 3.9 4.6-1.7-1.1-4-2.8-5.6-4.4 1.6 2.6 4.1 5.1 6.6 6.8-2.2 1-5.2.8-8-.8 1.8 2.3 4.4 3.6 7 3.6 1.8 0 3-.7 3.9-.5.7.2 1.2.7 1.4 1.1.2-1 0-1.9-.8-2.6z"
           />
+        </svg>
+      }
+      @case ('rn') {
+        <svg viewBox="-11.5 -10.2 23 20.5">
+          <circle r="2.05" fill="#61DAFB" />
+          <g fill="none" stroke="#61DAFB" stroke-width="1">
+            <ellipse rx="11" ry="4.2" />
+            <ellipse rx="11" ry="4.2" transform="rotate(60)" />
+            <ellipse rx="11" ry="4.2" transform="rotate(120)" />
+          </g>
         </svg>
       }
     }

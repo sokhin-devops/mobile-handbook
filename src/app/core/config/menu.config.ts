@@ -32,9 +32,16 @@ export const COMPARE_MENU: MenuItem[] = [
     icon: 'pi pi-arrow-right-arrow-left',
     route: '/native-vs-kmp',
   },
+  {
+    id: 'react-native',
+    label: 'menu.reactNative',
+    shortLabel: 'menuShort.reactNative',
+    icon: 'pi pi-mobile',
+    route: '/react-native',
+  },
 ];
 
-/** The four comparisons, then the Interview dropdown (features/interview/interview.menu.ts). */
+/** The comparisons, then the Interview dropdown (features/interview/interview.menu.ts). */
 export const MAIN_MENU: MenuItem[] = [...COMPARE_MENU, INTERVIEW_MENU];
 
 /** The guide has no settings pages; the shell still supports a settings menu. */

@@ -4,7 +4,7 @@
 @use 'typography' as type;
 
 :root {
-  // Flutter blue, Compose green, Kotlin Multiplatform violet, SwiftUI orange.
+  // Flutter blue, Compose green, Kotlin Multiplatform violet, SwiftUI orange, React Native cyan.
   --tone-fl: #0a62b4;
   --tone-fl-bg: #f2f7fd;
   --tone-fl-border: #d3e3f5;
@@ -17,6 +17,9 @@
   --tone-sw: #c2410c;
   --tone-sw-bg: #fff6f0;
   --tone-sw-border: #fadcc8;
+  --tone-rn: #087ea4;
+  --tone-rn-bg: #f0f9fc;
+  --tone-rn-border: #cbe9f3;
 
   // IntelliJ-like syntax colours.
   --syntax-keyword: #0033b3;
@@ -41,6 +44,9 @@
   --tone-sw: #ff9a66;
   --tone-sw-bg: #23150d;
   --tone-sw-border: #4a2b18;
+  --tone-rn: #58c4dc;
+  --tone-rn-bg: #0c1c22;
+  --tone-rn-border: #1c3d48;
 
   --syntax-keyword: #cf8e6d;
   --syntax-string: #6aab73;
@@ -52,7 +58,7 @@
 }
 
 // A tone class sets --c (ink), --c-bg (fill) and --c-border for its subtree.
-@each $tone in fl, co, mp, sw {
+@each $tone in fl, co, mp, sw, rn {
   .tone-#{$tone} {
     --c: var(--tone-#{$tone});
     --c-bg: var(--tone-#{$tone}-bg);

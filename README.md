@@ -3,7 +3,7 @@
 # 📘 Mobile Handbook
 
 **A practical reference for mobile developers.**
-Side-by-side comparisons of Flutter with Jetpack Compose, Kotlin Multiplatform and SwiftUI — plus interview questions by topic.
+Side-by-side comparisons of Flutter with Jetpack Compose, Kotlin Multiplatform, SwiftUI and React Native — plus interview questions by topic.
 
 <a href="https://mobile-handbook.sokhin.site/"><img src="https://img.shields.io/badge/Live_demo-mobile--handbook.sokhin.site-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" /></a>
 
@@ -27,7 +27,7 @@ When you know one mobile framework, the hardest part of learning another is mapp
 
 ## ✨ Features
 
-- ⚖️ **Framework comparisons** — Flutter vs **Jetpack Compose**, **Kotlin Multiplatform** and **SwiftUI**.
+- ⚖️ **Framework comparisons** — Flutter vs **Jetpack Compose**, **Kotlin Multiplatform**, **SwiftUI** and **React Native**.
 - 📊 **At a glance** — concise tables comparing each concept across frameworks.
 - 📖 **Phrasebook** — the same idea written in both frameworks, with syntax-highlighted code.
 - 🧭 **Which one to choose** — guidance and common pitfalls for each comparison.
@@ -81,7 +81,8 @@ Wrap inline code in backticks, e.g. ``uses `tint` ``.
 
 ## 🛣️ Roadmap ideas
 
-- [ ] More comparisons (e.g. React Native)
+- [x] Flutter vs React Native
+- [ ] More comparisons
 - [ ] More interview topics: state management, testing, CI/CD & mobile security
 
 ---
